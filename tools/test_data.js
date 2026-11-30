@@ -111,7 +111,7 @@ ck('CPD-UAV 掩码数据需申请', [byId['cpd-uav'].access, byId['cpd-uav'].mod
 
 /* 筛选：分面语义（行内「或」、模态行「且」、跨行「且」） */
 const clearFacets = () => { st.facets = { scope: new Set(), year: new Set(), mod: new Set(),
-  chan: new Set(), wtype: new Set(), access: new Set(), source: new Set() }; };
+  chan: new Set(), wtype: new Set(), access: new Set(), source: new Set(), team: new Set() }; };
 const pick = (k, ...vs) => { st.facets[k] = new Set(vs); };
 const hit = (k) => { pick('mod', k); const n = ctx.__f().length; clearFacets(); return n; };
 ck('射频筛选命中数', hit('rf'), 18);
@@ -130,6 +130,15 @@ clearFacets();
 pick('year', '2026', '2025');
 ck('年份多选取「或」', ctx.__f().length, 47);
 ck('年份或结果的年份集合', [...new Set(ctx.__f().map(d => d.year))].sort(), [2025, 2026]);
+clearFacets();
+
+/* 研究团队筛选：命中条目必须属于指定团队 */
+pick('team', 'zju');
+ck('团队筛选命中数', ctx.__f().length, 3);
+ck('团队筛选命中集合', ctx.__f().map(d => d.id).sort(), ['dronerfa','dronerfb-dir','dronerfc-mm']);
+clearFacets();
+pick('team', 'zju', 'armed');
+ck('团队行内取「或」', ctx.__f().length, 7);
 clearFacets();
 
 /* 跨行取「且」（csiLevel 是 gen.js 生成物，网页侧等价判据是 modality.csi === 1） */
@@ -170,8 +179,8 @@ const facCount = (k, v) => {
     '"[^>]*>[^<]*<span class="n">(\\d+)</span>'));
   return m ? Number(m[1]) : null;
 };
-ck('分面维度行数', (FAC().match(/class="facet-row"/g) || []).length, 7);
-ck('分面胶囊总数', (FAC().match(/class="f-chip/g) || []).length, 52);
+ck('分面维度行数', (FAC().match(/class="facet-row"/g) || []).length, 8);
+ck('分面胶囊总数', (FAC().match(/class="f-chip/g) || []).length, 63);
 ck('模态行胶囊数', (FAC().match(/data-facet="mod"/g) || []).length, 10);
 ck('补充模态虚线胶囊数', (FAC().match(/class="f-chip sub"/g) || []).length, 3);
 ck('年份胶囊数', (FAC().match(/data-facet="year"/g) || []).length, 11);
@@ -180,9 +189,14 @@ ck('模态计数（低空 / LiDAR）', [facCount('mod', 'la'), facCount('mod', '
 ck('信道数据计数', ['full', 'part', 'rf', 'none'].map(v => facCount('chan', v)), [17, 9, 16, 36]);
 ck('获取方式计数', ['open', 'preview', 'register', 'request', 'pending'].map(v => facCount('access', v)), [64, 4, 4, 4, 2]);
 ck('数据来源计数', ['real', 'mixed', 'sim'].map(v => facCount('source', v)), [53, 10, 15]);
+ck('研究团队胶囊数', (FAC().match(/data-facet="team"/g) || []).length, 11);
+ck('研究团队计数', ['nuaa','armed','seu','zju','kuleuven','asu','sjtu','ncsu','ilmenau','sweden','other']
+   .map(v => facCount('team', v)), [4,4,4,3,3,4,3,2,2,3,46]);
+ck('研究团队计数闭合到总数', ['nuaa','armed','seu','zju','kuleuven','asu','sjtu','ncsu','ilmenau','sweden','other']
+   .reduce((n,v) => n + facCount('team', v), 0), 78);
 ck('无线类型计数（MIMO CSI / 无适用）', [facCount('wtype', 'MIMO CSI'), facCount('wtype', 'none')], [17, 28]);
 ck('分面行标签', [...FAC().matchAll(/class="facet-name"[^>]*>([^<]+)</g)].map(m => m[1]),
-   ['范围', '年份', '模态', '信道数据', '无线类型', '获取方式', '数据来源']);
+   ['范围', '年份', '模态', '信道数据', '无线类型', '获取方式', '数据来源', '研究团队']);
 ck('重置按钮初始文案', els['#reset'].textContent, '重置');
 ck('选中态与按下态', (FAC().match(/aria-pressed="true"/g) || []).length, 0);
 
@@ -285,9 +299,9 @@ ck('英文矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar
 
 ctx.__facets();
 const FACE = FAC();
-ck('英文分面行数', (FACE.match(/class="facet-row"/g) || []).length, 7);
+ck('英文分面行数', (FACE.match(/class="facet-row"/g) || []).length, 8);
 ck('英文分面行标签', [...FACE.matchAll(/class="facet-name"[^>]*>([^<]+)</g)].map(m => m[1]),
-   ['Scope', 'Year', 'Modality', 'Channel data', 'Wireless type', 'Access', 'Data source']);
+   ['Scope', 'Year', 'Modality', 'Channel data', 'Wireless type', 'Access', 'Data source', 'Research team']);
 /* data-value 里保留数据原始（中文）取值用于筛选，不算文案泄漏 */
 ck('英文分面胶囊无中文', CJK.test(FACE.replace(/data-value="[^"]*"/g, '')), false);
 ck('英文重置按钮', els['#reset'].textContent, 'Reset');

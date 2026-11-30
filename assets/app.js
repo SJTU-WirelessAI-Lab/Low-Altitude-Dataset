@@ -1289,11 +1289,41 @@ aerpawEntry.subsets = [
   { name: 'Dataset-32: A2G sounding / path loss', url: 'https://aerpaw.org/dataset/dataset-32-aerpaw-air-to-ground-channel-sounding-and-path-loss-measurements-at-3-4-ghz-with-linear-and-zigzag-uav-trajectories/' }
 ];
 
+/* 高频研究团队：按主导团队归类（合作条目只归一次，避免计数重复）。
+   用 id 而非机构名做判据，机构名有中英差异与「等」等模糊写法。
+   未列入的条目统一归 other，保证每行胶囊计数之和 = 总数。 */
+const TEAM_OF = (() => {
+  const groups = {
+    nuaa:     ['a2g-cir', 'a2g-cir-rt', 'a2a-uav', 'cooperative-uav-isac'],
+    armed:    ['ata', 'tricross-d2d', 'tmrgbt-d2d', 'cpd-uav'],
+    seu:      ['multimodal-wireless', 'multimodal-nf', 'pml-cellulareye', 'drone-acoustic-16ch'],
+    zju:      ['dronerfa', 'dronerfb-dir', 'dronerfc-mm'],
+    kuleuven: ['mamimo-uav', 'mamimo-a2g-uav', 'ku-leuven-drone-rf'],
+    asu:      ['deepmimo', 'viwi', 'deepsense6g', 'deepverse6g'],
+    sjtu:     ['lambda', 'huangpu-river', 'uavscenes'],
+    ncsu:     ['aerpaw', 'aerpaw-aadm'],
+    ilmenau:  ['drone-swarm-sounding', 'isac-uav-ilmenau'],
+    sweden:   ['lund-drone-audio', 'luvira', 'drone-detection-dregon']
+  };
+  const m = new Map();
+  Object.entries(groups).forEach(([k, ids]) => ids.forEach(id => m.set(id, k)));
+  return m;
+})();
+/* 按出现次数降序，other 垫底 */
+const TEAM_KEYS = [...new Set(DATASETS.map(ds => TEAM_OF.get(ds.id) || 'other'))]
+  .sort((a, b) => {
+    if (a === 'other') return 1;
+    if (b === 'other') return -1;
+    const n = k => DATASETS.filter(ds => (TEAM_OF.get(ds.id) || 'other') === k).length;
+    return (n(b) - n(a)) || a.localeCompare(b);
+  });
+const teamOf = ds => TEAM_OF.get(ds.id) || 'other';
+
 /* 筛选状态：q 为关键字，facets 每个维度一个 Set（空集 = 该维度不设限）。
    行内多选取「或」，跨行取「且」；模态行是唯一的例外，多选取「同时具备」。 */
 const EMPTY_FACETS = () => ({
   scope: new Set(), year: new Set(), mod: new Set(), chan: new Set(),
-  wtype: new Set(), access: new Set(), source: new Set()
+  wtype: new Set(), access: new Set(), source: new Set(), team: new Set()
 });
 const state = { q: '', sort: 'year-desc', view: 'grid', facets: EMPTY_FACETS() };
 
@@ -1428,6 +1458,12 @@ const FACET_DEFS = [
     values: ['real', 'mixed', 'sim'],
     label: v => t('source.' + v + '.label'),
     hit: (ds, v) => (ds.source || 'real') === v
+  },
+  {
+    key: 'team', labelKey: 'facet.team', hintKey: 'facet.team.hint',
+    values: () => TEAM_KEYS,
+    label: v => t('team.' + v),
+    hit: (ds, v) => teamOf(ds) === v
   }
 ];
 
@@ -1441,6 +1477,7 @@ function hayOf(ds) {
     h = [ds.name, ds.org, ds.venue, ds.authors, ds.focusZh, ds.focusEn,
          ds.descZh, ds.descEn, ds.id,
          fieldOf(ds, 'org'), fieldOf(ds, 'venue'), fieldOf(ds, 'authors'),
+         t('team.' + teamOf(ds)),
          ...ds.wirelessTypes, ...ds.wirelessTypes.map(wlLabel), String(ds.year)]
       .join(' ').toLowerCase();
     hayCache.set(ds.id, h);
