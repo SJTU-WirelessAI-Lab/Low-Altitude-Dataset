@@ -1478,7 +1478,8 @@ function hayOf(ds) {
          ds.descZh, ds.descEn, ds.id,
          fieldOf(ds, 'org'), fieldOf(ds, 'venue'), fieldOf(ds, 'authors'),
          t('team.' + teamOf(ds)),
-         ...ds.wirelessTypes, ...ds.wirelessTypes.map(wlLabel), String(ds.year)]
+         ...ds.wirelessTypes, ...ds.wirelessTypes.map(wlLabel), String(ds.year),
+         ...(ds.month ? [`${ds.year}-${ds.month}`] : [])]
       .join(' ').toLowerCase();
     hayCache.set(ds.id, h);
   }
@@ -1602,13 +1603,15 @@ function matrixHtml(list) {
     : `<th>${m.en}</th>`).join('');
   const body = list.map(ds => {
     const c = csiOf(ds);
+    /* 与卡片一致：核实到首次公开月才显示 YYYY-MM */
+    const yr = ds.month ? `${ds.year}-${ds.month}` : String(ds.year);
     const cells = MODALITIES.map(m => {
       const k = markOf(ds.modality[m.key]);
       const csiCls = m.key === 'csi' ? ` csi-cell csi-${csiCellKey(ds)}` : '';
       return `<td class="cell-${k.cls}${csiCls}"><span class="mark ${k.cls}" title="${m.en}: ${k.txt}">${k.ch}</span></td>`;
     }).join('');
     return `<tr class="${ds.self ? 'hl' : ''}">
-      <td class="name csi-bar csi-${c.key}" title="${escapeHtml(c.note)}"><a href="${ds.site}" target="_blank" rel="noopener">${escapeHtml(ds.name)}</a><span class="yr">${ds.year}</span></td>
+      <td class="name csi-bar csi-${c.key}" title="${escapeHtml(c.note)}"><a href="${ds.site}" target="_blank" rel="noopener">${escapeHtml(ds.name)}</a><span class="yr">${yr}</span></td>
       ${cells}
       <td class="name" style="font-weight:400;color:var(--text-2);white-space:normal;min-width:180px">${escapeHtml(ds.focusEn)}</td>
     </tr>`;

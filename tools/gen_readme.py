@@ -389,6 +389,11 @@ src_n = {k: sum(1 for x in ds_all if x.get('source') == k) for k in ['real', 'mi
 src_la = {k: sum(1 for x in LA if x.get('source') == k) for k in ['real', 'mixed', 'sim']}
 
 
+def ym(x):
+    """与网页卡片、矩阵一致：核实到首次公开月才显示 YYYY-MM"""
+    return f"{x['year']}-{x['month']}" if x.get('month') else str(x['year'])
+
+
 def mk(v):
     alt, src = ICON.get(v, ICON[0])
     return f'![{alt}]({src})'
@@ -450,7 +455,7 @@ def build(lang):
             star = ' ⭐' if x.get('self') else ''
             rf_mark = RF_MARK.get(x['modality'].get('rf', 0), RF_MARK[0])
             w(f"| {i} | **{x['name']}**{star} | {t['src_label'][src(x)]} | {CSI_DOT.get(x['modality']['csi'], CSI_DOT[0])} | "
-              f"{rf_mark} | {x['year']} | {field(x, 'authors')} | {field(x, 'org')} | "
+              f"{rf_mark} | {ym(x)} | {field(x, 'authors')} | {field(x, 'org')} | "
               f"[{t['link']}]({x['site']}) |\n")
         w('\n')
 
@@ -459,7 +464,7 @@ def build(lang):
         w(t['limited'].format(n=len(limited), m=total - len(limited)) + '\n\n')
         w(t['ltd_hdr'] + '\n|---|---|---|---|\n')
         for x in sorted(limited, key=lambda v: (v['year'], v['name'])):
-            w(f"| **{x['name']}** | {x['year']} | {t['acc_label'][acc(x)]} | {t['acc_txt'][acc(x)]} |\n")
+            w(f"| **{x['name']}** | {ym(x)} | {t['acc_label'][acc(x)]} | {t['acc_txt'][acc(x)]} |\n")
         w('\n')
 
     w('---\n\n')
@@ -483,7 +488,7 @@ def build(lang):
             focus = x['focusZh'] if lang == 'zh' else x['focusEn']
             if x.get('self'):
                 focus = f"**{focus}**"
-            w(f"| {sig_dot(x)} {nm} | {x['year']} | {cells} | {focus} |\n")
+            w(f"| {sig_dot(x)} {nm} | {ym(x)} | {cells} | {focus} |\n")
         w('\n')
 
     w('---\n\n')
@@ -495,7 +500,7 @@ def build(lang):
         for i, x in enumerate(group, 1):
             star = ' ⭐' if x.get('self') else ''
             colon = '：' if lang == 'zh' else ': '
-            w(f"#### {i}. {x['name']} ({x['year']}){star}  {sig_dot(x)}\n")
+            w(f"#### {i}. {x['name']} ({ym(x)}){star}  {sig_dot(x)}\n")
             w(f"- **{t['f_author']}**{colon}{field(x, 'authors')}\n")
             w(f"- **{t['f_org']}**{colon}{field(x, 'org')}\n")
             if x.get('paper'):

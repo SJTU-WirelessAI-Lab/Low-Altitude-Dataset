@@ -160,6 +160,7 @@ ck('搜 MMAUD', q('mmaud'), 1);
 ck('搜 红外', q('红外'), 8);
 ck('搜 range-doppler（英文）', q('range-doppler'), 2);
 ck('搜 digital-twin（英文）', q('digital-twin') > 0, true);
+ck('搜 2026-10（年月）', q('2026-10') > 0, true);
 
 /* 渲染：中文（默认语言） */
 ctx.__mx();
@@ -169,6 +170,10 @@ ck('通用矩阵行数', cnt(els['#matrix-table-other'].innerHTML), 14);
 ck('矩阵表头列数', (els['#matrix-table'].innerHTML.match(/<th[ >]/g) || []).length, 12);
 ck('矩阵含射频列', els['#matrix-table'].innerHTML.includes('射频信号'), true);
 ck('矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar csi-rf/g) || []).length, 14);
+const mxYM = () => ['#matrix-table', '#matrix-table-other'].reduce((n, sel) =>
+  n + (els[sel].innerHTML.match(/<span class="yr">\d{4}-\d{2}<\/span>/g) || []).length, 0);
+ck('矩阵年份带月份数', mxYM(), 54);
+ck('矩阵纯年份数', 78 - mxYM(), 24);
 ck('矩阵计数标签', [els['#mx-la-count'].textContent, els['#mx-gen-count'].textContent], ['64 个','14 个']);
 /* ---------------- 分面筛选：结构与计数 ---------------- */
 ctx.__facets();
@@ -310,6 +315,7 @@ ck('英文矩阵含模态名', els['#matrix-table'].innerHTML.includes('Weather/
 ck('英文矩阵表头无中文', els['#matrix-table'].innerHTML.split('</thead>')[0].includes('数据集'), false);
 ck('英文矩阵计数', [els['#mx-la-count'].textContent, els['#mx-gen-count'].textContent], ['64 datasets','14 datasets']);
 ck('英文矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar csi-rf/g) || []).length, 14);
+ck('英文矩阵年份带月份数', mxYM(), 54);
 
 ctx.__facets();
 const FACE = FAC();
