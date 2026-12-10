@@ -367,5 +367,19 @@ ctx.__cards();
 ck('切回后结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), '显示 83 / 83 条索引记录（低空相关 69 · 通用基准 14）');
 ck('切回后机构中文', els['#grid-host'].innerHTML.includes('浙江大学信息与电子工程学院'), true);
 
+/* 默认排序：按年月从新到旧，同年内不再退化为名称字母序 */
+const ymKey = d => d.year * 100 + (d.month ? Number(d.month) : 0);
+st.sort = 'year-desc';
+const descList = ctx.__f();
+ck('默认排序首条为最新年月', [descList[0].year, descList[0].month, descList[0].name], [2026, '12', 'AGI-Coop']);
+ck('默认排序年月单调不增', descList.every((d, i) => !i || ymKey(descList[i - 1]) >= ymKey(d)), true);
+ck('默认排序不按名称字母序',
+   descList.findIndex(d => d.id === 'agi-coop') < descList.findIndex(d => d.id === 'drone-acoustic-16ch'), true);
+st.sort = 'year-asc';
+const ascList = ctx.__f();
+ck('升序排序年月单调不减', ascList.every((d, i) => !i || ymKey(ascList[i - 1]) <= ymKey(d)), true);
+ck('升序排序首条为最旧年月', [ascList[0].year, ascList[0].name], [2012, 'KITTI']);
+st.sort = 'year-desc';
+
 console.log(bad === 0 ? '\nALL PASS' : '\n' + bad + ' FAILED');
 process.exit(bad ? 1 : 0);

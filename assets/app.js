@@ -1597,13 +1597,16 @@ function filtered() {
   const q = state.q.trim().toLowerCase();
   let list = DATASETS.filter(ds => (!q || hayOf(ds).includes(q)) && facetMatch(ds, null));
 
-  const byYear = (a, b) => (a.year - b.year) || a.name.localeCompare(b.name);
-  if (state.sort === 'year-desc') list.sort((a, b) => (b.year - a.year) || a.name.localeCompare(b.name));
-  else if (state.sort === 'year-asc') list.sort(byYear);
+  /* 同年内按首次公开月排序，不再退化为名称字母序；未核实到月份者按该年 0 月处理 */
+  const monthKey = d => d.month ? Number(d.month) : 0;
+  const byYearAsc = (a, b) => (a.year - b.year) || (monthKey(a) - monthKey(b)) || a.name.localeCompare(b.name);
+  const byYearDesc = (a, b) => (b.year - a.year) || (monthKey(b) - monthKey(a)) || a.name.localeCompare(b.name);
+  if (state.sort === 'year-desc') list.sort(byYearDesc);
+  else if (state.sort === 'year-asc') list.sort(byYearAsc);
   else if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
   else if (state.sort === 'rich') {
     const score = d => MODALITIES.reduce((s, m) => s + d.modality[m.key], 0);
-    list.sort((a, b) => (score(b) - score(a)) || byYear(a, b));
+    list.sort((a, b) => (score(b) - score(a)) || byYearAsc(a, b));
   }
   return list;
 }
