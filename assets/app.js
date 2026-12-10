@@ -23,7 +23,7 @@ const MODALITIES = [
 
 const DATASETS = [
   {
-    id: 'kitti', name: 'KITTI', year: 2012,
+    id: 'kitti', name: 'KITTI', year: 2012, month: '06',
     access: 'open',
     source: 'real',
     authors: 'Andreas Geiger, Philip Lenz, Raquel Urtasun',
@@ -38,7 +38,7 @@ const DATASETS = [
     descEn: "The classic benchmark for autonomous-driving perception: stereo cameras, LiDAR and GPS/IMU from 22 sequences of urban, rural and highway driving. Still the de-facto upstream reference for camera-LiDAR fusion work, although it contains no wireless or aerial data."
   },
   {
-    id: 'deepmimo', name: 'DeepMIMO', year: 2019,
+    id: 'deepmimo', name: 'DeepMIMO', year: 2019, month: '02',
     access: 'open',
     source: 'sim',
     authors: 'Ahmed Alkhateeb',
@@ -53,7 +53,7 @@ const DATASETS = [
     descEn: "A configurable ray-tracing channel generator for mmWave and massive MIMO research. Users choose a scenario, antenna geometry and carrier frequency, and the toolkit returns channel tensors along with ray-tracing metadata. Because scenarios are reconfigurable rather than fixed, DeepMIMO serves as an upstream channel-model source rather than a measured campaign."
   },
   {
-    id: 'viwi', name: 'ViWi', year: 2020,
+    id: 'viwi', name: 'ViWi', year: 2020, month: '05',
     access: 'open',
     source: 'mixed',
     authors: 'Muhammad Alrabeiah, Andrew Hredzak, Zhenhao Liu, Ahmed Alkhateeb',
@@ -68,7 +68,7 @@ const DATASETS = [
     descEn: "A deep-learning dataset framework for vision-aided wireless communication: synchronized camera images and mmWave beam power vectors, so that visual context can be used to predict beam selection. Both synthetic ray-traced and measured subsets are provided."
   },
   {
-    id: 'opv2v', name: 'OPV2V', year: 2022,
+    id: 'opv2v', name: 'OPV2V', year: 2022, month: '05',
     access: 'open',
     source: 'sim',
     authors: 'Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, Jiaqi Ma',
@@ -83,7 +83,7 @@ const DATASETS = [
     descEn: "A CARLA-based benchmark for vehicle-to-vehicle cooperative perception, with LiDAR and camera data from connected vehicles that share their observations. Ships a fusion baseline (Attentive Fusion) and the accompanying training pipeline."
   },
   {
-    id: 'dairv2x', name: 'DAIR-V2X', year: 2022,
+    id: 'dairv2x', name: 'DAIR-V2X', year: 2022, month: '06',
     access: 'open',
     source: 'real',
     authors: 'Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, et al.',
@@ -99,7 +99,7 @@ const DATASETS = [
     descEn: "A large real-world vehicle-infrastructure cooperative 3D detection dataset collected on Beijing roads, pairing roadside and on-board sensors with calibrated annotations. A standard reference for V2X perception; terrestrial only."
   },
   {
-    id: 'eflash', name: 'E-FLASH', year: 2022,
+    id: 'eflash', name: 'E-FLASH', year: 2022, month: '11',
     access: 'register',
     source: 'real',
     authors: 'Jerry Gu, Batool Salehi, Debashri Roy, Kaushik R. Chowdhury',
@@ -129,7 +129,7 @@ const DATASETS = [
     descEn: "A channel dataset for wireless AI research built on real maps of more than 40 cities, with sparse and dense deployment variants. Provides channel matrices for user to base-station pairs so that deep-learning beamforming and CSI-feedback methods can be trained offline."
   },
   {
-    id: 'm3sc', name: 'M3SC', year: 2023,
+    id: 'm3sc', name: 'M3SC', year: 2023, month: '11',
     access: 'open',
     source: 'mixed',
     authors: 'Xiang Cheng, Ziwei Huang, Lu Bai, Haotian Zhang, et al.',
@@ -144,7 +144,7 @@ const DATASETS = [
     descEn: "A hybrid multimodal sensing-and-communication dataset that aligns physical space with electromagnetic space, pairing sensor observations with channel data for the same scene. Designed for joint sensing-communication studies in which geometry must stay consistent across modalities."
   },
   {
-    id: 'deepsense6g', name: 'DeepSense 6G', year: 2023,
+    id: 'deepsense6g', name: 'DeepSense 6G', year: 2023, month: '09',
     access: 'open',
     source: 'real',
     authors: 'Ahmed Alkhateeb, et al.',
@@ -159,7 +159,7 @@ const DATASETS = [
     descEn: "A large real-world sensing-communication dataset with more than one million synchronized samples: camera, GPS, LiDAR and 5G mmWave beam and power measurements collected across multiple cities and scenarios. Widely used as a benchmark for beam prediction and multimodal wireless learning."
   },
   {
-    id: 'sdcd', name: 'SDCD', year: 2024,
+    id: 'sdcd', name: 'SDCD', year: 2024, month: '03',
     access: 'open',
     source: 'sim',
     authors: 'Jihao Li, Jincheng Hu, Yanjun Huang, Zheng Chen, Bingzhao Gao, Jingjing Jiang, Yuanjian Zhang',
@@ -190,7 +190,7 @@ const DATASETS = [
     descEn: "A digital-twin data-generation framework that couples wireless ray tracing with photorealistic visual, radar and LiDAR simulation, so the same 3D scene yields both electromagnetic and perceptual observations. Suited to sensing-communication co-design and cross-modal pretraining."
   },
   {
-    id: 'synthsom', name: 'SynthSoM', year: 2025,
+    id: 'synthsom', name: 'SynthSoM', year: 2025, month: '05',
     access: 'open',
     source: 'sim',
     authors: 'Xiang Cheng, Ziwei Huang, Yong Yu, Lu Bai, Mingran Sun, et al.',
@@ -206,7 +206,7 @@ const DATASETS = [
     descEn: "A synthetic air-ground dataset for machine synesthesia (SoM): five representative scenarios, each with multiple simultaneous links and aligned multimodal observations. Targets joint optimization of sensing and communication over heterogeneous links."
   },
   {
-    id: 'multimodal-wireless', name: 'Multimodal-Wireless', year: 2025,
+    id: 'multimodal-wireless', name: 'Multimodal-Wireless', year: 2025, month: '11',
     access: 'open',
     source: 'sim',
     authors: 'Tianhao Mao, Le Liang, Jie Yang, Hao Ye, Shi Jin, Geoffrey Ye Li',
@@ -221,7 +221,7 @@ const DATASETS = [
     descEn: "A large open dataset coupling CARLA rendering with Sionna ray tracing: about 161,000 frames in which CSI is synchronized at 100 Hz with five sensor modalities. Built for multimodal wireless learning where channel state and scene appearance must be temporally aligned."
   },
   {
-    id: 'multimodal-nf', name: 'Multimodal-NF', year: 2026,
+    id: 'multimodal-nf', name: 'Multimodal-NF', year: 2026, month: '03',
     access: 'open',
     source: 'sim',
     authors: 'Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin',
@@ -236,7 +236,7 @@ const DATASETS = [
     descEn: "A wireless dataset for near-field low-altitude XL-MIMO, synchronizing near-field CSI with RGB, LiDAR and GPS observations. Addresses the near-field regime of large-aperture arrays where far-field plane-wave assumptions break down."
   },
   {
-    id: 'pml-cellulareye', name: 'PML-CellularEye', year: 2026,
+    id: 'pml-cellulareye', name: 'PML-CellularEye', year: 2026, month: '05',
     access: 'open',
     source: 'real',
     authors: 'Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You',
@@ -298,7 +298,7 @@ const DATASETS = [
     descEn: "A counter-UAV multimodal dataset with six synchronized sensor types: gimbal camera, wide-angle camera, RF front end (USRP-2955 with VERT2450 at 2.45 GHz), LiDAR (RoboSense EM4), mmWave radar (Arbe Phoenix, 77-81 GHz) and a microphone array. Covers six consumer DJI models over more than 30 minutes of flight, with fine-grained labels for model, 3D position, attitude and velocity, plus sample-processing code."
   },
   {
-    id: 'em-134k', name: 'EM-134K', year: 2026,
+    id: 'em-134k', name: 'EM-134K', year: 2026, month: '03',
     access: 'open',
     source: 'mixed',
     authors: 'Junyu Shen, Zhendong She, Chenghanyu Zhang, Yuchuang Sun, et al., Maosong Sun',
@@ -313,7 +313,7 @@ const DATASETS = [
     descEn: "An electromagnetic signal-text pretraining corpus for multimodal large language models: 134,107 instruction-tuning samples generated programmatically from more than 35 million real and simulated signals across 10 subsets (modulation recognition, parameter estimation, protocol identification, radar and communication jamming and anti-jamming, among others), formatted as LLaVA-style single-turn dialogues."
   },
   {
-    id: 'em-bench', name: 'EM-Bench', year: 2026,
+    id: 'em-bench', name: 'EM-Bench', year: 2026, month: '03',
     access: 'open',
     source: 'mixed',
     authors: 'Junyu Shen, Zhendong She, Chenghanyu Zhang, Yuchuang Sun, et al., Maosong Sun',
@@ -331,7 +331,7 @@ const DATASETS = [
   /* ---------- curator-verified additions ---------- */
 
   {
-    id: 'great-msd', name: 'Great-MSD', year: 2025,
+    id: 'great-msd', name: 'Great-MSD', year: 2025, month: '07',
     access: 'open',
     source: 'sim',
     authors: 'Kongwu Huang, Shiyi Mu, Jun Jiang, Yuan Gao, Shugong Xu',
@@ -346,7 +346,7 @@ const DATASETS = [
     descEn: "A low-altitude multimodal ISAC dataset generated on the Great-X platform, which rebuilds Sionna ray tracing inside Unreal Engine. Provides 100,000 samples with synchronized CSI, RGB, depth, radar, LiDAR and 3D coordinates and trajectories, together with a CSI-based 3D UAV localization baseline."
   },
   {
-    id: 'sensiverse', name: 'Sensiverse', year: 2023,
+    id: 'sensiverse', name: 'Sensiverse', year: 2023, month: '08',
     access: 'open',
     source: 'sim',
     authors: 'Jiajin Luo, Baojian Zhou, Yang Yu, Ping Zhang, et al. (Huawei)',
@@ -361,7 +361,7 @@ const DATASETS = [
     descEn: "Huawei's ISAC sensing-channel dataset covering more than 25 cities and 100 scenarios at 3.5, 10, 26 and 100 GHz, at a total scale of about 15 TB. Supports 3D environment reconstruction and monostatic or bistatic moving-target detection; fully simulated."
   },
   {
-    id: 'crosslayer-uav6g', name: 'Cross-layer UAV 6G', year: 2026,
+    id: 'crosslayer-uav6g', name: 'Cross-layer UAV 6G', year: 2026, month: '07',
     access: 'open',
     source: 'real',
     authors: 'Francesco Paolucci, Emilio Paolini, Massimo Satler, et al.',
@@ -407,7 +407,7 @@ const DATASETS = [
     descEn: "A measured passive-radar UAV tracking dataset that exploits LTE downlink signals with a digital array, providing range-Doppler maps together with GPS ground truth. Targeted at passive radar and ISAC research where the illuminator is a commercial cellular network."
   },
   {
-    id: 'drone-swarm-sounding', name: 'Oryx (Drone Swarm Sounding)', year: 2025,
+    id: 'drone-swarm-sounding', name: 'Oryx (Drone Swarm Sounding)', year: 2025, month: '07',
     access: 'open',
     source: 'real',
     authors: 'Julia Beuster, Carsten Andrich, Sebastian Giehl, Marc Miranda, et al.',
@@ -423,7 +423,7 @@ const DATASETS = [
     descEn: "TU Ilmenau's Oryx dataset, released alongside the Drone Swarm Sounding paper. It provides SISO complex channel frequency responses and position records among multiple static sounding nodes, supporting air-air and air-ground link analysis. Classified as partial CSI based on the released data format."
   },
   {
-    id: 'rfuav', name: 'RFUAV', year: 2025,
+    id: 'rfuav', name: 'RFUAV', year: 2025, month: '03',
     access: 'open',
     source: 'real',
     authors: 'Rui Shi, Xiaodong Yu, Shengming Wang, Yijia Zhang, Lu Xu, Peng Pan, Chunlai Ma',
@@ -438,7 +438,7 @@ const DATASETS = [
     descEn: "A large-scale RF drone detection and identification benchmark with about 1.3 TB of raw I/Q covering 37 drone models at multiple SNR levels, shipped with preprocessing and evaluation tooling."
   },
   {
-    id: 'cagedronerf', name: 'CageDroneRF', year: 2026,
+    id: 'cagedronerf', name: 'CageDroneRF', year: 2026, month: '01',
     access: 'open',
     source: 'mixed',
     authors: 'Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang',
@@ -453,7 +453,7 @@ const DATASETS = [
     descEn: "An RF drone detection and identification benchmark built from real captures plus systematic synthetic augmentation (SNR control, interference injection, frequency shifting), covering a broad set of contemporary models. Supports classification, open-set recognition and detection."
   },
   {
-    id: 'skyev', name: 'SkyEV', year: 2026,
+    id: 'skyev', name: 'SkyEV', year: 2026, month: '07',
     access: 'open',
     source: 'real',
     authors: 'Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno',
@@ -498,7 +498,7 @@ const DATASETS = [
     descEn: "A micro-Doppler signature image dataset of small aerial targets recorded with an X-band continuous-wave radar: 4849 images across six classes including RC planes, three-blade and long-blade rotors, quadrotors, a biomimetic bird and a mini helicopter."
   },
   {
-    id: 'mathworks-radar-drone', name: 'MathWorks Radar Drone', year: 2025,
+    id: 'mathworks-radar-drone', name: 'MathWorks Radar Drone', year: 2025, month: '02',
     access: 'open',
     source: 'real',
     authors: 'Zhongliang Guo, Samiur Rahman, Duncan Robertson',
@@ -513,7 +513,7 @@ const DATASETS = [
     descEn: "A micro-Doppler training set for radar-based drone classification, released by the University of St Andrews with MathWorks. Roughly 10.9 TB of radar returns from multiple drone types, intended for training deep classifiers on micro-Doppler spectrograms."
   },
   {
-    id: 'itu-aris-acoustic', name: 'ITU-ARIS Acoustic', year: 2026,
+    id: 'itu-aris-acoustic', name: 'ITU-ARIS Acoustic', year: 2026, month: '09',
     access: 'open',
     source: 'real',
     authors: 'İhsan Mert Muhacıroğlu, Tayfun Akgül',
@@ -574,7 +574,7 @@ const DATASETS = [
     descEn: "A visual drone detection dataset for domain-shift research, spanning 14 domains that vary viewpoint, real versus synthetic imagery, season and adverse weather. Provides background segmentation masks so performance can be broken down by background."
   },
   {
-    id: 'flyawarev2', name: 'FlyAwareV2', year: 2026,
+    id: 'flyawarev2', name: 'FlyAwareV2', year: 2026, month: '03',
     access: 'open',
     source: 'mixed',
     authors: 'Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh',
@@ -589,7 +589,7 @@ const DATASETS = [
     descEn: "A multimodal cross-domain UAV dataset for urban scene understanding that fuses real and synthetic imagery with RGB, depth and semantic labels under varying weather and day-night conditions. Synthetic depth comes directly from CARLA/UE 3D geometry; real samples (VisDrone for training, UAVid for testing) lack depth, so Marigold monocular estimation is used instead, meaning depth there is estimated rather than sensed and per-sample normalization removes absolute scale."
   },
   {
-    id: 'anyvisloc', name: 'AnyVisLoc', year: 2025,
+    id: 'anyvisloc', name: 'AnyVisLoc', year: 2025, month: '03',
     access: 'open',
     source: 'real',
     authors: 'Yibin Ye, Xichao Teng, Shuo Chen, Zhang Li, Leqi Liu, Qifeng Yu, Tao Tan',
@@ -604,7 +604,7 @@ const DATASETS = [
     descEn: "An absolute visual localization benchmark for UAVs under low-altitude multi-view conditions: about 18,000 images across multiple scenes and altitudes plus 2.5D reference maps, with a unified evaluation of mainstream AVL methods."
   },
   {
-    id: 'lae-uav', name: 'LAE UAV', year: 2025,
+    id: 'lae-uav', name: 'LAE UAV', year: 2025, month: '04',
     access: 'open',
     source: 'sim',
     authors: 'Zhengru Fang, Zhenghao Liu, Jingjing Wang, Senkang Hu, et al., Yuguang Fang',
@@ -695,7 +695,7 @@ const DATASETS = [
     descEn: "A UAV vehicle detection and tracking benchmark with roughly 80,000 annotated frames and 14 attribute types covering weather, flight altitude, viewpoint and occlusion."
   },
   {
-    id: 'uav123', name: 'UAV123', year: 2016,
+    id: 'uav123', name: 'UAV123', year: 2016, month: '09',
     access: 'open',
     source: 'real',
     authors: 'Matthias Mueller, Neil Smith, Bernard Ghanem',
@@ -770,7 +770,7 @@ const DATASETS = [
     descEn: "A drone acoustic detection dataset from Lund University and SAAB: a 12-element microphone array with nine fixed cameras (280 degrees total field of view) and a PTZ unit, deployed at the Ljungbyhed test range with several rotary- and fixed-wing drones. Direction-of-arrival processing localizes drones from their own noise out to several hundred metres, and recordings come with true positions. About 17.7 GiB."
   },
   {
-    id: 'luvira', name: 'LuViRA', year: 2024,
+    id: 'luvira', name: 'LuViRA', year: 2024, month: '02',
     access: 'open',
     source: 'real',
     authors: 'Ilayda Yaman, Guoda Tian, Martin Larsson, Patrik Persson, et al. (Lund University)',
@@ -788,7 +788,7 @@ const DATASETS = [
   /* ---------- 表1「彩色标签总览」补录（2026-10-08） ---------- */
 
   {
-    id: 'drone-rf-mendeley', name: 'DroneRF (Mendeley)', year: 2019,
+    id: 'drone-rf-mendeley', name: 'DroneRF (Mendeley)', year: 2019, month: '03',
     access: 'open',
     source: 'real',
     authors: "Mohammad F. Al-Sa'd, Mhd Saria Allahham, Amr Mohamed, Abdulla Al-Ali, Tamer Khattab, Aiman Erbad",
@@ -804,7 +804,7 @@ const DATASETS = [
     descEn: "A drone RF database from Qatar University: two NI-USRP2943R receivers at 2.4 GHz with 40 MHz instantaneous bandwidth each intercept the link between drone and controller for three drone models across power-off, connected, hovering, flying and recording modes. 227 segments (454 CSV files, about 40 GB) of RF samples plus drone-free background recordings."
   },
   {
-    id: 'drone-detection-dregon', name: 'Drone-detection (DREGON)', year: 2021,
+    id: 'drone-detection-dregon', name: 'Drone-detection (DREGON)', year: 2021, month: '12',
     access: 'open',
     source: 'real',
     authors: 'Fredrik Svanström, Fernando Alonso-Fernandez, Cristofer Englund',
@@ -819,7 +819,7 @@ const DATASETS = [
     descEn: "A multi-sensor drone detection dataset (DREGON) from Halmstad University and the Swedish Armed Forces, collected at three Swedish airports with automated PTZ tracking: 365 infrared and 285 visible-light sequences (203,328 annotated frames in total) plus 90 audio clips of drones, helicopters and background. Classes include three drone types and confusable targets such as birds and aircraft, binned by sensor-to-target distance following DRI criteria (near, mid, far, up to 200 m)."
   },
   {
-    id: 'anti-uav300', name: 'Anti-UAV300', year: 2021,
+    id: 'anti-uav300', name: 'Anti-UAV300', year: 2021, month: '01',
     access: 'open',
     source: 'real',
     authors: 'Nan Jiang, Kuiran Wang, Xiaoke Peng, Xuehui Yu, Qiang Wang, Junliang Xing, Guorong Li, Jian Zhao, Guodong Guo, Zhenjun Han',
@@ -836,7 +836,7 @@ const DATASETS = [
   },
 
   {
-    id: 'mmaud', name: 'MMAUD', year: 2024,
+    id: 'mmaud', name: 'MMAUD', year: 2024, month: '05',
     access: 'open',
     source: 'real',
     authors: 'Shenghai Yuan, Yizhuo Yang, Thien Hoang Nguyen, Thien-Minh Nguyen, Jianfei Yang, Fen Liu, Jianping Li, Han Wang, Lihua Xie',
@@ -855,7 +855,7 @@ const DATASETS = [
   /* ---------- 2026-11 新一轮补录（按 2026-11 检索结果核实） ---------- */
 
   {
-    id: 'isac-uav-ilmenau', name: 'ISAC UAV (TU Ilmenau)', year: 2023,
+    id: 'isac-uav-ilmenau', name: 'ISAC UAV (TU Ilmenau)', year: 2023, month: '03',
     access: 'request',
     source: 'real',
     authors: 'Julia Beuster, Carsten Andrich, Michael Döbereiner, Steffen Schieler, Maximilian Engelhardt, Christian Schneider, Reiner Thomä',
@@ -872,7 +872,7 @@ const DATASETS = [
   },
 
   {
-    id: 'multifly', name: 'MultiFly', year: 2026,
+    id: 'multifly', name: 'MultiFly', year: 2026, month: '10',
     access: 'pending',
     source: 'real',
     authors: 'Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers',
@@ -889,7 +889,7 @@ const DATASETS = [
   },
 
   {
-    id: 'a2a-uav', name: 'A2A-UAV', year: 2026,
+    id: 'a2a-uav', name: 'A2A-UAV', year: 2026, month: '11',
     access: 'preview',
     source: 'real',
     authors: 'Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu',
@@ -905,7 +905,7 @@ const DATASETS = [
   },
 
   {
-    id: 'drone-acoustic-16ch', name: '16-Ch UAV Acoustic', year: 2026,
+    id: 'drone-acoustic-16ch', name: '16-Ch UAV Acoustic', year: 2026, month: '10',
     access: 'open',
     source: 'real',
     authors: 'Huilong Wang, Peng Chen, Zhimin Chen, Yuye Liu',
@@ -920,7 +920,7 @@ const DATASETS = [
   },
 
   {
-    id: 'uav-flow', name: 'UAV-Flow', year: 2026,
+    id: 'uav-flow', name: 'UAV-Flow', year: 2026, month: '11',
     access: 'open',
     source: 'mixed',
     authors: 'Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu',
@@ -937,7 +937,7 @@ const DATASETS = [
   },
 
   {
-    id: 'u6g-wise', name: 'U6G-WISE', year: 2026,
+    id: 'u6g-wise', name: 'U6G-WISE', year: 2026, month: '11',
     access: 'open',
     source: 'real',
     authors: 'Yijia Feng, Hanzhong Zhang, Tao Tao, Ting Zhou, Yang Wang, Dong Li, Yunbo Hu, Zhenghang Zhu, Mingrui Zhu, Shuang Chen, Zhi Wang, Guangxing Li, Jingxin Liu, Liyu Cai',
@@ -953,7 +953,7 @@ const DATASETS = [
   },
 
   {
-    id: 'tsms-drone', name: 'TSMS-Drone', year: 2026,
+    id: 'tsms-drone', name: 'TSMS-Drone', year: 2026, month: '03',
     access: 'open',
     source: 'real',
     authors: 'Seung-Kyu Han, Young-Ho Jung',
@@ -969,7 +969,7 @@ const DATASETS = [
   },
 
   {
-    id: 'a2g-cir', name: 'A2G CIR (3.6 GHz)', year: 2025,
+    id: 'a2g-cir', name: 'A2G CIR (3.6 GHz)', year: 2025, month: '08',
     access: 'open',
     source: 'real',
     authors: 'Qiuming Zhu, Hangang Li, Kai Mao, Hanpeng Li, Xuhan Wen, Shaolong Zhang, Jie Wang',
@@ -984,7 +984,7 @@ const DATASETS = [
   },
 
   {
-    id: 'a2g-cir-rt', name: 'A2G CIR + RT (Multi-band)', year: 2026,
+    id: 'a2g-cir-rt', name: 'A2G CIR + RT (Multi-band)', year: 2026, month: '11',
     access: 'preview',
     source: 'mixed',
     authors: 'Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al.',
@@ -999,7 +999,7 @@ const DATASETS = [
   },
 
   {
-    id: 'uav-mm-bench', name: 'UAV Wireless MM-Bench', year: 2026,
+    id: 'uav-mm-bench', name: 'UAV Wireless MM-Bench', year: 2026, month: '03',
     access: 'open',
     source: 'sim',
     authors: 'Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti',
@@ -1015,7 +1015,7 @@ const DATASETS = [
   },
 
   {
-    id: 'ata', name: 'ATA', year: 2026,
+    id: 'ata', name: 'ATA', year: 2026, month: '06',
     access: 'pending',
     source: 'real',
     authors: 'Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen',
@@ -1032,7 +1032,7 @@ const DATASETS = [
 
   {
     parentId: 'aerpaw',
-    id: 'aerpaw-aadm', name: 'AERPAW AADM', year: 2026,
+    id: 'aerpaw-aadm', name: 'AERPAW AADM', year: 2026, month: '03',
     access: 'open',
     source: 'mixed',
     authors: 'Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc',
@@ -1047,7 +1047,7 @@ const DATASETS = [
   },
 
   {
-    id: 'tricross-d2d', name: 'TriCross-D2D', year: 2026,
+    id: 'tricross-d2d', name: 'TriCross-D2D', year: 2026, month: '06',
     access: 'preview',
     source: 'real',
     authors: 'Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu',
@@ -1063,7 +1063,7 @@ const DATASETS = [
   },
 
   {
-    id: 'tmrgbt-d2d', name: 'TMRGBT-D2D', year: 2025,
+    id: 'tmrgbt-d2d', name: 'TMRGBT-D2D', year: 2025, month: '10',
     access: 'preview',
     source: 'real',
     authors: 'Hexiang Hao, Yueping Peng, Zecong Ye, Baixuan Han, Wei Tang, Wenchao Kang, Xuekai Zhang, Qilong Li, Wenchao Liu',
@@ -1079,7 +1079,7 @@ const DATASETS = [
   },
 
   {
-    id: 'cpd-uav', name: 'CPD-UAV', year: 2026,
+    id: 'cpd-uav', name: 'CPD-UAV', year: 2026, month: '06',
     access: 'request',
     source: 'real',
     authors: 'Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying',
@@ -1095,7 +1095,7 @@ const DATASETS = [
   },
 
   {
-    id: "lacn", name: "LACN-Dataset", year: 2026,
+    id: "lacn", name: "LACN-Dataset", year: 2026, month: '04',
     access: "open",
     source: "real",
     authors: "Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui",
@@ -1110,7 +1110,7 @@ const DATASETS = [
     descEn: "A measured 5G NR low-altitude coverage dataset from UESTC and collaborators: paired RSRP, SINR and position logs recorded at four nominal UAV altitudes (about 75, 230, 400 and 500 m) before and after base-station configuration optimization. The paired structure supports before-and-after coverage comparison and deployment-parameter tuning for low-altitude networks; the radio data are derived KPIs rather than raw waveforms."
   },
   {
-    id: "live-ris", name: "LIVE-RIS", year: 2026,
+    id: "live-ris", name: "LIVE-RIS", year: 2026, month: '09',
     access: "open",
     source: "real",
     authors: "David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann",
@@ -1155,7 +1155,7 @@ const DATASETS = [
     descEn: "A multi-robot multimodal event-camera dataset (M3ED) from the University of Pennsylvania and collaborators, collected across UAVs, ground vehicles and quadruped robots with one acquisition framework. Sensors include synchronized event cameras, RGB and greyscale images, LiDAR, IMU and RTK. Only the aerial sequences are relevant to low-altitude research, hence the partial low-altitude flag."
   },
   {
-    id: "uav-mm3d", name: "UAV-MM3D", year: 2025,
+    id: "uav-mm3d", name: "UAV-MM3D", year: 2025, month: '11',
     access: "register",
     source: "sim",
     authors: "Longkun Zou, Jiale Wang, Rongqin Liang, Hai Wu, Ke Chen, Yaowei Wang",
@@ -1184,7 +1184,7 @@ const DATASETS = [
     descEn: "A measured 5G NR n258 (26 GHz) mmWave beam dataset from Tallinn University of Technology and the University of Essex, covering aerial UAV, ground and rooftop measurement points. Each record logs coordinates, SSB beam index, RSSI, RSRP, SINR and RSRQ. The metadata records are public but the files themselves are restricted and require a login with granted permission, hence the on-request access level."
   },
   {
-    id: "cooperative-uav-isac", name: "Cooperative Monostatic/Bistatic UAV ISAC", year: 2026,
+    id: "cooperative-uav-isac", name: "Cooperative Monostatic/Bistatic UAV ISAC", year: 2026, month: '08',
     access: "request",
     source: "real",
     authors: "Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu",
@@ -1200,7 +1200,7 @@ const DATASETS = [
   },
 
   {
-    id: 'huangpu-river', name: 'Huangpu River Water–Air', year: 2026,
+    id: 'huangpu-river', name: 'Huangpu River Water–Air', year: 2026, month: '09',
     access: 'open',
     source: 'sim',
     authors: 'Haofeng Zhong, Jianhua Mo',
@@ -1217,7 +1217,7 @@ const DATASETS = [
   },
 
   {
-    id: 'lambda', name: 'LAMBDA', year: 2026,
+    id: 'lambda', name: 'LAMBDA', year: 2026, month: '07',
     access: 'open',
     source: 'sim',
     authors: 'Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao',
@@ -1526,6 +1526,8 @@ function filtered() {
 
 /* ---------------- render: cards ---------------- */
 function cardHtml(ds) {
+  /* 月份只填已核实到首次公开月条目；未核实的保留纯年份，避免编造 */
+  const yearLabel = ds.month ? `${ds.year}-${ds.month}` : String(ds.year);
   const alt = ds.siteAlt ? `<a class="link-btn" href="${ds.siteAlt}" target="_blank" rel="noopener">${t('card.alt')}</a>` : '';
   const c = csiOf(ds), src = sourceOf(ds), acc = accessOf(ds);
   /* 中文界面保留「中文主文案 + 英文小字」的原有双层结构；英文界面只给英文，避免中英混排 */
@@ -1540,7 +1542,7 @@ function cardHtml(ds) {
         <div class="org">${escapeHtml(fieldOf(ds, 'org'))}</div>
       </div>
       <div class="badges">
-        <span class="badge-year">${ds.year}</span>
+        <span class="badge-year">${yearLabel}</span>
         <span class="badge-csi csi-${c.key}" title="${escapeHtml(c.note)}">${c.label}</span>
         <span class="badge-source src-${src.key}" title="${t('card.sourceTip')}${escapeHtml(src.note)}">${src.label}</span>
         ${acc.key === 'open' ? '' :

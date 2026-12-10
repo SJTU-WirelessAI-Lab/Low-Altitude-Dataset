@@ -257,6 +257,7 @@ NOTES = {
 '红外见于 Anti-UAV300、Drone-detection、NeoDrone 与 PML-CellularEye（部分）；'
 '声学见于 DroneRFc-MM、Drone-detection、LuViRA、ITU-ARIS Acoustic、DADS 与 Lund UAV Audio。',
 '- **年份**：以 LAMBDA 论文表1 为准；个别数据集论文发表年与数据集发布年不同，已在详情中注明出处。',
+'- **月份**：网页卡片在核实到首次公开月时显示「年-月」（优先取数据集托管平台发布日期，其次取配套论文首次公开月）；未核实到月份的条目仅显示年份，不作推测。',
 '- **链接**：优先给出数据集官方主页；如官网不稳定，另附备用镜像或代码仓库链接。',
 '- **范围**：聚焦低空/UAV 通感一体化相关，同时收录必要的上游经典基准（如 KITTI、DeepMIMO 等）、'
 '低空安防常用的射频/雷达探测数据集（DroneRF 系列、RFUAV、LSS-FMCWR 等）与电磁信号理解数据集（EM-134K / EM-Bench）。',
@@ -308,6 +309,8 @@ NOTES = {
 'Lund UAV Audio.',
 '- **Year**: follows Table 1 of the LAMBDA paper; where a dataset paper year differs from the dataset release year, '
 'the venue is noted in the detail entry.',
+'- **Month**: card badges show `YYYY-MM` when a first-publication month could be verified (dataset repository release '
+'date first, then the accompanying paper); entries without a verified month keep the year only.',
 '- **Links**: the official dataset homepage is preferred; where it is unstable, a mirror or code repository is added.',
 '- **Scope**: focused on low-altitude / UAV ISAC, while also including the necessary upstream classics (KITTI, '
 'DeepMIMO, etc.), the RF and radar detection datasets commonly used in low-altitude security (DroneRF series, RFUAV, '

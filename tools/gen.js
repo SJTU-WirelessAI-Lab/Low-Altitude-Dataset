@@ -47,7 +47,7 @@ const out={
   },
   modalities: M.map(m=>({key:m.key,zh:m.zh,en:m.en,core:!!m.core})),
   datasets: D.map(d=>({
-    id:d.id,name:d.name,year:d.year,authors:d.authors,org:d.org,venue:d.venue,
+    id:d.id,name:d.name,year:d.year, ...(d.month?{month:d.month}:{}), authors:d.authors,org:d.org,venue:d.venue,
     site:d.site, ...(d.siteAlt?{siteAlt:d.siteAlt}:{}), paper:d.paper,
     access: d.access || 'open',
     source: d.source,

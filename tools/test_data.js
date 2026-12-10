@@ -233,6 +233,17 @@ ck('结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), '显示 7
 ck('卡片无 undefined 链接', /href="undefined"/.test(els['#grid-host'].innerHTML), false);
 ck('无正式论文标签数', (els['#grid-host'].innerHTML.match(/无正式论文/g) || []).length, 7);
 
+/* 月份：只给核实到首次公开月的条目显示 YYYY-MM，其余保留纯年份 */
+const MONTH_RE = /^(0[1-9]|1[0-2])$/;
+const HC = els['#grid-host'].innerHTML;
+ck('月份字段格式合法', D.filter(d => d.month && !MONTH_RE.test(d.month)).map(d => d.id), []);
+ck('有月份条目数', D.filter(d => d.month).length, 54);
+ck('无月份条目不编造', byId['visdrone'].month === undefined, true);
+ck('16-Ch 声学数据集月份', [byId['drone-acoustic-16ch'].year, byId['drone-acoustic-16ch'].month], [2026, '10']);
+ck('卡片 YYYY-MM 徽章数', (HC.match(/<span class="badge-year">\d{4}-\d{2}<\/span>/g) || []).length, 54);
+ck('卡片纯年份徽章数', (HC.match(/<span class="badge-year">\d{4}<\/span>/g) || []).length, 24);
+ck('截图目标卡片显示 2026-10', HC.includes('<span class="badge-year">2026-10</span>'), true);
+
 const exportData = JSON.parse(fs.readFileSync('data/datasets.json', 'utf8')).datasets;
 const normalize = data => JSON.parse(JSON.stringify(data));
 const datasetById = new Map(D.map(d => [d.id, d]));
@@ -258,6 +269,9 @@ ck('网页与 JSON 双语说明', D.filter(d => {
   const x = exportedById.get(d.id);
   return !x || x.descZh !== d.descZh || x.descEn !== d.descEn;
 }).map(d => d.id), []);
+/* 月份必须显式透传；无月份的条目不应写出空字段 */
+ck('月份透传 datasets.json', D.filter(d => d.month && exportedById.get(d.id)?.month !== d.month).map(d => d.id), []);
+ck('JSON 无空月份字段', exportData.filter(d => 'month' in d && !d.month).map(d => d.id), []);
 pick('wtype', 'Radar I/Q');
 ck('雷达 I/Q 使用细分类型筛选', ctx.__f().some(d => d.id === 'tsms-drone'), true);
 ck('雷达 I/Q 筛选排除纯射频条目', ctx.__f().some(d => d.id === 'rfuav'), false);
@@ -318,6 +332,7 @@ ck('英文卡片无 undefined 链接', /href="undefined"/.test(HE), false);
 ck('英文卡片机构已英文化', HE.includes('浙江大学') || HE.includes('中国科学院大学'), false);
 ck('英文卡片按钮文案', HE.includes('Dataset site') && HE.includes('>Authors<'), true);
 ck('英文卡片无正式论文标签', (HE.match(/No paper</g) || []).length, 7);
+ck('英文卡片月份格式不变', (HE.match(/<span class="badge-year">\d{4}-\d{2}<\/span>/g) || []).length, 54);
 /* 作者中文人名保留原文，不应因英文化而丢失 */
 ck('英文卡片保留中文作者名', HE.includes('史治国'), true);
 
