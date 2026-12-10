@@ -1402,13 +1402,25 @@ const TEAM_KEYS = [...new Set(DATASETS.map(ds => TEAM_OF.get(ds.id) || 'other'))
   });
 const teamOf = ds => TEAM_OF.get(ds.id) || 'other';
 
+/* 作者字段是逗号分隔字符串，混有 et al. 与团队署名。
+   解析后按出现次数降序排列，全部 390 位作者都进入分面，折叠只控制默认可见数量。 */
+const AUTHOR_STOP = /et\s*al\.?|团队|team|社区整理/i;
+function authorsOf(ds) {
+  return [...new Set((ds.authors || '').split(/[,，]/).map(s => s.trim())
+    .filter(s => s && s.length <= 40 && !AUTHOR_STOP.test(s)))];
+}
+const AUTHOR_COUNT = new Map();
+for (const ds of DATASETS) for (const a of authorsOf(ds)) AUTHOR_COUNT.set(a, (AUTHOR_COUNT.get(a) || 0) + 1);
+const AUTHOR_KEYS = [...AUTHOR_COUNT.keys()]
+  .sort((a, b) => (AUTHOR_COUNT.get(b) - AUTHOR_COUNT.get(a)) || a.localeCompare(b));
+
 /* 筛选状态：q 为关键字，facets 每个维度一个 Set（空集 = 该维度不设限）。
    行内多选取「或」，跨行取「且」；模态行是唯一的例外，多选取「同时具备」。 */
 const EMPTY_FACETS = () => ({
   scope: new Set(), year: new Set(), mod: new Set(), chan: new Set(),
-  wtype: new Set(), access: new Set(), source: new Set(), team: new Set()
+  wtype: new Set(), access: new Set(), source: new Set(), team: new Set(), author: new Set()
 });
-const state = { q: '', sort: 'year-desc', view: 'grid', facets: EMPTY_FACETS() };
+const state = { q: '', sort: 'year-desc', view: 'grid', facets: EMPTY_FACETS(), expanded: new Set() };
 
 /* ---------------- helpers ---------------- */
 const $  = (s, r = document) => r.querySelector(s);
@@ -1547,6 +1559,12 @@ const FACET_DEFS = [
     values: () => TEAM_KEYS,
     label: v => t('team.' + v),
     hit: (ds, v) => teamOf(ds) === v
+  },
+  {
+    key: 'author', labelKey: 'facet.author', hintKey: 'facet.author.hint', limit: 9,
+    values: () => AUTHOR_KEYS,
+    label: v => v,
+    hit: (ds, v) => authorsOf(ds).includes(v)
   }
 ];
 
@@ -1745,11 +1763,15 @@ function renderFacets() {
   host.innerHTML = FACET_DEFS.map(def => {
     const vals = typeof def.values === 'function' ? def.values() : def.values;
     const sel = state.facets[def.key];
-    const chips = vals.map(v => {
+    const expanded = state.expanded.has(def.key);
+    /* 折叠时仍保留已选中的值，避免选了靠后的作者却看不到高亮 */
+    const shown = (def.limit && !expanded && vals.length > def.limit)
+      ? vals.filter((v, i) => i < def.limit || (sel && sel.has(String(v)))) : vals;
+    const chips = shown.map(v => {
       /* 年份取值是数字，而选中集合存的是 data-value 里的字符串，统一转成字符串再比较，
          否则年份胶囊永远不会高亮（筛选生效但看起来没选中） */
       const key = String(v);
-      const on = sel.has(key);
+      const on = !!(sel && sel.has(key));
       const n = countOf(def, v);
       const cls = ['f-chip'];
       if (def.sub && def.sub(v)) cls.push('sub');
@@ -1759,9 +1781,13 @@ function renderFacets() {
         + ` data-value="${escapeHtml(key)}" aria-pressed="${on}">`
         + `${escapeHtml(def.label(v))}<span class="n">${n}</span></button>`;
     }).join('');
+    const hidden = vals.length - shown.length;
+    const more = def.limit && vals.length > def.limit
+      ? `<button type="button" class="f-more" data-more="${def.key}">`
+        + `${expanded ? t('facet.less') : t('facet.more') + ' +' + hidden}</button>` : '';
     const hint = def.hintKey ? ` title="${escapeHtml(t(def.hintKey))}"` : '';
     return `<div class="facet-row"><span class="facet-name"${hint}>${t(def.labelKey)}</span>`
-      + `<div class="facet-values">${chips}</div></div>`;
+      + `<div class="facet-values">${chips}${more}</div></div>`;
   }).join('');
 
   const n = activeFilterCount();
@@ -1817,6 +1843,13 @@ function bind() {
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; renderCards(); });
 
   $('#facets').addEventListener('click', e => {
+    const more = e.target.closest('.f-more');
+    if (more) {
+      const k = more.dataset.more;
+      if (state.expanded.has(k)) state.expanded.delete(k); else state.expanded.add(k);
+      renderFacets();
+      return;
+    }
     const chip = e.target.closest('.f-chip');
     if (!chip) return;
     const sel = state.facets[chip.dataset.facet];
@@ -1829,6 +1862,7 @@ function bind() {
   $('#reset').addEventListener('click', () => {
     state.q = '';
     state.facets = EMPTY_FACETS();
+    state.expanded = new Set();
     state.sort = 'year-desc';
     $('#search').value = '';
     $('#sort').value = 'year-desc';

@@ -21,7 +21,7 @@ vm.runInContext(src + `
 ;globalThis.__M = MODALITIES; globalThis.__D = DATASETS; globalThis.__st = state;
 globalThis.__f = filtered; globalThis.__cards = renderCards; globalThis.__mx = renderMatrix;
 globalThis.__wireless = WIRELESS_BY_ID; globalThis.__facets = renderFacets; globalThis.__stats = renderStats;
-globalThis.__setLang = setLang; globalThis.__t = t; globalThis.__I18N = I18N;
+globalThis.__authors = authorsOf; globalThis.__AUTHOR_KEYS = AUTHOR_KEYS; globalThis.__setLang = setLang; globalThis.__t = t; globalThis.__I18N = I18N;
 globalThis.__lang = () => LANG; globalThis.__wl = wlLabel; globalThis.__fo = fieldOf;`, ctx);
 
 const M = ctx.__M, D = ctx.__D, st = ctx.__st;
@@ -202,8 +202,8 @@ const facCount = (k, v) => {
     '"[^>]*>[^<]*<span class="n">(\\d+)</span>'));
   return m ? Number(m[1]) : null;
 };
-ck('分面维度行数', (FAC().match(/class="facet-row"/g) || []).length, 8);
-ck('分面胶囊总数', (FAC().match(/class="f-chip/g) || []).length, 63);
+ck('分面维度行数', (FAC().match(/class="facet-row"/g) || []).length, 9);
+ck('分面胶囊总数', (FAC().match(/class="f-chip/g) || []).length, 72);
 ck('模态行胶囊数', (FAC().match(/data-facet="mod"/g) || []).length, 10);
 ck('补充模态虚线胶囊数', (FAC().match(/class="f-chip sub"/g) || []).length, 3);
 ck('年份胶囊数', (FAC().match(/data-facet="year"/g) || []).length, 11);
@@ -218,8 +218,31 @@ ck('研究团队计数', ['nuaa','armed','seu','zju','kuleuven','asu','sjtu','nc
 ck('研究团队计数闭合到总数', ['nuaa','armed','seu','zju','kuleuven','asu','sjtu','ncsu','ilmenau','sweden','other']
    .reduce((n,v) => n + facCount('team', v), 0), 83);
 ck('无线类型计数（MIMO CSI / 无适用）', [facCount('wtype', 'MIMO CSI'), facCount('wtype', 'none')], [17, 30]);
+
+/* 作者分面：全部署名作者进入维度，默认折叠，展开可见全体 */
+ck('作者总数', ctx.__AUTHOR_KEYS.length, 390);
+ck('作者默认显示胶囊数', (FAC().match(/data-facet="author"/g) || []).length, 9);
+ck('作者行更多按钮', (FAC().match(/data-more="author"/g) || []).length, 1);
+ck('作者行更多文案', (FAC().match(/class="f-more"[^>]*>([^<]+)</) || [])[1], '更多 +381');
+ck('作者解析剔除 et al 与团队署名',
+   ctx.__D.filter(d => /et al|团队|AISKYEYE team/.test(ctx.__authors(d).join(' '))).map(d => d.id), []);
+ck('首位作者计数', facCount('author', ctx.__AUTHOR_KEYS[0]), 4);
+ck('选中靠后作者仍可见', (() => {
+  const v = ctx.__AUTHOR_KEYS[200]; pick('author', v); ctx.__facets();
+  return (FAC().match(/data-facet="author"/g) || []).length;
+})(), 10);
+clearFacets(); ctx.__facets();
+ck('展开后作者胶囊数', (() => {
+  st.expanded.add('author'); ctx.__facets();
+  return (FAC().match(/data-facet="author"/g) || []).length;
+})(), 390);
+ck('展开后仍可收起', (FAC().match(/data-more="author"/g) || []).length, 1);
+st.expanded.clear(); ctx.__facets();
+ck('作者筛选命中数', (() => {
+  pick('author', 'Ahmed Alkhateeb'); const n = ctx.__f().length; clearFacets(); return n;
+})(), 4);
 ck('分面行标签', [...FAC().matchAll(/class="facet-name"[^>]*>([^<]+)</g)].map(m => m[1]),
-   ['范围', '年份', '模态', '信道数据', '无线类型', '获取方式', '数据来源', '研究团队']);
+   ['范围', '年份', '模态', '信道数据', '无线类型', '获取方式', '数据来源', '研究团队', '作者']);
 ck('重置按钮初始文案', els['#reset'].textContent, '重置');
 ck('选中态与按下态', (FAC().match(/aria-pressed="true"/g) || []).length, 0);
 
@@ -337,9 +360,9 @@ ck('英文矩阵年份带月份数', mxYM(), 59);
 
 ctx.__facets();
 const FACE = FAC();
-ck('英文分面行数', (FACE.match(/class="facet-row"/g) || []).length, 8);
+ck('英文分面行数', (FACE.match(/class="facet-row"/g) || []).length, 9);
 ck('英文分面行标签', [...FACE.matchAll(/class="facet-name"[^>]*>([^<]+)</g)].map(m => m[1]),
-   ['Scope', 'Year', 'Modality', 'Channel data', 'Wireless type', 'Access', 'Data source', 'Research team']);
+   ['Scope', 'Year', 'Modality', 'Channel data', 'Wireless type', 'Access', 'Data source', 'Research team', 'Author']);
 /* data-value 里保留数据原始（中文）取值用于筛选，不算文案泄漏 */
 ck('英文分面胶囊无中文', CJK.test(FACE.replace(/data-value="[^"]*"/g, '')), false);
 ck('英文重置按钮', els['#reset'].textContent, 'Reset');
