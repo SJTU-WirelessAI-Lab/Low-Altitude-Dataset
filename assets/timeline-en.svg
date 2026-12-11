@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="Cumulative low-altitude datasets, 2015 to 2026: the total grows from 0 to 69, of which 10 provide full CSI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="Cumulative low-altitude datasets, 2015 to 2026: the total grows from 0 to 70, of which 10 provide full CSI">
 <title>Cumulative low-altitude datasets (2015–2026)</title>
-<desc>Solid blue line: cumulative count of all low-altitude datasets, reaching 69 by the end of 2026. Dashed teal line: the subset providing full MIMO channel CSI, 10. Source data carries publication year only, so points fall at year ends.</desc>
+<desc>Solid blue line: cumulative count of all low-altitude datasets, reaching 70 by the end of 2026. Dashed teal line: the subset providing full MIMO channel CSI, 10. Source data carries publication year only, so points fall at year ends.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
   .bg { fill: #ffffff; }
@@ -22,7 +22,7 @@
 <rect class="bg" x="0" y="0" width="860" height="440" rx="10"/>
 <text class="ttl" x="58" y="30">Cumulative low-altitude datasets (2015–2026)</text>
 <line x1="58" y1="54" x2="82" y2="54" stroke="#3F8ADB" stroke-width="2.5" stroke-linecap="round"/>
-<text class="sub" x="90" y="58">All low-altitude datasets (69)</text>
+<text class="sub" x="90" y="58">All low-altitude datasets (70)</text>
 <line x1="318" y1="54" x2="342" y2="54" stroke="#17A07F" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round"/>
 <text class="sub" x="350" y="58">With full CSI (csi = 1, 10)</text>
 <line class="grid" x1="58" y1="384.0" x2="768" y2="384.0"/>
@@ -54,8 +54,8 @@
 <text class="tick" x="638.9" y="404" text-anchor="middle">2024</text>
 <text class="tick" x="703.5" y="404" text-anchor="middle">2025</text>
 <text class="tick" x="768.0" y="404" text-anchor="middle">2026</text>
-<path class="area" d="M 58.0 384.0 L 58.0 384.0 L 122.5 379.6 L 187.1 379.6 L 251.6 366.5 L 316.2 362.1 L 380.7 362.1 L 445.3 353.4 L 509.8 349.0 L 574.4 327.2 L 638.9 292.2 L 703.5 213.5 L 768.0 82.4 L 768.0 384.0 Z"/>
-<path d="M 58.0 384.0 L 122.5 379.6 L 187.1 379.6 L 251.6 366.5 L 316.2 362.1 L 380.7 362.1 L 445.3 353.4 L 509.8 349.0 L 574.4 327.2 L 638.9 292.2 L 703.5 213.5 L 768.0 82.4" fill="none" stroke="#3F8ADB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="area" d="M 58.0 384.0 L 58.0 384.0 L 122.5 379.6 L 187.1 379.6 L 251.6 366.5 L 316.2 362.1 L 380.7 362.1 L 445.3 353.4 L 509.8 349.0 L 574.4 327.2 L 638.9 292.2 L 703.5 213.5 L 768.0 78.0 L 768.0 384.0 Z"/>
+<path d="M 58.0 384.0 L 122.5 379.6 L 187.1 379.6 L 251.6 366.5 L 316.2 362.1 L 380.7 362.1 L 445.3 353.4 L 509.8 349.0 L 574.4 327.2 L 638.9 292.2 L 703.5 213.5 L 768.0 78.0" fill="none" stroke="#3F8ADB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 58.0 384.0 L 122.5 384.0 L 187.1 384.0 L 251.6 384.0 L 316.2 384.0 L 380.7 384.0 L 445.3 384.0 L 509.8 384.0 L 574.4 370.9 L 638.9 366.5 L 703.5 353.4 L 768.0 340.3" fill="none" stroke="#17A07F" stroke-width="2.4" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="58.0" cy="384.0" r="3" fill="#3F8ADB"/>
 <circle cx="122.5" cy="379.6" r="3" fill="#3F8ADB"/>
@@ -68,7 +68,7 @@
 <circle cx="574.4" cy="327.2" r="3" fill="#3F8ADB"/>
 <circle cx="638.9" cy="292.2" r="3" fill="#3F8ADB"/>
 <circle cx="703.5" cy="213.5" r="3" fill="#3F8ADB"/>
-<circle cx="768.0" cy="82.4" r="3" fill="#3F8ADB"/>
+<circle cx="768.0" cy="78.0" r="3" fill="#3F8ADB"/>
 <circle cx="58.0" cy="384.0" r="3" fill="#17A07F"/>
 <circle cx="122.5" cy="384.0" r="3" fill="#17A07F"/>
 <circle cx="187.1" cy="384.0" r="3" fill="#17A07F"/>
@@ -81,7 +81,7 @@
 <circle cx="638.9" cy="366.5" r="3" fill="#17A07F"/>
 <circle cx="703.5" cy="353.4" r="3" fill="#17A07F"/>
 <circle cx="768.0" cy="340.3" r="3" fill="#17A07F"/>
-<text class="tick" x="778.0" y="86.4" fill="#3F8ADB" font-weight="500" font-size="12">69</text>
+<text class="tick" x="778.0" y="82.0" fill="#3F8ADB" font-weight="500" font-size="12">70</text>
 <text class="tick" x="778.0" y="344.3" fill="#17A07F" font-weight="500" font-size="12">10</text>
 <text class="tick" x="58" y="424">Cumulative counts settle at each year end; source data is year-granular only</text>
 </svg>
