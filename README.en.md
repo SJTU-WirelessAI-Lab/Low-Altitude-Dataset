@@ -2,13 +2,18 @@
 
 [中文](README.md) ｜ **English**
 
+> ### 🌐 Browse online (recommended)
+>
+> **[sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset](https://sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset/)**
+>
+> Searchable, facet-filterable, with a modality coverage matrix and timeline — the web version is the primary way to browse this index.
+
 An open catalogue of datasets for **low-altitude economy** and **UAV integrated sensing and communication (ISAC)** research. Every entry reports its **name, official website, release year, authors / affiliation** and a **modality coverage comparison**.
 
 The catalogue is built on Table 1 of **[LAMBDA: A Low-Altitude Multimodal Base Dataset for UAV Sensing and Communication](https://arxiv.org/abs/2607.03826)** (arXiv:2607.03826), with official pages and paper links verified entry by entry. It extends that table with public datasets on ISAC simulation and measurement, RF and radar detection, acoustic sensing, and UAV vision and multimodal perception.
 
 > Overview, matrix and details are all split into two tables by **whether low-altitude / UAV scenarios are involved**: **low-altitude datasets** and **general / upstream benchmarks** (the latter contain no low-altitude scenarios at all). Low-altitude entries are further colour-coded by **channel-level data**: 🟢 full CSI, 🟡 partial CSI, 🔵 RF signal only (waveform, spectrum or RF metrics, no CSI), ⚪ none.
 
-> 🌐 **Browse online**: [sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset](https://sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset/) — searchable, filterable, with a comparison matrix.
 > 📦 **Structured data**: [data/datasets.json](https://cdn.jsdelivr.net/gh/SJTU-WirelessAI-Lab/Low-Altitude-Dataset@main/data/datasets.json) — served by jsDelivr as `application/json` and directly fetchable; the CDN caches, so treat the in-repo file at the same path as authoritative.
 
 **Growth**: the catalogue currently covers publication years up to 2026, with **70** low-altitude entries in total, **10** of which provide full MIMO channel CSI. The chart below accumulates by publication year: the solid line counts all low-altitude entries, the dashed line those with full CSI.

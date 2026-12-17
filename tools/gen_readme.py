@@ -34,8 +34,9 @@ S = {
  'partition': '> 总览、矩阵与详情均按**是否涉及低空 / UAV 场景**拆为两张表：**低空相关数据集**与**通用 / 上游基准数据集**'
               '（后者完全不含低空场景）。低空部分另按**信道级数据**用颜色区分：🟢 有 CSI、🟡 部分 CSI、'
               '🔵 仅射频信号（波形、频谱或射频指标，无 CSI）、⚪ 均无。',
- 'online': '> 🌐 **在线浏览**：[sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset]'
-           '(https://sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset/)（可搜索、可筛选、含对比矩阵）。',
+ 'online': '> ### 🌐 在线浏览（推荐）\n>\n> **[sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset]'
+           '(https://sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset/)**\n>\n> '
+           '可搜索、按分面筛选，含模态覆盖对比矩阵与增长趋势图，建议优先使用网页版。',
  'json': '> 📦 **结构化数据**：[data/datasets.json](https://cdn.jsdelivr.net/gh/SJTU-WirelessAI-Lab/'
          'Low-Altitude-Dataset@main/data/datasets.json)（jsDelivr CDN，返回 `application/json`，可直接 fetch；'
          'CDN 有缓存延迟，数据更新以仓库内同路径文件为准）。',
@@ -128,8 +129,10 @@ S = {
               'are involved**: **low-altitude datasets** and **general / upstream benchmarks** (the latter contain no '
               'low-altitude scenarios at all). Low-altitude entries are further colour-coded by **channel-level data**: '
               '🟢 full CSI, 🟡 partial CSI, 🔵 RF signal only (waveform, spectrum or RF metrics, no CSI), ⚪ none.',
- 'online': '> 🌐 **Browse online**: [sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset]'
-           '(https://sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset/) — searchable, filterable, with a comparison matrix.',
+ 'online': '> ### 🌐 Browse online (recommended)\n>\n> **[sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset]'
+           '(https://sjtu-wirelessai-lab.github.io/Low-Altitude-Dataset/)**\n>\n> '
+           'Searchable, facet-filterable, with a modality coverage matrix and timeline — the web version is the '
+           'primary way to browse this index.',
  'json': '> 📦 **Structured data**: [data/datasets.json](https://cdn.jsdelivr.net/gh/SJTU-WirelessAI-Lab/'
          'Low-Altitude-Dataset@main/data/datasets.json) — served by jsDelivr as `application/json` and directly '
          'fetchable; the CDN caches, so treat the in-repo file at the same path as authoritative.',
@@ -424,10 +427,11 @@ def build(lang):
 
     w(t['title'] + '\n\n')
     w(t['langbar'] + '\n\n')
+    w(t['online'] + '\n\n')
     w(t['intro1'] + '\n\n')
     w(t['intro2'] + '\n\n')
     w(t['partition'] + '\n\n')
-    w(t['online'] + '\n' + t['json'] + '\n\n')
+    w(t['json'] + '\n\n')
     w(t['growth'].format(ymax=chart_y1, n=n_la, c=la_csi) + '\n\n')
     w(f"![{t['chart_alt'].format(y0=chart_y0, y1=chart_y1)}]({t['chart_src']})\n\n")
     w('---\n\n')
