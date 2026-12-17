@@ -19,4 +19,4 @@ jobs:
       - run: node tools/gen.js
       - run: python tools/gen_readme.py
       - run: python tools/gen_chart.py
-      - run: git diff --exit-code -- data/datasets.json README.md README.zh-CN.md assets/timeline.svg assets/timeline-en.svg
+      - run: git diff --exit-code -- data/datasets.json README.md README.en.md assets/timeline.svg assets/timeline-en.svg

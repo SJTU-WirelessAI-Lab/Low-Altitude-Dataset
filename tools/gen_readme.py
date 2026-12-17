@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Generate README.md (English) and README.zh-CN.md (Chinese) from data/datasets.json.
+"""Generate README.md (Chinese, default) and README.en.md (English) from data/datasets.json.
 
 Single source of truth: assets/app.js -> data/datasets.json -> this script.
 
 Usage (repository root):
     python tools/gen_readme.py
 
-The Chinese output reproduces the previously hand-maintained README.md verbatim
+The Chinese output reproduces the previously hand-maintained README verbatim
 (including the wireless-data-type index section that an earlier revision of this
 script did not emit), so the two can be diffed against each other.
 """
@@ -25,7 +25,7 @@ ICON = {1: ('✓', 'assets/icon-yes.svg'), 0.5: ('△', 'assets/icon-part.svg'),
 S = {
 'zh': {
  'title': '# 低空数据集索引 · Low-Altitude Datasets',
- 'langbar': '**中文** ｜ [English](README.md)',
+ 'langbar': '**中文** ｜ [English](README.en.md)',
  'intro1': '面向**低空经济**与**UAV通感一体化（ISAC）**研究的开源数据集汇编，系统收集并展示已有数据集，'
            '统一给出**名称、官方网站链接、发布年份、作者/机构**以及**模态覆盖对比**。',
  'intro2': '清单以 **[LAMBDA: A Low-Altitude Multimodal Base Dataset for UAV Sensing and Communication]'
@@ -116,7 +116,7 @@ S = {
 },
 'en': {
  'title': '# Low-Altitude Datasets · An Open Dataset Index',
- 'langbar': '[中文](README.zh-CN.md) ｜ **English**',
+ 'langbar': '[中文](README.md) ｜ **English**',
  'intro1': 'An open catalogue of datasets for **low-altitude economy** and **UAV integrated sensing and communication '
            '(ISAC)** research. Every entry reports its **name, official website, release year, authors / affiliation** '
            'and a **modality coverage comparison**.',
@@ -572,7 +572,7 @@ def build(lang):
     return out.getvalue()
 
 
-io.open('README.md', 'w', encoding='utf-8', newline='\n').write(build('en'))
-io.open('README.zh-CN.md', 'w', encoding='utf-8', newline='\n').write(build('zh'))
-print('README.md (en) + README.zh-CN.md (zh) written. datasets =', total,
+io.open('README.md', 'w', encoding='utf-8', newline='\n').write(build('zh'))
+io.open('README.en.md', 'w', encoding='utf-8', newline='\n').write(build('en'))
+print('README.md (zh, default) + README.en.md (en) written. datasets =', total,
       '| low-altitude =', n_la, '| general =', n_gen)
