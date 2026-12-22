@@ -16,7 +16,7 @@
 
 > 📦 **结构化数据**：[data/datasets.json](https://cdn.jsdelivr.net/gh/SJTU-WirelessAI-Lab/Low-Altitude-Dataset@main/data/datasets.json)（jsDelivr CDN，返回 `application/json`，可直接 fetch；CDN 有缓存延迟，数据更新以仓库内同路径文件为准）。
 
-**增长趋势**：当前索引覆盖至 2026 出版年，低空相关索引条目累计 **70** 个，其中 **10** 个提供完整 MIMO 信道 CSI。下图按出版年分组累计：实线为全部低空相关索引条目，虚线为含完整 CSI 者。
+**增长趋势**：当前索引覆盖至 2026 出版年，低空相关索引条目累计 **77** 个，其中 **10** 个提供完整 MIMO 信道 CSI。下图按出版年分组累计：实线为全部低空相关索引条目，虚线为含完整 CSI 者。
 
 ![低空索引条目累计数量（2015–2026）](assets/timeline.svg)
 
@@ -35,15 +35,15 @@
 
 ## 数据集总览
 
-共 **84** 条索引记录（含本文 LAMBDA），时间跨度 **2012–2026**；其中**低空相关 70 个**、**通用 / 上游基准 14 个**。
+共 **91** 条索引记录（含本文 LAMBDA），时间跨度 **2012–2026**；其中**低空相关 77 个**、**通用 / 上游基准 14 个**。
 
 **信道级数据标注**：🟢 有 CSI（完整 MIMO 信道）、🟡 部分 CSI（实测信道测量，但未给完整 MIMO CSI）、🔵 仅射频信号（波形、频谱或射频指标，数据本身不含 CSI）、⚪ 均无。**CSI 与射频信号是两类不同模态**，不能互相替代：前者是信道估计结果，后者是接收机采到的原始波形 / 频谱。
 
-**获取方式**：默认标为 **开放下载**（官方页面公开提供，卡片上不另加徽章）；另有 4 种受限情形会单独标注——**仅预览**（只公开子集）、**需注册**（平台账号）、**需申请**（邮件 / 表单审批）、**未发布**（官方标注即将发布）。当前 84 条中：开放下载 68、仅预览 5、需注册 5、需申请 4、未发布 2。
+**获取方式**：默认标为 **开放下载**（官方页面公开提供，卡片上不另加徽章）；另有 4 种受限情形会单独标注——**仅预览**（只公开子集）、**需注册**（平台账号）、**需申请**（邮件 / 表单审批）、**未发布**（官方标注即将发布）。当前 91 条中：开放下载 74、仅预览 5、需注册 5、需申请 4、未发布 3。
 
-**数据来源**：**实测**（真实传感器 / 外场采集）、**混合**（真实与合成并用）、**仿真**（射线追踪 / 数字孪生 / 渲染器生成）。当前 84 条中实测 57、混合 10、仿真 17；其中低空相关 70 条为实测 52、混合 6、仿真 12。
+**数据来源**：**实测**（真实传感器 / 外场采集）、**混合**（真实与合成并用）、**仿真**（射线追踪 / 数字孪生 / 渲染器生成）。当前 91 条中实测 59、混合 10、仿真 22；其中低空相关 77 条为实测 54、混合 6、仿真 17。
 
-### 低空相关数据集（70 个）
+### 低空相关数据集（77 个）
 
 | # | 数据集 | 来源 | CSI | 射频 | 年份 | 作者 | 机构 | 官网 |
 |---|--------|:----:|:---:|:----:|------|------|------|------|
@@ -70,53 +70,60 @@
 | 21 | **UAVSig** | 实测 | ⚪ | 🔵 | 2024 | T. Zhao, B. W. Domae, C. Steigerwald, L. B. Paradis, T. Chabuk, D. Cabric | University of California, Los Angeles (UCLA) | [链接](https://cores.ee.ucla.edu/downloads/datasets/uavsig/) |
 | 22 | **3D MaMIMO A2G UAV CSI** | 实测 | 🟢 | · | 2025 | Achiel Colpaert, Sofie Pollin | KU Leuven (ESAT) | [链接](https://doi.org/10.48804/MTNAEG) |
 | 23 | **A2G CIR (3.6 GHz)** | 实测 | 🟡 | · | 2025-08 | Qiuming Zhu, Hangang Li, Kai Mao, Hanpeng Li, Xuhan Wen, Shaolong Zhang, Jie Wang | Nanjing University of Aeronautics and Astronautics (NUAA) | [链接](https://doi.org/10.17632/8p6r8ft4fz.2) |
-| 24 | **AnyVisLoc** | 实测 | ⚪ | · | 2025-03 | Yibin Ye, Xichao Teng, Shuo Chen, Zhang Li, Leqi Liu, Qifeng Yu, Tao Tan | National University of Defense Technology / Macao Polytechnic University | [链接](https://github.com/UAV-AVL/Benchmark) |
-| 25 | **DrIFT** | 混合 | ⚪ | · | 2025 | Fardad Dadboud, Hamid Azad, Varun Mehta, Miodrag Bolic, Iraj Mantegh | University of Ottawa / NRC Canada | [链接](https://github.com/CARG-uOttawa/DrIFT) |
-| 26 | **DroneRFb-DIR** | 实测 | ⚪ | 🔵 | 2025 | 任俊宇, 俞宁宁, 周成伟, 史治国, 陈积明 | 浙江大学信息与电子工程学院 / 工业控制技术全国重点实验室 | [链接](https://www.scidb.cn/detail?dataSetId=84cf9101e739402784b1396783881202) |
-| 27 | **Great-MSD** | 仿真 | 🟢 | · | 2025-07 | Kongwu Huang, Shiyi Mu, Jun Jiang, Yuan Gao, Shugong Xu | Shanghai University / Xi'an Jiaotong-Liverpool University | [链接](https://github.com/hkw-xg/Great-MCD) |
-| 28 | **LAE UAV** | 仿真 | ⚪ | · | 2025-04 | Zhengru Fang, Zhenghao Liu, Jingjing Wang, Senkang Hu, et al., Yuguang Fang | City University of Hong Kong / Beihang University | [链接](https://github.com/fangzr/TOC-Edge-Aerial) |
-| 29 | **LIPASE** | 实测 | ⚪ | 🔵 | 2025 | Yifei Sun, Chao Yu, Yan Luo, Tony Xiao Han, Haisheng Tan, Rui Wang, Francis C. M. Lau | The University of Hong Kong / SUSTech / Huawei 等 | [链接](https://github.com/yfsun0327/lipase-dataset) |
-| 30 | **Lund UAV Audio** | 实测 | ⚪ | · | 2025 | Erik Tegler, Max Modig, Per Skarin, Kalle Åström, Magnus Oskarsson, Gabrielle Flood | Lund University / SAAB | [链接](https://vision.maths.lth.se/drone_sound/) |
-| 31 | **MathWorks Radar Drone** | 实测 | ⚪ | · | 2025-02 | Zhongliang Guo, Samiur Rahman, Duncan Robertson | University of St Andrews | [链接](https://doi.org/10.5281/zenodo.15224887) |
-| 32 | **NeoDrone** | 实测 | ⚪ | · | 2025 | NeoDrone 团队（北京市数据知识产权登记） | 北京 · 低空智能系统 | [链接](https://github.com/playezio/NeoDrone) |
-| 33 | **Oryx (Drone Swarm Sounding)** | 实测 | 🟡 | · | 2025-07 | Julia Beuster, Carsten Andrich, Sebastian Giehl, Marc Miranda, et al. | Technische Universität Ilmenau | [链接](https://doi.org/10.71758/refodat.60) |
-| 34 | **RFUAV** | 实测 | ⚪ | 🔵 | 2025-03 | Rui Shi, Xiaodong Yu, Shengming Wang, Yijia Zhang, Lu Xu, Peng Pan, Chunlai Ma | Beijing University of Posts and Telecommunications 等 | [链接](https://github.com/kitoweeknd/RFUAV) |
-| 35 | **SynthSoM** | 仿真 | 🟢 | · | 2025-05 | Xiang Cheng, Ziwei Huang, Yong Yu, Lu Bai, Mingran Sun, et al. | Peking University / Shandong University | [链接](https://github.com/ZiweiHuang96/SynthSoM) |
-| 36 | **TMRGBT-D2D** | 实测 | ⚪ | · | 2025-10 | Hexiang Hao, Yueping Peng, Zecong Ye, Baixuan Han, Wei Tang, Wenchao Kang, Xuekai Zhang, Qilong Li, Wenchao Liu | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/HexiangH/TMRGBT-D2D) |
-| 37 | **UAV-LowAlt-MOT** | 实测 | ⚪ | · | 2025 | Xin Wang | Xidian University | [链接](https://www.scidb.cn/en/detail?dataSetId=239a78b317464fb9943387df112a0345) |
-| 38 | **UAV-MM3D** | 仿真 | ⚪ | · | 2025-11 | Longkun Zou, Jiale Wang, Rongqin Liang, Hai Wu, Ke Chen, Yaowei Wang | Pengcheng Laboratory / University of Southern California | [链接](https://github.com/zou-longkun/UAVMM3D) |
-| 39 | **UAVScenes** | 实测 | ⚪ | · | 2025 | Sijie Wang, Siqi Li, Yawei Zhang, Shangshu Yu, Shenghai Yuan, et al., Lihua Xie, Wee Peng Tay | Nanyang Technological University / Shanghai Jiao Tong University 等 | [链接](https://github.com/sijieaaa/UAVScenes) |
-| 40 | **16-Ch UAV Acoustic** | 实测 | ⚪ | · | 2026-10 | Huilong Wang, Peng Chen, Zhimin Chen, Yuye Liu | Southeast University / Shanghai Dianji University | [链接](https://doi.org/10.5281/zenodo.23613504) |
-| 41 | **A2A-UAV** | 实测 | ⚪ | · | 2026-11 | Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu | Nanjing University of Aeronautics and Astronautics (NUAA) / HKUST | [链接](https://github.com/lht-research/A2A-UAV) |
-| 42 | **A2G CIR + RT (Multi-band)** | 混合 | 🟡 | · | 2026-11 | Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al. | Nanjing University of Aeronautics and Astronautics (NUAA) | [链接](https://doi.org/10.17632/pztzfz4vy4.1) |
-| 43 | **AERPAW AADM** | 混合 | ⚪ | 🔵 | 2026-03 | Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc | North Carolina State University | [链接](https://doi.org/10.5061/dryad.7d7wm3898) |
-| 44 | **AGI-Coop** | 实测 | ⚪ | · | 2026-12 | Tianheng Zhu, Yumeng Bai, Zhenhao Wang, et al. | Purdue University | [链接](https://purr.purdue.edu/projects/cooperativepercep) |
-| 45 | **ARM-Omni (FARM)** | 仿真 | ⚪ | 🔹 | 2026-05 | Shijian Gao, Jiahui Liang, Yifeng Yuan, Wenlihan Lu, Guobin Shen, Liuqing Yang | The Hong Kong University of Science and Technology (Guangzhou) | [链接](https://huggingface.co/datasets/jliang097/FARM_training_test) |
-| 46 | **ATA** | 实测 | ⚪ | · | 2026-06 | Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/kkbushi/ATA) |
-| 47 | **CPD-UAV** | 实测 | ⚪ | · | 2026-06 | Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/18510004596/CPD-UAV) |
-| 48 | **CageDroneRF** | 混合 | ⚪ | 🔵 | 2026-01 | Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang | Rowan University | [链接](https://arxiv.org/abs/2601.03302) |
-| 49 | **Cooperative Monostatic/Bistatic UAV ISAC** | 实测 | 🟡 | · | 2026-08 | Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu | NUAA / Queen’s University Belfast | [链接](https://www.mdpi.com/1424-8220/26/16/5015#data-availability) |
-| 50 | **Cross-layer UAV 6G** | 实测 | ⚪ | 🔹 | 2026-07 | Francesco Paolucci, Emilio Paolini, Massimo Satler, et al. | CNIT / Scuola Superiore Sant'Anna | [链接](https://zenodo.org/records/21468734) |
-| 51 | **DroneRFc-MM** | 实测 | ⚪ | 🔵 | 2026 | 虞涛菘, 杨倩倩, 胡卓, 李明锴, 吴嘉俊, 苏煜繁, 潘俊宇, 史治国, 陈积明 | 浙江大学全省空域感知与自主无人系统重点实验室 | [链接](https://www.scidb.cn/detail?dataSetId=0af05173ce5d45528ebd707d67f3d641) |
-| 52 | **FR3 UxNB CKM** | 仿真 | ⚪ | 🔹 | 2026-08 | Guillem Moreno-Garcia, Sergi Abadal, Evgenii Vinogradov | KU Leuven / Universitat Politècnica de Catalunya (UPC) | [链接](https://doi.org/10.5281/zenodo.21839568) |
-| 53 | **FlyAwareV2** | 混合 | ⚪ | · | 2026-03 | Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh | University of Padova | [链接](https://medialab.dei.unipd.it/paper_data/FlyAwareV2) |
-| 54 | **ITU-ARIS Acoustic** | 实测 | ⚪ | · | 2026-09 | İhsan Mert Muhacıroğlu, Tayfun Akgül | Istanbul Technical University (ARIS Lab) | [链接](https://zenodo.org/records/22682339) |
-| 55 | **LACN-Dataset** | 实测 | ⚪ | 🔹 | 2026-04 | Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui | UESTC / CUHK-Shenzhen / HKUST / China Mobile | [链接](https://github.com/ycw671/LACN-Dataset/tree/main/dataset) |
-| 56 | **LIVE-RIS** | 实测 | 🟡 | · | 2026-09 | David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann | Ruhr University Bochum | [链接](https://zenodo.org/records/23011126) |
-| 57 | **MultiFly** | 实测 | ⚪ | · | 2026-10 | Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers | Fraunhofer IVI / TU Munich / University of Cambridge / TH Ingolstadt | [链接](https://markus-42.github.io/multifly/) |
-| 58 | **Multimodal-NF** | 仿真 | 🟢 | · | 2026-03 | Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin | Southeast University | [链接](https://lmyxxn.github.io/6GXLMIMODatasets/) |
-| 59 | **PML-CellularEye** | 实测 | 🟡 | 🔵 | 2026-05 | Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You | Purple Mountain Laboratories / Southeast University | [链接](https://ffxu1024.github.io/CellularEye/) |
-| 60 | **SkyEV** | 实测 | ⚪ | · | 2026-07 | Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno | ETH Zurich | [链接](https://arxiv.org/abs/2607.18747) |
-| 61 | **TSMS-Drone** | 实测 | ⚪ | 🔵 | 2026-03 | Seung-Kyu Han, Young-Ho Jung | Korea Aerospace University | [链接](https://doi.org/10.25452/figshare.plus.30027313) |
-| 62 | **TalTech UAV 5G mmWave** | 实测 | ⚪ | 🔹 | 2026 | Junaid Sajid, Marika Kulmar, Lauri Anton, Margus Rohtla, Priit Roosipuu, Ivo Müürsepp, Muhammad Mahtab Alam | Tallinn University of Technology / University of Essex | [链接](https://data.taltech.ee/records/p1hk3-ve652) |
-| 63 | **TriCross-D2D** | 实测 | ⚪ | · | 2026-06 | Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/vv0930/TriCross-D2D) |
-| 64 | **UAV Wireless MM-Bench** | 仿真 | ⚪ | · | 2026-03 | Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti | CNR-ISTI (Italy) | [链接](https://doi.org/10.5281/zenodo.17486134) |
-| 65 | **UAV-5G CSI (DFKI)** | 实测 | 🟡 | · | 2026-11 | Qiuheng Zhou, Sergiy Melnyk, Hans D. Schotten, Robert Vilter, Nick Stuckert | DFKI GmbH / RPTU Kaiserslautern-Landau / TH Wildau | [链接](https://git-in.dfki.de/Greatqz/uav-csi) |
-| 66 | **UAV-CUFAS** | 实测 | ⚪ | · | 2026-11 | Vesal Ahsani, Homayoun Najjaran, Afzal Suleman | University of Victoria (CfAR) | [链接](https://doi.org/10.5281/zenodo.23956461) |
-| 67 | **UAV-Flow** | 混合 | ⚪ | · | 2026-11 | Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu | Beihang University / National University of Singapore / CUHK MMLab | [链接](https://prince687028.github.io/UAV-Flow/) |
-| 68 | **UAV-VisLoc** | 实测 | ⚪ | · | 2026-11 | Wenjia Xu, Xuhao Chen, Jiaqi Cao, Jiuniu Wang, Zhiwei Wei, Chunbo Liu, Deyan Wang, Fanchen Meng, Mugen Peng | Beijing University of Posts and Telecommunications (BUPT) / City University of Hong Kong / et al. | [链接](https://doi.org/10.5281/zenodo.24442075) |
-| 69 | **Huangpu River Water–Air** ⭐ | 仿真 | 🟢 | · | 2026-09 | Haofeng Zhong, Jianhua Mo | Shanghai Jiao Tong University | [链接](https://doi.org/10.57760/sciencedb.0130w) |
-| 70 | **LAMBDA** ⭐ | 仿真 | 🟢 | · | 2026-07 | Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao | Shanghai Jiao Tong University | [链接](https://doi.org/10.57760/sciencedb.36052) |
+| 24 | **AGC-Drive** | 实测 | ⚪ | · | 2025-06 | Yunhao Hou, Bochao Zou, Min Zhang, Ran Chen, Shangdong Yang, Yanmei Zhang, Junbao Zhuo, Siheng Chen, Jiansheng Chen, Huimin Ma | University of Science and Technology Beijing (USTB) / Xiamen NEVC Advanced Electric Powertrain Technology Innovation Center / Shanghai Jiao Tong University | [链接](https://agc-drive.github.io/) |
+| 25 | **AirV2X-Perception** | 仿真 | ⚪ | · | 2025-06 | Xiangbo Gao, Yuheng Wu, Fengze Yang, Xuewen Luo, Keshu Wu, Xinghao Chen, Yuping Wang, Chenxi Liu, Yang Zhou, Zhengzhong Tu | Texas A&M University / KAIST / University of Utah / University of Washington / University of Michigan | [链接](https://github.com/taco-group/AirV2X-Perception) |
+| 26 | **AnyVisLoc** | 实测 | ⚪ | · | 2025-03 | Yibin Ye, Xichao Teng, Shuo Chen, Zhang Li, Leqi Liu, Qifeng Yu, Tao Tan | National University of Defense Technology / Macao Polytechnic University | [链接](https://github.com/UAV-AVL/Benchmark) |
+| 27 | **DrIFT** | 混合 | ⚪ | · | 2025 | Fardad Dadboud, Hamid Azad, Varun Mehta, Miodrag Bolic, Iraj Mantegh | University of Ottawa / NRC Canada | [链接](https://github.com/CARG-uOttawa/DrIFT) |
+| 28 | **DroneRFb-DIR** | 实测 | ⚪ | 🔵 | 2025 | 任俊宇, 俞宁宁, 周成伟, 史治国, 陈积明 | 浙江大学信息与电子工程学院 / 工业控制技术全国重点实验室 | [链接](https://www.scidb.cn/detail?dataSetId=84cf9101e739402784b1396783881202) |
+| 29 | **Great-MSD** | 仿真 | 🟢 | · | 2025-07 | Kongwu Huang, Shiyi Mu, Jun Jiang, Yuan Gao, Shugong Xu | Shanghai University / Xi'an Jiaotong-Liverpool University | [链接](https://github.com/hkw-xg/Great-MCD) |
+| 30 | **LAE UAV** | 仿真 | ⚪ | · | 2025-04 | Zhengru Fang, Zhenghao Liu, Jingjing Wang, Senkang Hu, et al., Yuguang Fang | City University of Hong Kong / Beihang University | [链接](https://github.com/fangzr/TOC-Edge-Aerial) |
+| 31 | **LIPASE** | 实测 | ⚪ | 🔵 | 2025 | Yifei Sun, Chao Yu, Yan Luo, Tony Xiao Han, Haisheng Tan, Rui Wang, Francis C. M. Lau | The University of Hong Kong / SUSTech / Huawei 等 | [链接](https://github.com/yfsun0327/lipase-dataset) |
+| 32 | **Lund UAV Audio** | 实测 | ⚪ | · | 2025 | Erik Tegler, Max Modig, Per Skarin, Kalle Åström, Magnus Oskarsson, Gabrielle Flood | Lund University / SAAB | [链接](https://vision.maths.lth.se/drone_sound/) |
+| 33 | **MathWorks Radar Drone** | 实测 | ⚪ | · | 2025-02 | Zhongliang Guo, Samiur Rahman, Duncan Robertson | University of St Andrews | [链接](https://doi.org/10.5281/zenodo.15224887) |
+| 34 | **NeoDrone** | 实测 | ⚪ | · | 2025 | NeoDrone 团队（北京市数据知识产权登记） | 北京 · 低空智能系统 | [链接](https://github.com/playezio/NeoDrone) |
+| 35 | **Oryx (Drone Swarm Sounding)** | 实测 | 🟡 | · | 2025-07 | Julia Beuster, Carsten Andrich, Sebastian Giehl, Marc Miranda, et al. | Technische Universität Ilmenau | [链接](https://doi.org/10.71758/refodat.60) |
+| 36 | **RFUAV** | 实测 | ⚪ | 🔵 | 2025-03 | Rui Shi, Xiaodong Yu, Shengming Wang, Yijia Zhang, Lu Xu, Peng Pan, Chunlai Ma | Beijing University of Posts and Telecommunications 等 | [链接](https://github.com/kitoweeknd/RFUAV) |
+| 37 | **SynthSoM** | 仿真 | 🟢 | · | 2025-05 | Xiang Cheng, Ziwei Huang, Yong Yu, Lu Bai, Mingran Sun, et al. | Peking University / Shandong University | [链接](https://github.com/ZiweiHuang96/SynthSoM) |
+| 38 | **TMRGBT-D2D** | 实测 | ⚪ | · | 2025-10 | Hexiang Hao, Yueping Peng, Zecong Ye, Baixuan Han, Wei Tang, Wenchao Kang, Xuekai Zhang, Qilong Li, Wenchao Liu | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/HexiangH/TMRGBT-D2D) |
+| 39 | **UAV-LowAlt-MOT** | 实测 | ⚪ | · | 2025 | Xin Wang | Xidian University | [链接](https://www.scidb.cn/en/detail?dataSetId=239a78b317464fb9943387df112a0345) |
+| 40 | **UAV-MM3D** | 仿真 | ⚪ | · | 2025-11 | Longkun Zou, Jiale Wang, Rongqin Liang, Hai Wu, Ke Chen, Yaowei Wang | Pengcheng Laboratory / University of Southern California | [链接](https://github.com/zou-longkun/UAVMM3D) |
+| 41 | **UAVScenes** | 实测 | ⚪ | · | 2025 | Sijie Wang, Siqi Li, Yawei Zhang, Shangshu Yu, Shenghai Yuan, et al., Lihua Xie, Wee Peng Tay | Nanyang Technological University / Shanghai Jiao Tong University 等 | [链接](https://github.com/sijieaaa/UAVScenes) |
+| 42 | **V2U-COO** | 仿真 | ⚪ | · | 2025-03 | Yuchao Wang, Zhirui Wang, Peirui Cheng, Pengju Tian, Ziyang Yuan, Jing Tian, Wensheng Wang, Liangjin Zhao | Aerospace Information Research Institute, Chinese Academy of Sciences | [链接](https://github.com/wyccoo/uvcp) |
+| 43 | **16-Ch UAV Acoustic** | 实测 | ⚪ | · | 2026-10 | Huilong Wang, Peng Chen, Zhimin Chen, Yuye Liu | Southeast University / Shanghai Dianji University | [链接](https://doi.org/10.5281/zenodo.23613504) |
+| 44 | **A2A-UAV** | 实测 | ⚪ | · | 2026-11 | Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu | Nanjing University of Aeronautics and Astronautics (NUAA) / HKUST | [链接](https://github.com/lht-research/A2A-UAV) |
+| 45 | **A2G CIR + RT (Multi-band)** | 混合 | 🟡 | · | 2026-11 | Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al. | Nanjing University of Aeronautics and Astronautics (NUAA) | [链接](https://doi.org/10.17632/pztzfz4vy4.1) |
+| 46 | **AERPAW AADM** | 混合 | ⚪ | 🔵 | 2026-03 | Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc | North Carolina State University | [链接](https://doi.org/10.5061/dryad.7d7wm3898) |
+| 47 | **AGI-Coop** | 实测 | ⚪ | · | 2026-12 | Tianheng Zhu, Yumeng Bai, Zhenhao Wang, et al. | Purdue University | [链接](https://purr.purdue.edu/projects/cooperativepercep) |
+| 48 | **ARM-Omni (FARM)** | 仿真 | ⚪ | 🔹 | 2026-05 | Shijian Gao, Jiahui Liang, Yifeng Yuan, Wenlihan Lu, Guobin Shen, Liuqing Yang | The Hong Kong University of Science and Technology (Guangzhou) | [链接](https://huggingface.co/datasets/jliang097/FARM_training_test) |
+| 49 | **ATA** | 实测 | ⚪ | · | 2026-06 | Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/kkbushi/ATA) |
+| 50 | **CPD-UAV** | 实测 | ⚪ | · | 2026-06 | Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/18510004596/CPD-UAV) |
+| 51 | **CageDroneRF** | 混合 | ⚪ | 🔵 | 2026-01 | Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang | Rowan University | [链接](https://arxiv.org/abs/2601.03302) |
+| 52 | **Cooperative Monostatic/Bistatic UAV ISAC** | 实测 | 🟡 | · | 2026-08 | Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu | NUAA / Queen’s University Belfast | [链接](https://www.mdpi.com/1424-8220/26/16/5015#data-availability) |
+| 53 | **Cross-layer UAV 6G** | 实测 | ⚪ | 🔹 | 2026-07 | Francesco Paolucci, Emilio Paolini, Massimo Satler, et al. | CNIT / Scuola Superiore Sant'Anna | [链接](https://zenodo.org/records/21468734) |
+| 54 | **DroneRFc-MM** | 实测 | ⚪ | 🔵 | 2026 | 虞涛菘, 杨倩倩, 胡卓, 李明锴, 吴嘉俊, 苏煜繁, 潘俊宇, 史治国, 陈积明 | 浙江大学全省空域感知与自主无人系统重点实验室 | [链接](https://www.scidb.cn/detail?dataSetId=0af05173ce5d45528ebd707d67f3d641) |
+| 55 | **FR3 UxNB CKM** | 仿真 | ⚪ | 🔹 | 2026-08 | Guillem Moreno-Garcia, Sergi Abadal, Evgenii Vinogradov | KU Leuven / Universitat Politècnica de Catalunya (UPC) | [链接](https://doi.org/10.5281/zenodo.21839568) |
+| 56 | **FlyAwareV2** | 混合 | ⚪ | · | 2026-03 | Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh | University of Padova | [链接](https://medialab.dei.unipd.it/paper_data/FlyAwareV2) |
+| 57 | **Griffin** | 仿真 | ⚪ | · | 2026-03 | Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Zeyu Han, Haibao Yu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang | Tsinghua University / The Hong Kong Polytechnic University / University of Pennsylvania / The University of Hong Kong | [链接](https://github.com/wang-jh18-SVM/Griffin) |
+| 58 | **ITU-ARIS Acoustic** | 实测 | ⚪ | · | 2026-09 | İhsan Mert Muhacıroğlu, Tayfun Akgül | Istanbul Technical University (ARIS Lab) | [链接](https://zenodo.org/records/22682339) |
+| 59 | **LACN-Dataset** | 实测 | ⚪ | 🔹 | 2026-04 | Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui | UESTC / CUHK-Shenzhen / HKUST / China Mobile | [链接](https://github.com/ycw671/LACN-Dataset/tree/main/dataset) |
+| 60 | **LIVE-RIS** | 实测 | 🟡 | · | 2026-09 | David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann | Ruhr University Bochum | [链接](https://zenodo.org/records/23011126) |
+| 61 | **MultiFly** | 实测 | ⚪ | · | 2026-10 | Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers | Fraunhofer IVI / TU Munich / University of Cambridge / TH Ingolstadt | [链接](https://markus-42.github.io/multifly/) |
+| 62 | **Multimodal-NF** | 仿真 | 🟢 | · | 2026-03 | Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin | Southeast University | [链接](https://lmyxxn.github.io/6GXLMIMODatasets/) |
+| 63 | **OPV2V-Air** | 仿真 | ⚪ | · | 2026-03 | Xianke Wu, Xinyi Li, Minxue Li, Jian Di, Guiyang Luo, Yonglin Tian | Beijing University of Posts and Telecommunications / Shanxi Datong University / University of Science and Technology of China / Institute of Automation, Chinese Academy of Sciences | [链接](https://huggingface.co/datasets/Flying-Intelligence/OPV2V-Air) |
+| 64 | **PML-CellularEye** | 实测 | 🟡 | 🔵 | 2026-05 | Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You | Purple Mountain Laboratories / Southeast University | [链接](https://ffxu1024.github.io/CellularEye/) |
+| 65 | **SkyEV** | 实测 | ⚪ | · | 2026-07 | Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno | ETH Zurich | [链接](https://arxiv.org/abs/2607.18747) |
+| 66 | **TSMS-Drone** | 实测 | ⚪ | 🔵 | 2026-03 | Seung-Kyu Han, Young-Ho Jung | Korea Aerospace University | [链接](https://doi.org/10.25452/figshare.plus.30027313) |
+| 67 | **TalTech UAV 5G mmWave** | 实测 | ⚪ | 🔹 | 2026 | Junaid Sajid, Marika Kulmar, Lauri Anton, Margus Rohtla, Priit Roosipuu, Ivo Müürsepp, Muhammad Mahtab Alam | Tallinn University of Technology / University of Essex | [链接](https://data.taltech.ee/records/p1hk3-ve652) |
+| 68 | **TriCross-D2D** | 实测 | ⚪ | · | 2026-06 | Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu | Engineering University of the Chinese People's Armed Police Force | [链接](https://github.com/vv0930/TriCross-D2D) |
+| 69 | **UAV Wireless MM-Bench** | 仿真 | ⚪ | · | 2026-03 | Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti | CNR-ISTI (Italy) | [链接](https://doi.org/10.5281/zenodo.17486134) |
+| 70 | **UAV-5G CSI (DFKI)** | 实测 | 🟡 | · | 2026-11 | Qiuheng Zhou, Sergiy Melnyk, Hans D. Schotten, Robert Vilter, Nick Stuckert | DFKI GmbH / RPTU Kaiserslautern-Landau / TH Wildau | [链接](https://git-in.dfki.de/Greatqz/uav-csi) |
+| 71 | **UAV-CUFAS** | 实测 | ⚪ | · | 2026-11 | Vesal Ahsani, Homayoun Najjaran, Afzal Suleman | University of Victoria (CfAR) | [链接](https://doi.org/10.5281/zenodo.23956461) |
+| 72 | **UAV-Flow** | 混合 | ⚪ | · | 2026-11 | Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu | Beihang University / National University of Singapore / CUHK MMLab | [链接](https://prince687028.github.io/UAV-Flow/) |
+| 73 | **UAV-VisLoc** | 实测 | ⚪ | · | 2026-11 | Wenjia Xu, Xuhao Chen, Jiaqi Cao, Jiuniu Wang, Zhiwei Wei, Chunbo Liu, Deyan Wang, Fanchen Meng, Mugen Peng | Beijing University of Posts and Telecommunications (BUPT) / City University of Hong Kong / et al. | [链接](https://doi.org/10.5281/zenodo.24442075) |
+| 74 | **V2U4Real** | 实测 | ⚪ | · | 2026-07 | Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen | Xiamen University | [链接](https://github.com/VjiaLi/V2U4Real) |
+| 75 | **VVSim** | 仿真 | ⚪ | · | 2026-04 | Zengle Zhu, Zhen Li, Tianyi Huai, Tianshun Li, Zihang Xu, Liuqing Yang, Rongqing Zhang, Xinhu Zheng | The Hong Kong University of Science and Technology (Guangzhou) / The Hong Kong University of Science and Technology | [链接](https://github.com/LOTEAT/vvdetection3d) |
+| 76 | **Huangpu River Water–Air** ⭐ | 仿真 | 🟢 | · | 2026-09 | Haofeng Zhong, Jianhua Mo | Shanghai Jiao Tong University | [链接](https://doi.org/10.57760/sciencedb.0130w) |
+| 77 | **LAMBDA** ⭐ | 仿真 | 🟢 | · | 2026-07 | Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao | Shanghai Jiao Tong University | [链接](https://doi.org/10.57760/sciencedb.36052) |
 
 ### 通用 / 上游基准数据集（14 个）
 
@@ -139,7 +146,7 @@
 | 13 | **EM-Bench** | 混合 | ⚪ | 🔵 | 2026-03 | Junyu Shen, Zhendong She, Chenghanyu Zhang, Yuchuang Sun, et al., Maosong Sun | Tsinghua University / BUPT / Tianjin University / IMECAS 等 | [链接](https://em-merlin.github.io/) |
 | 14 | **U6G-WISE** | 实测 | 🟢 | · | 2026-11 | Yijia Feng, Hanzhong Zhang, Tao Tao, Ting Zhou, Yang Wang, Dong Li, Yunbo Hu, Zhenghang Zhu, Mingrui Zhu, Shuang Chen, Zhi Wang, Guangxing Li, Jingxin Liu, Liyu Cai | Shanghai Academy of Networked Intelligence / Shanghai University / Transcom Technologies | [链接](https://doi.org/10.57760/sciencedb.01a31) |
 
-**获取受限的 16 条**（其余 68 条可在官网直接下载）：
+**获取受限的 17 条**（其余 74 条可在官网直接下载）：
 
 | 数据集 | 年份 | 获取方式 | 说明 |
 |---|---|---|---|
@@ -149,6 +156,7 @@
 | **AERPAW** | 2024 | 需注册 | 需在托管平台注册（免费）账号后下载 |
 | **TMRGBT-D2D** | 2025-10 | 仅预览 | 只公开部分 / 预览子集，完整数据待发布 |
 | **UAV-MM3D** | 2025-11 | 需注册 | 需在托管平台注册（免费）账号后下载 |
+| **V2U-COO** | 2025-03 | 未发布 | 官方标注即将发布，当前无法获取 |
 | **A2A-UAV** | 2026-11 | 仅预览 | 只公开部分 / 预览子集，完整数据待发布 |
 | **A2G CIR + RT (Multi-band)** | 2026-11 | 仅预览 | 只公开部分 / 预览子集，完整数据待发布 |
 | **AGI-Coop** | 2026-12 | 仅预览 | 只公开部分 / 预览子集，完整数据待发布 |
@@ -170,7 +178,7 @@
 
 > **关于图标**：Markdown 表格无法填充单元格底色（GitHub、GitLab、VS Code 都会过滤 `style` 与 `bgcolor`），故每格用一个 20×20 的图标表示覆盖情况，配色与网页版一致：深绿 = 包含、琥珀 = 部分支持、浅灰 = 缺失或不适用。
 
-### 低空相关数据集（70 个）
+### 低空相关数据集（77 个）
 
 | 数据集 | 年份 | 低空 | CSI信道 | 射频信号 | RGB/深度 | 红外 | LiDAR | 雷达 | IMU/GPS | 天气/时间 | 声学 | 主要关注点 |
 |--------|------|:----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----:|------------|
@@ -197,6 +205,8 @@
 | 🔵 UAVSig | 2024 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 无人机及遥控器射频指纹数据，含带标注的原始 I/Q。官方说明部分采样段丢失，原始序列存在随机缺口。 |
 | 🟢 3D MaMIMO A2G UAV CSI | 2025 | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 鲁汶大学：GPS标注的无人机–64天线Massive MIMO空对地信道CSI（校园环境，46 GB） |
 | 🟡 A2G CIR (3.6 GHz) | 2025-08 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 南京航空航天大学：3.6 GHz（带宽61.44 MHz）空地信道实测CIR数据集（运动场、农田、水域三类场景×10 m与15 m飞行高度，提供功率时延谱、路径损耗与RMS时延扩展） |
+| ⚪ AGC-Drive | 2025-06 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | 北京科技大学：真实空地协同驾驶感知数据集（2 车 + 1 无人机，8 万 LiDAR 帧 / 36 万图像 / 72 万 3D 框，含 AGC-V2V 与 AGC-VUC 两个 3D 检测基准） |
+| ⚪ AirV2X-Perception | 2025-06 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | 德州农工大学：CARLA+AirSim 空地协同车联网感知仿真数据集（无人机作为路侧单元的替代或补充，悬停/巡逻/护航三种飞行模式，6.73 小时、约 12.1 万帧与 196 万标注目标） |
 | ⚪ AnyVisLoc | 2025-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 低空多视角无人机绝对视觉定位基准（1.8万图像） |
 | ⚪ DrIFT | 2025 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | 域漂移下的视觉无人机检测（14个域，含背景分割图） |
 | 🔵 DroneRFb-DIR | 2025 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 非合作无人机个体识别（6类×3架，含视距/非视距标注） |
@@ -213,6 +223,7 @@
 | ⚪ UAV-LowAlt-MOT | 2025 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 低空无人机对地多目标检测与跟踪（行人/车辆） |
 | ⚪ UAV-MM3D | 2025-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | CARLA 合成低空 3D 感知基准，约 40 万同步帧，提供 RGB、红外、LiDAR、雷达及事件相机数据，覆盖晴、阴、雨、雾。作者提供百度网盘入口，完整包未实测。 |
 | ⚪ UAVScenes | 2025 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 多模态无人机感知（图像+LiDAR逐帧语义标注，12万+帧） |
+| ⚪ V2U-COO | 2025-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 中科院空天院：相机式车—无人机协同三维检测仿真数据集（1 车 + 2 无人机护航，70/80 m 两档高度，随 AVCPNet 框架提出；官方仓库标注待整理后发布，数据尚未公开） |
 | ⚪ 16-Ch UAV Acoustic | 2026-10 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | 东南大学：16通道平面十字麦克风阵列的无人机被动声学监测数据集（DJI Flip 悬停200段、背景28段、非无人机对照45段，273条记录/4368个WAV/7.22小时，覆盖四方位、5–30 m高度与5–70 m距离） |
 | ⚪ A2A-UAV | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | 南京航空航天大学：空对空反无人机多模态探测与机型识别基准（机载RGB-热成像（红外）云台+全景相机+频谱仪+毫米波雷达，13机型15类、昼夜两档、105294同步样本与209539框；200样本预览集已公开，完整集待接收） |
 | 🟡 A2G CIR + RT (Multi-band) | 2026-11 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 南京航空航天大学：城市、郊区、农田、水域四类场景的空地CIR实测与射线追踪对照数据集（标称1.4/3.2/4.9 GHz三频段与25/50/100 m三档高度，带宽50 MHz；当前公开文件仅含100 m高度的1.4 GHz与3.2 GHz两档，其余档位待发布） |
@@ -227,11 +238,13 @@
 | 🔵 DroneRFc-MM | 2026 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | 反无人机多模态实测数据集（六类传感器同步观测城市低空目标） |
 | 🔵 FR3 UxNB CKM | 2026-08 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 鲁汶大学：7.125 GHz无人机基站信道知识图谱（FR3频段、66城市3236布局共16180个513×513格网样本，含建筑几何、视距状态、衰减、时延扩展与角度扩展，高精度射线追踪生成） |
 | ⚪ FlyAwareV2 | 2026-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | 城市场景理解的多模态跨域无人机数据（真实+合成，含天气昼夜；真实样本深度为单目估计） |
+| ⚪ Griffin | 2026-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | 清华大学：CARLA—AirSim 联合仿真空地协同检测与跟踪数据集（1 车 + 1 无人机，20–60 m 多档飞行高度，遮挡感知 3D 标注，37.7K 帧 / 34 万图像 / 91.5 万 3D 框） |
 | ⚪ ITU-ARIS Acoustic | 2026-09 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | 户外无人机声学探测数据集（无人机/背景两类，5491段） |
 | 🔵 LACN-Dataset | 2026-04 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 5G NR 低空覆盖实测：约 75、230、400、500 m 四档飞行高度，提供基站配置优化前后的配对 RSRP、SINR 与位置记录。 |
 | 🟡 LIVE-RIS | 2026-09 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 室内无人机挂载 RIS 飞行实测，提供 VNA 测得的 S21、RIS 配置、状态估计与位置真值。Zenodo 提供 19.7 MB 下载包。 |
 | ⚪ MultiFly | 2026-10 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 弗劳恩霍夫IVI：真实低空多模态语义感知基准（RGB/热成像（红外）/LiDAR/雷达四模态逐帧一致标注，4个郊区场景×2档高度×15类语义，17272同步样本，含GNSS-RTK/IMU；截至2026-11数据与代码仍标为即将发布） |
 | 🟢 Multimodal-NF | 2026-03 | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | 近场低空XL-MIMO |
+| ⚪ OPV2V-Air | 2026-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | 北京邮电大学等：基于 OPV2V 扩展的车—车—无人机空地协同相机/LiDAR 仿真基准（68 场景 / 10,280 帧，无人机标称 50 m 高度，RGB+深度+LiDAR） |
 | 🟡 PML-CellularEye | 2026-05 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | 实测基站侧低空ISAC数据（含可见光/红外视频） |
 | ⚪ SkyEV | 2026-07 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | RGB-事件相机同步的无人机检测与跟踪数据集 |
 | 🔵 TSMS-Drone | 2026-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 韩国航空大学：时间同步多传感器无人机数据集（24 GHz FMCW雷达、2.495 GHz CW雷达与2.4 GHz射频接收机三者同步采集，DJI Inspire 2 / Mavic 2 Pro / Phantom 4 Pro / Matrice 30 及角反射器参照，2–30 m共15个距离点、每条件500次重复；输出原始I/Q、距离-多普勒图与PSD） |
@@ -242,6 +255,8 @@
 | ⚪ UAV-CUFAS | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 维多利亚大学：嵌入式反无人机检测飞行数据集（39段4K/60fps原始视频共512143帧、13104张人工复核标注图像，YOLO格式单类drone，覆盖多旋翼/固定翼/FPV与空空、地对空视角） |
 | ⚪ UAV-Flow | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 北京航空航天大学：语言引导短程无人机机动的视觉-语言-动作基准（30692条真实专家轨迹+10109条仿真轨迹，覆盖8类动作与100余小时第一视角视频，同步自然语言指令、6-DoF状态与RTK定位；数据托管于 Hugging Face） |
 | ⚪ UAV-VisLoc | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 北京邮电大学：UAV视觉地理定位数据集（30架次14998张序列图像配12万余张地理配准卫星图，RGB+红外，真实航拍120–850 m覆盖七类场景，另含六大洲正射影像衍生子集与逐帧真值） |
+| ⚪ V2U4Real | 2026-07 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | 厦门大学：真实车—无人机协同感知数据集（1 车 + 1 无人机，3 台激光雷达 + 多视角 RGB，5.6 万 LiDAR 帧 / 70 万 3D 框，城市/校园/乡村道路） |
+| ⚪ VVSim | 2026-04 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | 香港科技大学（广州）：AirSim 空地协同多模态感知数据集（约 6.1 万帧、25.5 万 LiDAR 扫描、350 万张图像，5 种天气、11 类场景，悬停/周期/护航飞行模式，附 VVFormer 基准） |
 | 🟢 **Huangpu River Water–Air ⭐** | 2026-09 | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | **上海交通大学：黄浦江水域-低空一体化多模态感知仿真数据集（UE5+ASVSim 构建岸基基站与船舶场景，同步RGB/深度/LiDAR/雷达点云与多模态天气，Sionna RT 生成多频段复数CSI；当前支持水面船舶与低空无人机场景（UAV 支持状态依据维护者于 2026-11-24 的确认更新））** |
 | 🟢 **LAMBDA ⭐** | 2026-07 | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | **低空多模态通感一体化基础数据集** |
 
@@ -268,7 +283,7 @@
 
 ## 数据集详情
 
-### 低空相关数据集（70 个）
+### 低空相关数据集（77 个）
 
 #### 1. UAV123 (2016-09)  ⚪
 - **作者**：Matthias Mueller, Neil Smith, Bernard Ghanem
@@ -523,7 +538,29 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：南京航空航天大学朱秋明团队发布的 3.6 GHz 空地信道实测 CIR 数据集：中心频率 3.6 GHz、带宽 61.44 MHz，覆盖运动场（SportsField）、农田（Farmland）与水域（OverWater）三类场景，各含 10 m 与 15 m 两档飞行高度。每个场景-高度组合提供功率时延谱（PDP，含时延轴与时间轴两个维度）、路径损耗与 RMS 时延扩展的 `.mat` 文件，另附 `.xlsx` 汇总表与 `guidemanual.pdf` 说明。**测量为实测信道探测而非射线追踪仿真，是本索引中最接近真实低空传播环境的一类数据**；但只给 CIR/PDP 级结果、未提供完整 MIMO 天线对维度的 CSI，故信道级数据记为「部分 CSI」。数据于 2025-08-26 发布（V2），CC BY 4.0。
 
-#### 24. AnyVisLoc (2025-03)  ⚪
+#### 24. AGC-Drive (2025-06)  ⚪
+- **作者**：Yunhao Hou, Bochao Zou, Min Zhang, Ran Chen, Shangdong Yang, Yanmei Zhang, Junbao Zhuo, Siheng Chen, Jiansheng Chen, Huimin Ma
+- **机构**：University of Science and Technology Beijing (USTB) / Xiamen NEVC Advanced Electric Powertrain Technology Innovation Center / Shanghai Jiao Tong University
+- **出处**：NeurIPS 2025 (Datasets & Benchmarks) · [论文](https://arxiv.org/abs/2506.16371)
+- **官网**：[主链接](https://agc-drive.github.io/) ｜ [备用](https://github.com/AGC-Drive/AGC-Drive)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：实测 —— 真实传感器 / 外场采集
+- **获取方式**：开放下载 —— 官方页面公开提供下载
+- **说明**：北京科技大学联合厦门新能源智能网联汽车技术创新中心与上海交通大学发布的真实空地协同感知数据集（AGC-Drive）：由 2 辆智能车（各 5 台相机 + 1 台 128 线 LiDAR）与 1 架无人机（前视相机 + 32 线 LiDAR）在真实道路上同步采集，覆盖城市环岛、城市与高速路口、匝道、隧道、施工路段等 14 类场景，约 2 个月累计 80 余小时行车记录，整理为 350 段、约 8 万 LiDAR 帧、36 万张图像与 72 万个标注 3D 框（13 类目标），日夜比例 8:2，17% 含切入/切出与频繁变道等动态交互事件，并逐目标标注遮挡等级。数据集给出 AGC-V2V（车—车）与 AGC-VUC（车—无人机）两个 3D 检测基准，无人机飞行高度约 15–20 m；官方页面当前公开 Lidar-only 分支下载，图像分支标注为即将上线、雷达分支处理中，代码与工具链以 GitHub 仓库维护。
+
+#### 25. AirV2X-Perception (2025-06)  ⚪
+- **作者**：Xiangbo Gao, Yuheng Wu, Fengze Yang, Xuewen Luo, Keshu Wu, Xinghao Chen, Yuping Wang, Chenxi Liu, Yang Zhou, Zhengzhong Tu
+- **机构**：Texas A&M University / KAIST / University of Utah / University of Washington / University of Michigan
+- **出处**：arXiv:2506.19283 (2025) · [论文](https://arxiv.org/abs/2506.19283)
+- **官网**：[主链接](https://github.com/taco-group/AirV2X-Perception) ｜ [备用](https://huggingface.co/datasets/xiangbog/AirV2X-Perception)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：仿真 —— 射线追踪、数字孪生或渲染器生成，无真实采集
+- **获取方式**：开放下载 —— 官方页面公开提供下载
+- **说明**：德州农工大学联合 KAIST、犹他大学等发布的空地协同车联网感知仿真数据集（AirV2X-Perception）：在 CARLA 与 AirSim 联合仿真中使用无人机作为固定路侧单元（RSU）的灵活替代或补充，场景覆盖城市、郊区与乡村，含晴、雨、雾、多云 4 类天气与白天、黄昏、夜晚 3 类光照，无人机可按悬停、巡逻、护航三种导航方式飞行。车辆配 64 线 LiDAR、6 路环视相机与 GNSS/IMU，路侧单元配 64 线 LiDAR 与 4 路相机，无人机配下视 64 线 LiDAR、1 路下视相机与 GNSS/IMU，飞行高度约 60–105 m。数据共 6.73 小时协同驾驶序列（约 12.1 万帧、196 万个标注目标），提供 3D 检测、跟踪、BEV 语义分割与深度估计标注及 OpenCOOD 风格基线；托管于 Hugging Face，另提供 mini batch 供快速调试。
+
+#### 26. AnyVisLoc (2025-03)  ⚪
 - **作者**：Yibin Ye, Xichao Teng, Shuo Chen, Zhang Li, Leqi Liu, Qifeng Yu, Tao Tan
 - **机构**：National University of Defense Technology / Macao Polytechnic University
 - **出处**：arXiv:2503.10692 · [论文](https://arxiv.org/abs/2503.10692)
@@ -534,7 +571,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：低空多视角条件下的无人机绝对视觉定位基准，含 1.8 万幅多场景多高度图像与 2.5D 参考图，并统一评测主流 AVL 方法。
 
-#### 25. DrIFT (2025)  ⚪
+#### 27. DrIFT (2025)  ⚪
 - **作者**：Fardad Dadboud, Hamid Azad, Varun Mehta, Miodrag Bolic, Iraj Mantegh
 - **机构**：University of Ottawa / NRC Canada
 - **出处**：WACV 2025 · [论文](https://openaccess.thecvf.com/content/WACV2025/html/Dadboud_DrIFT_Autonomous_Drone_Dataset_with_Integrated_Real_and_Synthetic_Data_WACV_2025_paper.html)
@@ -545,7 +582,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向域漂移下视觉无人机检测的数据集，含 14 个域（视角/真实-合成/季节/恶劣天气），并提供背景分割图以支持按背景评估。
 
-#### 26. DroneRFb-DIR (2025)  🔵
+#### 28. DroneRFb-DIR (2025)  🔵
 - **作者**：任俊宇, 俞宁宁, 周成伟, 史治国, 陈积明
 - **机构**：浙江大学信息与电子工程学院 / 工业控制技术全国重点实验室
 - **出处**：电子与信息学报 47(3): 573–581 (2025) · [论文](https://jeit.ac.cn/cn/article/doi/10.11999/JEIT240804)
@@ -556,7 +593,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向非合作无人机**个体识别**的射频数据集，含 6 种机型、每型 3 架不同个体及 1 类背景信号；2.4–2.48 GHz、80 MHz 采样，原始 I/Q 存储，共 4690 个片段（每片段 4 M 以上采样点），含个体编号与视距/非视距标注，并已划分训练/测试集。
 
-#### 27. Great-MSD (2025-07)  🟢
+#### 29. Great-MSD (2025-07)  🟢
 - **作者**：Kongwu Huang, Shiyi Mu, Jun Jiang, Yuan Gao, Shugong Xu
 - **机构**：Shanghai University / Xi'an Jiaotong-Liverpool University
 - **出处**：arXiv:2507.08716（Great-X 平台） · [论文](https://arxiv.org/abs/2507.08716)
@@ -567,7 +604,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：基于 Great-X 平台（在 Unreal Engine 内重构 Sionna 射线追踪）生成的低空多模态通感一体化数据集，10 万样本同步 CSI、RGB、深度、雷达、LiDAR 与三维坐标/轨迹，并附基于 CSI 的无人机三维定位基线。
 
-#### 28. LAE UAV (2025-04)  ⚪
+#### 30. LAE UAV (2025-04)  ⚪
 - **作者**：Zhengru Fang, Zhenghao Liu, Jingjing Wang, Senkang Hu, et al., Yuguang Fang
 - **机构**：City University of Hong Kong / Beihang University
 - **出处**：arXiv:2504.18317 · [论文](https://arxiv.org/abs/2504.18317)
@@ -578,7 +615,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向低空经济中 GNSS 拒止城市环境的无人机视觉导航数据集，基于 CARLA 仿真，含 35.7 万帧对齐的 RGB/深度/语义多视角图像与精确位姿。
 
-#### 29. LIPASE (2025)  🔵
+#### 31. LIPASE (2025)  🔵
 - **作者**：Yifei Sun, Chao Yu, Yan Luo, Tony Xiao Han, Haisheng Tan, Rui Wang, Francis C. M. Lau
 - **机构**：The University of Hong Kong / SUSTech / Huawei 等
 - **出处**：IEEE OJ-COMS 6: 3779–3794 (2025) · [论文](https://doi.org/10.1109/OJCOMS.2025.3558430)
@@ -589,7 +626,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：基于 LTE 下行信号与数字阵列的无人机被动雷达跟踪实测数据集，提供距离-多普勒图与 GPS 轨迹，面向被动雷达与 ISAC 研究。
 
-#### 30. Lund UAV Audio (2025)  ⚪
+#### 32. Lund UAV Audio (2025)  ⚪
 - **作者**：Erik Tegler, Max Modig, Per Skarin, Kalle Åström, Magnus Oskarsson, Gabrielle Flood
 - **机构**：Lund University / SAAB
 - **出处**：CVPRW 2025 (Anti-UAV) · [论文](https://openaccess.thecvf.com/content/CVPR2025W/Anti-UAV/html/Tegler_Detection_and_Localization_of_Drones_and_UAVs_Using_Sound_and_CVPRW_2025_paper.html)
@@ -600,7 +637,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：隆德大学（数学科学中心）与 SAAB 联合发布的无人机声学探测数据集：12 元麦克风阵列配合 9 台固定相机（合计 280° 视场）与 PTZ 云台，在 Ljungbyhed 试验场用多种旋翼与固定翼无人机开展真实飞行实验，用到达方向（DOA）方法仅凭无人机自噪声即可定位至数百米，数据集含真实录音与无人机**真值位置**；约 17.7 GiB。
 
-#### 31. MathWorks Radar Drone (2025-02)  ⚪
+#### 33. MathWorks Radar Drone (2025-02)  ⚪
 - **作者**：Zhongliang Guo, Samiur Rahman, Duncan Robertson
 - **机构**：University of St Andrews
 - **出处**：Zenodo (2025) · [论文](https://doi.org/10.5281/zenodo.15224887)
@@ -611,7 +648,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：圣安德鲁斯大学与 MathWorks 发布的雷达无人机分类微多普勒训练集，约 10.9 TB，面向雷达无人机分类。
 
-#### 32. NeoDrone (2025)  ⚪
+#### 34. NeoDrone (2025)  ⚪
 - **作者**：NeoDrone 团队（北京市数据知识产权登记）
 - **机构**：北京 · 低空智能系统
 - **出处**：北京市数据知识产权登记 (2025) · [论文](https://webs.bjidex.com/sys-bsc-home/#/bscConsole/intellectualProperty/infoPublicity?action=1)
@@ -622,7 +659,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向低空无人机视觉感知的近地观测数据集，含 15 万+ 图像、150 万+ 标注实例与 7176 对时空对齐的可见光-红外图像，附 15 项结构化元数据。
 
-#### 33. Oryx (Drone Swarm Sounding) (2025-07)  🟡
+#### 35. Oryx (Drone Swarm Sounding) (2025-07)  🟡
 - **作者**：Julia Beuster, Carsten Andrich, Sebastian Giehl, Marc Miranda, et al.
 - **机构**：Technische Universität Ilmenau
 - **出处**：arXiv:2507.12010 · [论文](https://arxiv.org/abs/2507.12010)
@@ -633,7 +670,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：伊尔梅瑙工业大学 Oryx 数据，配套 Drone Swarm Sounding 论文。公开多静态节点间的 SISO 复信道频响和位置记录，支持空空与空地链路分析。按公开数据格式计为部分 CSI。
 
-#### 34. RFUAV (2025-03)  🔵
+#### 36. RFUAV (2025-03)  🔵
 - **作者**：Rui Shi, Xiaodong Yu, Shengming Wang, Yijia Zhang, Lu Xu, Peng Pan, Chunlai Ma
 - **机构**：Beijing University of Posts and Telecommunications 等
 - **出处**：arXiv:2503.09033 · [论文](https://arxiv.org/abs/2503.09033)
@@ -644,7 +681,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：大规模射频无人机检测识别基准，约 1.3 TB 原始 I/Q，覆盖 37 种机型与多档 SNR，并附预处理与评测工具。
 
-#### 35. SynthSoM (2025-05)  🟢
+#### 37. SynthSoM (2025-05)  🟢
 - **作者**：Xiang Cheng, Ziwei Huang, Yong Yu, Lu Bai, Mingran Sun, et al.
 - **机构**：Peking University / Shandong University
 - **出处**：Scientific Data 12:819 (2025) · [论文](https://doi.org/10.1038/s41597-025-05065-x)
@@ -655,7 +692,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向机器联觉(SoM)的空地多链路协同合成数据集，含 5 个典型场景。
 
-#### 36. TMRGBT-D2D (2025-10)  ⚪
+#### 38. TMRGBT-D2D (2025-10)  ⚪
 - **作者**：Hexiang Hao, Yueping Peng, Zecong Ye, Baixuan Han, Wei Tang, Wenchao Kang, Xuekai Zhang, Qilong Li, Wenchao Liu
 - **机构**：Engineering University of the Chinese People's Armed Police Force
 - **出处**：Drones 9(10):694 (2025) · [论文](https://doi.org/10.3390/drones9100694)
@@ -666,7 +703,7 @@
 - **获取方式**：仅预览 —— 只公开部分 / 预览子集，完整数据待发布
 - **说明**：武警工程大学发布的空对空 RGB-热成像双模态检测数据集（TMRGBT-D2D）：由 DJI Mavic 3T 的广角可见光相机（1920×1080）与非制冷 VOx 长波红外相机（640×512，8–14 μm，NETD < 50 mK）并行采集 19 对视频、两模态各 21,312 帧，共 94,323 个标注框（RGB 55,086、红外 39,237），夜间场景占 38.8%，并覆盖静止/移动平台、正前视/俯视/仰视与天空、森林、建筑、工地、操场、道路六类背景。**其最具辨识度的特性是「时间同步、空间错位」**：两路视频同一时刻出发、帧率同为 30 fps，但因传感器视差与视场差异，目标在两模态中的位置与视角不同且随景深变化，常规单应性变换无法全局配准（只能对齐固定景深），因此作者对两个模态**分别独立标注**而非只标单模态。快速运动帧（相邻帧位移 > 10 像素）1,830 个；目标尺度极小，平均面积约占图像 0.02%，微小目标在可见光中占 80.4%。**当前 GitHub 仓库仅含 1 段样例序列（1 个 mp4 + 843 个 VOC xml，约 11 MB），README 标注待完整发布**，故记为「仅预览」。
 
-#### 37. UAV-LowAlt-MOT (2025)  ⚪
+#### 39. UAV-LowAlt-MOT (2025)  ⚪
 - **作者**：Xin Wang
 - **机构**：Xidian University
 - **出处**：Science Data Bank / IEEE DataPort (2025) · [论文](https://doi.org/10.21227/2gt9-aa39)
@@ -677,7 +714,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：低空无人机对地多目标检测与跟踪基准，含行人、车辆等地物目标的带框与身份标注图像与视频序列，突出小目标、遮挡与尺度变化等挑战。
 
-#### 38. UAV-MM3D (2025-11)  ⚪
+#### 40. UAV-MM3D (2025-11)  ⚪
 - **作者**：Longkun Zou, Jiale Wang, Rongqin Liang, Hai Wu, Ke Chen, Yaowei Wang
 - **机构**：Pengcheng Laboratory / University of Southern California
 - **出处**：arXiv:2511.22404 · [论文](https://arxiv.org/abs/2511.22404)
@@ -688,7 +725,7 @@
 - **获取方式**：需注册 —— 需在托管平台注册（免费）账号后下载
 - **说明**：鹏城实验室与南加州大学发布的 CARLA 合成低空三维感知基准（UAV-MM3D）：约 40 万帧同步数据，同时提供 RGB、红外、LiDAR、雷达与事件相机五种模态，覆盖晴、阴、雨、雾四类天气，面向低空目标检测与跟踪。数据经百度网盘分发、需登录后获取，完整数据包尚未逐项实测，故获取方式记为「需注册」。
 
-#### 39. UAVScenes (2025)  ⚪
+#### 41. UAVScenes (2025)  ⚪
 - **作者**：Sijie Wang, Siqi Li, Yawei Zhang, Shangshu Yu, Shenghai Yuan, et al., Lihua Xie, Wee Peng Tay
 - **机构**：Nanyang Technological University / Shanghai Jiao Tong University 等
 - **出处**：ICCV 2025 · [论文](https://arxiv.org/abs/2507.22412)
@@ -699,7 +736,18 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：基于 MARS-LVIG 扩展的大规模多模态无人机数据集，提供逐帧图像与 LiDAR 语义标注及精确 6-DoF 位姿，支持分割、深度估计、定位、场景识别与新视角合成等任务。
 
-#### 40. 16-Ch UAV Acoustic (2026-10)  ⚪
+#### 42. V2U-COO (2025-03)  ⚪
+- **作者**：Yuchao Wang, Zhirui Wang, Peirui Cheng, Pengju Tian, Ziyang Yuan, Jing Tian, Wensheng Wang, Liangjin Zhao
+- **机构**：Aerospace Information Research Institute, Chinese Academy of Sciences
+- **出处**：IEEE TGRS 2025 · [论文](https://doi.org/10.1109/TGRS.2025.3546669)
+- **官网**：[主链接](https://github.com/wyccoo/uvcp)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：仿真 —— 射线追踪、数字孪生或渲染器生成，无真实采集
+- **获取方式**：未发布 —— 官方标注即将发布，当前无法获取
+- **说明**：中国科学院空天信息创新研究院发布的相机式车—无人机协同三维检测仿真数据集（V2U-COO），随 AVCPNet 框架一同提出，用于研究空地视角与高度差下的跨域特征对齐与协同深度估计：由 1 辆地面车与 2 架无人机按护航方式协同，无人机飞行高度 70 m 与 80 m，仅使用相机图像、无激光雷达，约 9.3K 帧。相关代码计划发布在 github.com/wyccoo/uvcp，仓库说明标注待全部文件整理完成后一并发布；截至 2026-12 数据集仍未公开，故获取方式记为「未发布」，文献中亦将其列为尚未公开的数据集。
+
+#### 43. 16-Ch UAV Acoustic (2026-10)  ⚪
 - **作者**：Huilong Wang, Peng Chen, Zhimin Chen, Yuye Liu
 - **机构**：Southeast University / Shanghai Dianji University
 - **出处**：Zenodo (2026)
@@ -710,7 +758,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：东南大学发布的 16 通道平面十字麦克风阵列无人机被动声学监测数据集：以 SMD-CR16 阵列采集 200 段 DJI Flip 悬停、28 段现场背景与 45 段非无人机声音对照，合计 273 条记录、4,368 个 48 kHz/16 bit WAV 文件、7.221 小时；无人机子集覆盖 4 个方位、5–30 m 的 4 档高度与 5–70 m 的 6 档水平距离，含安静的户外与临路城市两类环境，并附麦克风坐标、记录级 JSON 元数据、数据划分与可复现的检测/方位分类基线（检测平衡准确率 0.917、四类方位分类 macro-F1 0.910）。
 
-#### 41. A2A-UAV (2026-11)  ⚪
+#### 44. A2A-UAV (2026-11)  ⚪
 - **作者**：Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu
 - **机构**：Nanjing University of Aeronautics and Astronautics (NUAA) / HKUST
 - **出处**：arXiv:2611.21311 (2026) · [论文](https://arxiv.org/abs/2611.21311)
@@ -721,7 +769,7 @@
 - **获取方式**：仅预览 —— 只公开部分 / 预览子集，完整数据待发布
 - **说明**：南京航空航天大学联合香港科技大学发布的**空对空**反无人机多模态数据集：以无人机挂载 RGB-热成像云台、全景相机、频谱仪与毫米波雷达，在 3 个室外场地对 13 款商用机型的 15 架目标无人机昼夜采集，共 105,294 个时间对齐样本（210,588 幅 RGB/全景图像、209,539 个人工校核框），并给出按采集组分隔的训练/验证/测试划分。热成像与频谱图均为处理后显示产品，不含标定温度/功率；雷达点云无逐点目标身份。200 样本预览子集已公开，完整数据待论文接收后发布。
 
-#### 42. A2G CIR + RT (Multi-band) (2026-11)  🟡
+#### 45. A2G CIR + RT (Multi-band) (2026-11)  🟡
 - **作者**：Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al.
 - **机构**：Nanjing University of Aeronautics and Astronautics (NUAA)
 - **出处**：Mendeley Data V1 (2026)
@@ -732,7 +780,7 @@
 - **获取方式**：仅预览 —— 只公开部分 / 预览子集，完整数据待发布
 - **说明**：南京航空航天大学朱秋明团队发布的空地 CIR 实测与射线追踪对照数据集：标称覆盖城市（Urban）、郊区（Suburban）、农田（Farmland）与水域（Over-water）四类场景，频段 1.4/3.2/4.9 GHz，飞行高度 25/50/100 m，带宽 50 MHz，同时给出实测 CIR 与射线追踪结果，便于比较数字孪生与真实传播的偏差。**需注意当前公开文件只含 100 m 高度下 1.4 GHz 与 3.2 GHz 两档**（每个 `.xlsx` 按场景分文件，单文件 33–269 MB），4.9 GHz 与 25/50 m 两档尚未随数据发布，故获取方式记为「仅预览」。V1 于 2026-11-16 发布，CC BY 4.0。
 
-#### 43. AERPAW AADM (2026-03)  🔵
+#### 46. AERPAW AADM (2026-03)  🔵
 - **作者**：Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc
 - **机构**：North Carolina State University
 - **出处**：Dryad V4 (2026)
@@ -743,7 +791,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：北卡州立大学 AERPAW 团队发布的自主空中数据中继（AADM，Autonomous Aerial Data Mule）竞赛多模态无线测量集：单包 7.7 GB，含比赛所用的 USRP 测量、无人机遥测、Keysight 射频传感器的位置估计、LoRa 接收机链路质量与 Fortem 雷达测量，同时覆盖第一阶段数字孪生环境与第二阶段室外试验场的最终试飞。任务设定为一架自主无人机充当数据中继，在多基站之间规划航迹与接入决策以在限定时间内最大化下载量，故数据天然带有**多小区关联、调度与空地传播**的标注价值，也可用于数字孪生到真实世界的迁移研究。该集有独立 Dryad DOI（2026-03-12 发布，V4），可视作 AERPAW 体系下的独立子集引用。
 
-#### 44. AGI-Coop (2026-12)  ⚪
+#### 47. AGI-Coop (2026-12)  ⚪
 - **作者**：Tianheng Zhu, Yumeng Bai, Zhenhao Wang, et al.
 - **机构**：Purdue University
 - **出处**：arXiv:2612.06581 (2026) · [论文](https://arxiv.org/abs/2612.06581)
@@ -754,7 +802,7 @@
 - **获取方式**：仅预览 —— 只公开部分 / 预览子集，完整数据待发布
 - **说明**：普渡大学发布的真实空—地—基础设施协同感知数据集（AGI-Coop）：在信号控制十字路口同时部署 2 辆智能车、1 个路侧单元与 2 架无人机，无人机分悬停（约 122 m）与护航（约 70 m）两种模式从俯视视角补充地面盲区。共 5.4 万帧同步多智能体数据、367 万个标注 3D 框，其中地面三方采集 16.3 万次 LiDAR 扫描、无人机提供 8.4 万张图像，并含雷达模态；用摄影测量对齐流水线把无人机影像注册到与地面传感器共享的度量坐标系，给出 V2V/V2I/V2U/V2I2U 多种协同配置的检测基线。**当前仅样本数据集公开，完整数据与代码声明待论文发表后发布**，故获取方式记为「仅预览」。
 
-#### 45. ARM-Omni (FARM) (2026-05)  🔵
+#### 48. ARM-Omni (FARM) (2026-05)  🔵
 - **作者**：Shijian Gao, Jiahui Liang, Yifeng Yuan, Wenlihan Lu, Guobin Shen, Liuqing Yang
 - **机构**：The Hong Kong University of Science and Technology (Guangzhou)
 - **出处**：arXiv:2604.17362 (2026) · [论文](https://arxiv.org/abs/2604.17362)
@@ -765,7 +813,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：香港科技大学（广州）发布的 ARM-Omni 空中无线电地图（ARM）数据集，配套 FARM 基础模型（arXiv:2604.17362）。用 Sionna RT 射线追踪在 130 个 OpenStreetMap 城市街区（各 1 km²、1 m 分辨率高程）上生成，覆盖 7 个载频（2.1/2.6/3.3/3.5/4.9/5.9/7.1 GHz）、4 种天线方向图（各向同性及 30°/60°/120° 波束）与每站 3 个随机偏航角，接收机高度 5–150 m 共 30 层（5 m 步长），完整版约 2640 万张图。Hugging Face 已开放 D1–D10 训练与域内评测、P1/F1/A1 零样本评测共 13 组、128 个场景的 ARM 子集，每场景以 `.tar.gz` 打包，解包为 `1×30×512×512` 的 `.npy` 张量并附发射机位置表，MIT 许可；完整 ARM-Omni 计划后续发布。**数据为仿真生成的 RSS/路径损耗场，属传播 KPI 格网而非原始 I/Q 或 CSI**，故射频信号记为部分覆盖、CSI 记为缺失。
 
-#### 46. ATA (2026-06)  ⚪
+#### 49. ATA (2026-06)  ⚪
 - **作者**：Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen
 - **机构**：Engineering University of the Chinese People's Armed Police Force
 - **出处**：Drones 10(6):429 (2026) · [论文](https://doi.org/10.3390/drones10060429)
@@ -776,7 +824,7 @@
 - **获取方式**：未发布 —— 官方标注即将发布，当前无法获取
 - **说明**：武警工程大学信息工程学院发布的空空反无人机微小目标视觉-语言跟踪基准（ATA：Air-to-Air）：50 段真实飞行视频序列合计 38,094 帧，统一 1920×1080、30 fps、总时长约 21 分钟，训练集 40 段（uav-m1~m22、uav-s1~s18）、测试集 10 段；每序列提供逐帧边界框（`groundtruth.txt`）与视频级英文描述（`language.txt`），支持纯框（BBox-only）与语言辅助两种任务设定。目标平均仅占画面 0.03%，呈现显著的微小目标特性，并覆盖双动态扰动（跟踪平台与目标同时运动）、复杂背景切换与同类无人机干扰三类难点；论文另评测 8 个代表性跟踪器并验证相邻帧时序增强模块 AFTE。**截至 2026-11 其 GitHub 仓库仅有说明页，明确标注待数据整理完成后发布，故获取方式记为「未发布」**，引用前需先核仓库状态。
 
-#### 47. CPD-UAV (2026-06)  ⚪
+#### 50. CPD-UAV (2026-06)  ⚪
 - **作者**：Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying
 - **机构**：Engineering University of the Chinese People's Armed Police Force
 - **出处**：Drones 10(6):447 (2026) · [论文](https://doi.org/10.3390/drones10060447)
@@ -787,7 +835,7 @@
 - **获取方式**：需申请 —— 需邮件 / 表单申请，授权后获取
 - **说明**：武警工程大学发布的无人机视角「与环境视觉融合人员」检测基准（CPD-UAV，Wilderness Search and Rescue 场景）：以 DJI Mavic 3T 在 20–80 m 高度、变化斜视角下模拟搜救扫描航迹采集 15 段视频，每 10 帧抽 1 帧并统一到 1920×1080，共 1,061 张图像（野外实拍 929 张 + 网络补充 132 张），按 848/106/107 划分训练、验证、测试。地形背景为丛林 46%、草地 42%、雪地 6.5%、沙漠 5.5%（雪地与沙漠为网络补充图像，用于抑制绿/棕色调先验）；目标是身着低对比度户外装备、采取蹲伏或藏于枝叶下姿态的人员，属**人工伪装**而非自然生物伪装，传统 COD 数据集存在明显域偏移。**标注为像素级二值掩码**（ISAT + Segment Anything 半自动标注后人工精修，抽检 30 张平均 IoU 90.89%），不是检测框；目标面积绝大多数 < 2.5%，呈长尾分布。**仅公开部分**：GitHub 仓库只放 31 对图像-掩码样例，完整 1,061 张需向通讯作者提交正式申请并逐案审批，限人道主义非商业研究用途（论文附 DURC 双重用途声明，故限制完整数据访问）。作者自述当前缺少雾、雨、极端低光与季节变化。
 
-#### 48. CageDroneRF (2026-01)  🔵
+#### 51. CageDroneRF (2026-01)  🔵
 - **作者**：Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang
 - **机构**：Rowan University
 - **出处**：arXiv:2601.03302 · [论文](https://arxiv.org/abs/2601.03302)
@@ -798,7 +846,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：由真实采集与系统化合成增强（SNR 控制、干扰注入、频移）构成的射频无人机检测识别基准，覆盖大量当代机型，支持分类、开集识别与检测。
 
-#### 49. Cooperative Monostatic/Bistatic UAV ISAC (2026-08)  🟡
+#### 52. Cooperative Monostatic/Bistatic UAV ISAC (2026-08)  🟡
 - **作者**：Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu
 - **机构**：NUAA / Queen’s University Belfast
 - **出处**：Sensors 26(16):5015 · [论文](https://doi.org/10.3390/s26165015)
@@ -809,7 +857,7 @@
 - **获取方式**：需申请 —— 需邮件 / 表单申请，授权后获取
 - **说明**：南京航空航天大学与贝尔法斯特女王大学联合发布的协同 ISAC 实测数据集：在同一低空城市场景中同时开展机载单站与空地双站探测，主要交付结果为 CIR 与功率时延谱（PDP）。数据须向通讯作者申请，原始 I/Q 的交付范围官方未明确说明，故获取方式记为「需申请」。
 
-#### 50. Cross-layer UAV 6G (2026-07)  🔵
+#### 53. Cross-layer UAV 6G (2026-07)  🔵
 - **作者**：Francesco Paolucci, Emilio Paolini, Massimo Satler, et al.
 - **机构**：CNIT / Scuola Superiore Sant'Anna
 - **出处**：Zenodo (2026) · [论文](https://doi.org/10.5281/zenodo.21468734)
@@ -820,7 +868,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：5G 测试床中以无人机为移动终端采集的跨层数据集，同步 UAV 移动性测量、O-RAN 分离式 DU/CU/UE 无线指标与应用层（合成流量、视频流）性能指标。
 
-#### 51. DroneRFc-MM (2026)  🔵
+#### 54. DroneRFc-MM (2026)  🔵
 - **作者**：虞涛菘, 杨倩倩, 胡卓, 李明锴, 吴嘉俊, 苏煜繁, 潘俊宇, 史治国, 陈积明
 - **机构**：浙江大学全省空域感知与自主无人系统重点实验室
 - **出处**：电子与信息学报（网络优先出版, 2026） · [论文](https://jeit.ac.cn/cn/article/doi/10.11999/JEIT260889)
@@ -831,7 +879,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：城市低空场景下**六类传感器同步采集**的反无人机多模态数据集——云台相机、广角相机、射频天线（USRP-2955 + VERT2450，2.45 GHz）、激光雷达（RoboSense EM4）、毫米波雷达（Arbe Phoenix，77–81 GHz）与传声器阵列；覆盖 6 种消费级 DJI 机型，飞行数据总时长超 30 分钟，含机型、三维位置、姿态与速度细粒度标注，并附样本处理代码。
 
-#### 52. FR3 UxNB CKM (2026-08)  🔵
+#### 55. FR3 UxNB CKM (2026-08)  🔵
 - **作者**：Guillem Moreno-Garcia, Sergi Abadal, Evgenii Vinogradov
 - **机构**：KU Leuven / Universitat Politècnica de Catalunya (UPC)
 - **出处**：Zenodo V1 (2026)
@@ -842,7 +890,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：鲁汶大学与加泰罗尼亚理工大学发布的 FR3 频段无人机基站信道知识图谱（CKM）：面向 7.125 GHz UxNB 部署的信道建模与环境感知，用高精度射线追踪结合三维建筑数据库（弥补 OpenStreetMap 高度信息缺失）生成 16,180 个样本，覆盖全球 66 座城市的 3,236 个城市布局。每个样本是 513×513 格网，逐格记录建筑几何、视距状态、衰减、时延扩展、角度扩展及可变发射机高度，用于零样本空间泛化与信道知识预测。数据为单个 2.7 GB 的 `.h5` 文件，CC BY 4.0 开放下载；**提供的是传播 KPI 格网而非原始 I/Q 或完整 CSI**，故射频信号记为部分覆盖、CSI 记为缺失。配套论文《Channel Knowledge Maps for FR3 UAV Base Stations》截至 2026-12 仍在审稿中，暂无正式发表出处。
 
-#### 53. FlyAwareV2 (2026-03)  ⚪
+#### 56. FlyAwareV2 (2026-03)  ⚪
 - **作者**：Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh
 - **机构**：University of Padova
 - **出处**：Signal Processing: Image Communication (2026) · [论文](https://doi.org/10.1016/j.image.2026.117483)
@@ -853,7 +901,18 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向城市场景理解的多模态跨域无人机数据集，融合真实与合成影像，提供 RGB/深度/语义标注与天气、昼夜变化。合成样本的深度由 CARLA/UE 渲染引擎的 3D 几何直接导出；真实样本（训练集取自 VisDrone、测试集取自 UAVid）原本无深度标注，改用 **Marigold 单目深度估计**生成，因此真实部分深度为**估计值而非传感器实测**，且统一逐样本归一化到 [0,1] 后绝对尺度已被去除。
 
-#### 54. ITU-ARIS Acoustic (2026-09)  ⚪
+#### 57. Griffin (2026-03)  ⚪
+- **作者**：Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Zeyu Han, Haibao Yu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang
+- **机构**：Tsinghua University / The Hong Kong Polytechnic University / University of Pennsylvania / The University of Hong Kong
+- **出处**：AAAI 2026 · [论文](https://arxiv.org/abs/2503.06983)
+- **官网**：[主链接](https://github.com/wang-jh18-SVM/Griffin) ｜ [备用](https://huggingface.co/datasets/wjh-svm/Griffin)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：仿真 —— 射线追踪、数字孪生或渲染器生成，无真实采集
+- **获取方式**：开放下载 —— 官方页面公开提供下载
+- **说明**：清华大学联合香港理工大学、宾夕法尼亚大学与香港大学发布的空地协同检测与跟踪数据集（Griffin）：用 CARLA 与 AirSim 联合仿真生成 250 余段动态场景，地面车辆配备 4 台相机与 1 台 80 线 LiDAR，无人机配备 5 台相机（无 LiDAR），巡航高度覆盖 20–60 m（25/40/55 m 固定档与 20–60 m 随机档），并模拟真实无人机姿态动力学与抗风微调。数据涵盖晴、雨、雾与正午、日落、夜晚及多档风速，共 37.7K 帧、约 34 万张图像、91.5 万个 3D 标注，带跟踪 ID 与逐目标遮挡可见率标注；配套统一基准框架与 AGILE 实例级融合基线，并提供通信延迟、丢包与定位误差的鲁棒性评测协议。数据经百度网盘与 Hugging Face 开放，代码采用 MIT 许可。
+
+#### 58. ITU-ARIS Acoustic (2026-09)  ⚪
 - **作者**：İhsan Mert Muhacıroğlu, Tayfun Akgül
 - **机构**：Istanbul Technical University (ARIS Lab)
 - **出处**：IEEE SIU 2026 / Zenodo · [论文](https://doi.org/10.1109/SIU71813.2026.11636719)
@@ -864,7 +923,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：户外无人机声学探测数据集，单次连续采集约 3.12 小时，切分为 5491 段 1 秒音频（无人机 4491 / 背景 1000），并附防泄漏的分组与划分协议。
 
-#### 55. LACN-Dataset (2026-04)  🔵
+#### 59. LACN-Dataset (2026-04)  🔵
 - **作者**：Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui
 - **机构**：UESTC / CUHK-Shenzhen / HKUST / China Mobile
 - **出处**：arXiv:2604.17781 · [论文](https://arxiv.org/abs/2604.17781)
@@ -875,7 +934,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：电子科技大学与香港中文大学（深圳）、香港科技大学、中国移动等联合发布的 5G NR 低空覆盖实测数据集：在约 75、230、400、500 m 四档飞行高度上采集基站配置优化前后的配对 RSRP、SINR 与位置记录。配对结构使其可直接用于覆盖增益的前后对比与低空网络部署参数调优；射频侧交付的是派生指标（KPI、RSRP 等）而非原始波形，故 `射频信号` 记为部分支持。
 
-#### 56. LIVE-RIS (2026-09)  🟡
+#### 60. LIVE-RIS (2026-09)  🟡
 - **作者**：David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann
 - **机构**：Ruhr University Bochum
 - **出处**：Zenodo / arXiv:2609.34993 · [论文](https://arxiv.org/abs/2609.34993)
@@ -886,7 +945,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：鲁尔波鸿大学发布的室内无人机挂载可重构智能表面（RIS）飞行实测数据集：用矢量网络分析仪测得 S21 信道传递函数，配套 RIS 配置、状态估计与位置真值，Zenodo 提供约 19.7 MB 下载包。面向上机载 RIS 的信道建模与波束控制验证，属实测信道测量但未给完整 MIMO CSI，故信道级数据记为「部分 CSI」。
 
-#### 57. MultiFly (2026-10)  ⚪
+#### 61. MultiFly (2026-10)  ⚪
 - **作者**：Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers
 - **机构**：Fraunhofer IVI / TU Munich / University of Cambridge / TH Ingolstadt
 - **出处**：arXiv:2610.10359 (2026) · [论文](https://arxiv.org/abs/2610.10359)
@@ -897,7 +956,7 @@
 - **获取方式**：未发布 —— 官方标注即将发布，当前无法获取
 - **说明**：弗劳恩霍夫 IVI 联合慕尼黑工业大学、剑桥大学与因戈尔施塔特应用技术大学发布的真实低空多模态感知数据集：仅人工标注 115 帧 RGB，即借助共享三维几何把标签迁移到其余 RGB、热成像图像以及 8.4 亿个 LiDAR 点与 340 万个雷达点，得到 4 个郊区场景、2 档飞行高度、15 类语义的 17,272 个同步样本，跨模态标注与留出人工标注平均一致率 89.93%；另附标定与 GNSS-RTK/IMU 数据。**截至 2026-11 数据与代码仍标注为即将发布**，仓库目前仅有项目页与示意图。
 
-#### 58. Multimodal-NF (2026-03)  🟢
+#### 62. Multimodal-NF (2026-03)  🟢
 - **作者**：Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin
 - **机构**：Southeast University
 - **出处**：arXiv:2603.28280 · [论文](https://arxiv.org/abs/2603.28280)
@@ -908,7 +967,18 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向近场低空 XL-MIMO 的无线数据集，同步近场 CSI 与 RGB/LiDAR/GPS 多模态数据。
 
-#### 59. PML-CellularEye (2026-05)  🟡
+#### 63. OPV2V-Air (2026-03)  ⚪
+- **作者**：Xianke Wu, Xinyi Li, Minxue Li, Jian Di, Guiyang Luo, Yonglin Tian
+- **机构**：Beijing University of Posts and Telecommunications / Shanxi Datong University / University of Science and Technology of China / Institute of Automation, Chinese Academy of Sciences
+- **出处**：arXiv:2603.13919 (2026) · [论文](https://arxiv.org/abs/2603.13919)
+- **官网**：[主链接](https://huggingface.co/datasets/Flying-Intelligence/OPV2V-Air) ｜ [备用](https://arxiv.org/abs/2603.13919)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：仿真 —— 射线追踪、数字孪生或渲染器生成，无真实采集
+- **获取方式**：开放下载 —— 官方页面公开提供下载
+- **说明**：北京邮电大学联合山西大同大学、中国科学技术大学与中国科学院自动化研究所发布的空地协同 3D 车辆检测仿真基准（OPV2V-Air）：在 OPV2V 驾驶场景基础上加入同步无人机观测，用改进 OpenCDA 流程在 CARLA 0.9.12 的 8 张城镇地图重放 68 个场景（训练 43 / 验证 9 / 测试 16），合计 10,280 帧、35,313 个无人机视角与 89.1 万个航拍视角车辆 3D 框，车辆与无人机观测共享同一世界坐标系，标称 10 Hz。地面车配 4 路 RGB + 4 路深度相机与 64 线 LiDAR，无人机配 1 路下视 RGB + 深度相机与 32 线 LiDAR（视场 −90° 至 −30°），标称高度为配对车辆上方 50 m，另提供鸟瞰可见性图与逐帧元数据。随论文《OpenCOOD-Air》（arXiv:2603.13919v1，v2 更名为《AGuide: Guiding Air-Ground Feature Adaptation with Flow Matching》）发布，采用 AFL-3.0 许可。
+
+#### 64. PML-CellularEye (2026-05)  🟡
 - **作者**：Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You
 - **机构**：Purple Mountain Laboratories / Southeast University
 - **出处**：Science China Information Sciences 69(6):167301 (2026) · [论文](https://doi.org/10.1007/s11432-026-4923-1)
@@ -919,7 +989,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：基于商用 5G/5G-A 基站设备的实测多模态数据集，含 IQ、可见光/红外视频与气象数据。CSI 以距离域形式随 I/Q 归档，用官方工具包做一次 FFT 即还原为子载波×慢时间的复数 CSI；但采集按 30 波束分时扫描、每波束单 OFDM 符号单接收通道，不含 MIMO 天线对维度，故记为部分 CSI。数据托管于 ScienceDB（DOI: 10.57760/sciencedb.018bv，约 2.7 TB，CC BY-NC 4.0），工具包与格式说明见官网与备用链接。
 
-#### 60. SkyEV (2026-07)  ⚪
+#### 65. SkyEV (2026-07)  ⚪
 - **作者**：Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno
 - **机构**：ETH Zurich
 - **出处**：arXiv:2607.18747 · [论文](https://arxiv.org/abs/2607.18747)
@@ -930,7 +1000,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：面向反无人机检测与跟踪的 RGB-事件相机同步数据集，采集未压缩、高同步的双模态数据，覆盖相机自运动、小目标尺度等真实挑战。
 
-#### 61. TSMS-Drone (2026-03)  🔵
+#### 66. TSMS-Drone (2026-03)  🔵
 - **作者**：Seung-Kyu Han, Young-Ho Jung
 - **机构**：Korea Aerospace University
 - **出处**：Scientific Data 13:407 (2026) · [论文](https://doi.org/10.1038/s41597-026-06802-6)
@@ -941,7 +1011,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：韩国航空大学（Korea Aerospace University）发布的时间同步多传感器无人机数据集：将 24 GHz FMCW 雷达（Analog Devices Eval-TinyRad）、2.495 GHz CW 雷达与 2.4 GHz 射频接收机（均为 ADALM-Pluto SDR 平台）物理共址安装，由单一 MATLAB 主循环控制三路并行采集，靠结构化文件名 `Model_Distance_Index.mat` 保证跨传感器对齐，未使用 GPS/PPS 硬件触发。目标含 DJI Inspire 2、Mavic 2 Pro、Phantom 4 Pro、Matrice 30 四款机型与一个四面角反射器参照物，悬停高度 1.5 m，距离 2–30 m 每 2 m 一档共 15 个距离点，每个条件重复 500 次（分 5 个 100 次子集交替采集机型以防过拟合）。FMCW 侧输出预处理后的距离-多普勒图（161×4096）并附少量原始 ADC 样本与重建代码，CW 与 RF 侧保留原始复 I/Q（分别为 16,384 与 262,144 样本）。数据约 2026-03 发布于 Figshare（CC BY 4.0），附 MATLAB 加载/预处理/融合与 GoogLeNet 分类基线代码。**与 DroneRF 系列、LSS-FMCWR 的关键区别在于跨传感器的时间同步采集**，可直接用于雷达-射频融合检测。
 
-#### 62. TalTech UAV 5G mmWave (2026)  🔵
+#### 67. TalTech UAV 5G mmWave (2026)  🔵
 - **作者**：Junaid Sajid, Marika Kulmar, Lauri Anton, Margus Rohtla, Priit Roosipuu, Ivo Müürsepp, Muhammad Mahtab Alam
 - **机构**：Tallinn University of Technology / University of Essex
 - **出处**：TalTech Data Repository V1
@@ -952,7 +1022,7 @@
 - **获取方式**：需申请 —— 需邮件 / 表单申请，授权后获取
 - **说明**：塔林理工大学与埃塞克斯大学发布的 5G NR n258（26 GHz）毫米波波束实测数据集：记录空中无人机、地面与屋顶三类采集点的坐标、SSB 波束索引、RSSI、RSRP、SINR 与 RSRQ。记录元数据公开，但文件本身受限、需登录并获得查看权限，故获取方式记为「需申请」。低空仅为三类采集点之一，故 `低空` 记为 0.5。
 
-#### 63. TriCross-D2D (2026-06)  ⚪
+#### 68. TriCross-D2D (2026-06)  ⚪
 - **作者**：Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu
 - **机构**：Engineering University of the Chinese People's Armed Police Force
 - **出处**：Drones 10(6):459 (2026) · [论文](https://doi.org/10.3390/drones10060459)
@@ -963,7 +1033,7 @@
 - **获取方式**：仅预览 —— 只公开部分 / 预览子集，完整数据待发布
 - **说明**：武警工程大学信息工程学院发布的可跨场景、跨视角、跨天气迁移的空对空无人机检测基准（TriCross-D2D）：由 DJI Mavic 3T 在单一有限区域内对 DJI Avata 2、Mini 3 Pro、Mini 4 Pro 三型消费级目标机采集，13 段 RGB 视频共 23,403 帧，按间隔抽帧得到 7,045 张基准图像（`Source_train` 4,045、`Target_train` 2,000、`Target_val` 1,000），合计 9,771 个单类 UAV 水平框实例。三重域偏移由 4 类背景语境（操场、树林、建筑、工地）× 3 类视角（低角度、平视、鸟瞰）× 2 类天气（晴天实拍、基于大气散射模型合成的雾）耦合而成，按视频片段级划分以避免帧级泄漏，支持仅用源域标签的 UDA 与使用部分目标域标签的 SSDA 两种协议；作者的单因子实验显示**视角变化带来的域间差距最大**。极小/微小/小目标合计占 73.8%，双标注一致性平均 IoU > 0.75。**当前 GitHub 仓库仅含 32 对图像-标注样例（约 17 MB），README 明确标注待完整发布**，故获取方式记为「仅预览」；另有 115 网盘镜像（论文给出访问密码）。
 
-#### 64. UAV Wireless MM-Bench (2026-03)  ⚪
+#### 69. UAV Wireless MM-Bench (2026-03)  ⚪
 - **作者**：Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti
 - **机构**：CNR-ISTI (Italy)
 - **出处**：Drones 10(4):244 (2026) · [论文](https://doi.org/10.3390/drones10040244)
@@ -974,7 +1044,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：意大利国家研究委员会 ISTI 发布的无人机无线通信多模态仿真基准：用 Wireless InSite X3D 射线追踪在 11 个乡村/郊区/城市区域（美国田纳西、加州 Palo Alto、意大利比萨西区、韩国首尔、曼哈顿等）生成 2/3.5/28 GHz 三个频段的信道数据，覆盖静态与移动场景及 G2A/A2G/A2A 三类链路。每个场景输出五类 CSV——空中节点与地面节点空间元数据、链路级统计（多径数、接收功率、平均 ToA、时延扩展、LOS/NLOS/Blocked 状态）、路径级参数（各多径功率、相位、精确 ToA、到达/离开方位角与俯仰角、交互编码）与射线交互序列，另附 GeoJSON/STL/OBJ/DXF 多格式三维环境几何。**该数据集完全基于仿真（作者自述 "entirely simulation-based"），不含原始 CSI、CIR 或任何实测波形**，提供的是几何感知的传播描述符；天线为 0 dBi 全向基线，无波束赋形与极化维度。数据托管于 Zenodo（CC BY 4.0），无需商业仿真软件即可读取。
 
-#### 65. UAV-5G CSI (DFKI) (2026-11)  🟡
+#### 70. UAV-5G CSI (DFKI) (2026-11)  🟡
 - **作者**：Qiuheng Zhou, Sergiy Melnyk, Hans D. Schotten, Robert Vilter, Nick Stuckert
 - **机构**：DFKI GmbH / RPTU Kaiserslautern-Landau / TH Wildau
 - **出处**：IEEE VTC2026-Spring (2026) · [论文](https://arxiv.org/abs/2611.16644)
@@ -985,7 +1055,7 @@
 - **获取方式**：需注册 —— 需在托管平台注册（免费）账号后下载
 - **说明**：德国人工智能研究中心（DFKI）智能网络组联合凯撒斯劳滕-兰道大学与维尔德豪应用技术大学发布的无人机—地面 5G 信道实测数据集：基于 OpenAirInterface 与商用 USRP 搭建可编程独立组网，直接从 gNB 的 SRS 信道估计器取出**复数值信道频响（CFR）**，并与飞行遥测逐帧对齐，而非依靠商业终端的黑盒上报。采集在德国 Schönhagen 机场进行，7 组航线覆盖 40/50/60 m 三档高度、5/10/15 m/s 三档最大速度，累计约 100 分钟飞行、60 万+ 个宽带信道时频快照，采样率 100 或 200 Hz、GPS 1 Hz。论文据此发现商用 SDR 的硬件相位噪声会主导可观测谱脊、使主导多普勒峰偏离理想运动学轨迹，并以此实测数据评测 CSI 预测模型。**数据提供复数值信道频响但未明确给出完整 MIMO 天线对维度，故按全站口径记为「部分 CSI」**；托管于 DFKI 内网 GitLab（git-in.dfki.de），注册后仍需管理员审批，故获取方式记为「需注册」。论文标注为 VTC2026-Spring 接收版本。
 
-#### 66. UAV-CUFAS (2026-11)  ⚪
+#### 71. UAV-CUFAS (2026-11)  ⚪
 - **作者**：Vesal Ahsani, Homayoun Najjaran, Afzal Suleman
 - **机构**：University of Victoria (CfAR)
 - **出处**：Zenodo V1 (2026)
@@ -996,7 +1066,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：加拿大维多利亚大学发布的嵌入式反无人机（C-UAS）检测数据集：39 段原始 4K（3840×2160）60 fps 飞行视频，合计 512,143 帧、约 142 分钟，覆盖多旋翼、固定翼与 FPV 机型，含空对空与地对空观测、静止与运动相机、单目标与多目标、追逐/平移/穿越等场景。从 17,106 张按 2 fps 采样的图像中经检测器辅助标注、人工复核与 CVAT 质检保留 13,104 张（训练 6,620/验证 2,906/测试 3,578），以单类 `drone` 的 YOLO 格式提供，另含负背景样本与划分配置。面向嵌入式平台的小目标检测与跟踪鲁棒性评测，文件总量约 108 GB，CC BY 4.0 开放下载，V1 于 2026-11-04 发布。
 
-#### 67. UAV-Flow (2026-11)  ⚪
+#### 72. UAV-Flow (2026-11)  ⚪
 - **作者**：Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu
 - **机构**：Beihang University / National University of Singapore / CUHK MMLab
 - **出处**：arXiv:2611.17163 (2026) · [论文](https://arxiv.org/abs/2611.17163)
@@ -1007,7 +1077,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：北京航空航天大学联合新加坡国立大学与香港中文大学 MMLab 发布的语言引导无人机飞行基准（Flow / Flying-on-a-Word 任务）：含 30,692 条由持证飞行员在 3 座校园（约 5.02 km²）遥控采集的真实轨迹与 10,109 条 UAV-Flow-Sim 仿真轨迹，覆盖平移、旋转、悬停、后退、环绕、靠近、穿过、降落 8 类动作、100 余小时第一视角视频；每条样本对齐自然语言指令、机载 FPV 图像、6-DoF 位姿与 RTK 定位及连续动作，并提供闭环仿真评测协议。真值采集平台为 DJI Mavic 3T RTK。
 
-#### 68. UAV-VisLoc (2026-11)  ⚪
+#### 73. UAV-VisLoc (2026-11)  ⚪
 - **作者**：Wenjia Xu, Xuhao Chen, Jiaqi Cao, Jiuniu Wang, Zhiwei Wei, Chunbo Liu, Deyan Wang, Fanchen Meng, Mugen Peng
 - **机构**：Beijing University of Posts and Telecommunications (BUPT) / City University of Hong Kong / et al.
 - **出处**：Zenodo V3 (2026)
@@ -1018,7 +1088,29 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：北京邮电大学联合香港城市大学、湖南师范大学、中科院空天院与北京航天控制仪器研究所发布的无人机视觉地理定位数据集（UAV-VisLoc）：面向 GNSS 拒止环境下的跨视角定位，含 30 架次共 14,998 张序列无人机图像与 11.8 万余张地理配准卫星影像，覆盖七类场景、RGB 与红外两种成像。真实航拍子集（01–21 架次、11,476 张）在中国境内 120–850 m 高度沿航线采集，正射影像衍生子集（22–30 架次、3,522 张）从覆盖六大洲的 OpenAerialMap 正射影像沿预设路径裁剪；提供逐图像元数据与定位真值，并给出数据质量校验与真实子集的基线实验。文件总量约 193 GB，CC BY 4.0 开放下载，V3 于 2026-11-22 发布。
 
-#### 69. Huangpu River Water–Air (2026-09) ⭐  🟢
+#### 74. V2U4Real (2026-07)  ⚪
+- **作者**：Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen
+- **机构**：Xiamen University
+- **出处**：CVPR 2026 · [论文](https://arxiv.org/abs/2603.25275)
+- **官网**：[主链接](https://github.com/VjiaLi/V2U4Real) ｜ [备用](https://huggingface.co/datasets/VJiaLi/V2U4Real)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：实测 —— 真实传感器 / 外场采集
+- **获取方式**：开放下载 —— 官方页面公开提供下载
+- **说明**：厦门大学发布的真实车—无人机（V2U）协同目标感知数据集（V2U4Real）：一辆地面车与一架无人机在城市街道、大学校园与乡村道路协同采集，车辆搭载 2 台机械式 128 线激光雷达（Ouster OS-128、RoboSense RS-128）、1 台固态激光雷达（M1-Plus）与 3 路 RGB 相机，无人机搭载 1 台 OS-128 激光雷达与 1 个下视相机，双方均配 GPS/IMU 并以 PTP/PPS 做硬件时间同步（异源时延不超过 20 ms）。数据集含 56,200 帧激光雷达点云与对应多视角图像、70 万个标注 3D 框（小汽车、卡车、骑行者、行人 4 类），给出单智能体 3D 检测、协同 3D 检测与目标跟踪三类基准并评测 7 种协同感知算法；传感器校准参数与多源点云配准流程一并公开，采用 MIT 许可，数据托管于 Hugging Face（下载链接 2026-07 发布）。
+
+#### 75. VVSim (2026-04)  ⚪
+- **作者**：Zengle Zhu, Zhen Li, Tianyi Huai, Tianshun Li, Zihang Xu, Liuqing Yang, Rongqing Zhang, Xinhu Zheng
+- **机构**：The Hong Kong University of Science and Technology (Guangzhou) / The Hong Kong University of Science and Technology
+- **出处**：ECCV 2026 · [论文](https://eccv.ecva.net/virtual/2026/poster/4802)
+- **官网**：[主链接](https://github.com/LOTEAT/vvdetection3d) ｜ [备用](https://huggingface.co/datasets/LOTEAT/VVSim)
+- **CSI**：无 CSI
+- **射频信号**：无
+- **数据来源**：仿真 —— 射线追踪、数字孪生或渲染器生成，无真实采集
+- **获取方式**：开放下载 —— 官方页面公开提供下载
+- **说明**：香港科技大学（广州）发布的空地协同感知数据集（VVSim）：基于扩展 AirSim 平台构建，各智能体传感器以 25 Hz 工作，地面车辆配 4 路 RGB、4 路语义分割与 4 路深度相机及 1 台顶置激光雷达，无人机配 1 路下视 RGB 与 1 路语义分割相机，支持悬停、周期、护航等无人机飞行模式。数据集含约 6.1 万帧全标注样本、25.5 万次 LiDAR 扫描与 350 万张图像（RGB、语义分割、深度），覆盖晴、雾、雨、多云、雪 5 种天气与城市、城镇、校园、高速、山地等 11 类场景，提供 2D/3D 框、目标轨迹与 6-DoF 智能体状态标注；配套基准模型 VVFormer 与基于 OpenMMLab 的训练评测代码，代码采用 Apache-2.0 许可。
+
+#### 76. Huangpu River Water–Air (2026-09) ⭐  🟢
 - **作者**：Haofeng Zhong, Jianhua Mo
 - **机构**：Shanghai Jiao Tong University
 - **出处**：Science Data Bank V3 (2026)
@@ -1029,7 +1121,7 @@
 - **获取方式**：开放下载 —— 官方页面公开提供下载
 - **说明**：上海交通大学 Wireless AI 团队构建的黄浦江水域-低空一体化多模态感知仿真数据集：以 Unreal Engine 5 还原黄浦江三维场景，配合 ASVSim 模拟岸基基站与船舶的运动、水动力与多传感器输出，再由 Sionna RT 依据同帧位姿做电磁射线追踪，生成**多频段复数 CSI 及其传播路径参数**（保留未归一化的原始复信道系数，便于跨频段信道建模与对比）。模态含 RGB、深度、GPS/位姿、LiDAR 点云、雷达点云，以及晴/雨/云/雾/雪与不同时段等天气条件；提供相遇与追踪两类运动场景，并要求按船号 + 同一帧号跨模态读取。约 375 GB，V1 于 2026-09-20 发布、V3 于 2026-10-30 更新（CC BY 4.0）。**当前支持水面船舶与低空无人机场景**；UAV 支持状态依据维护者于 2026-11-24 的确认更新。
 
-#### 70. LAMBDA (2026-07) ⭐  🟢
+#### 77. LAMBDA (2026-07) ⭐  🟢
 - **作者**：Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao
 - **机构**：Shanghai Jiao Tong University
 - **出处**：arXiv:2607.03826 · Science Data Bank · [论文](https://arxiv.org/abs/2607.03826)
@@ -1204,7 +1296,7 @@
 - **模态标注**：`1` 包含 / `0.5` 有限或部分支持 / `0` 缺失或不适用。
 - **低空 / 通用分区**：`la = 0` 即完全不含低空 / UAV 场景的数据集，统一归入「通用 / 上游基准数据集」表，不与低空相关条目混排。`la = 0.5` 表示数据或构建平台**部分支持**低空场景——例如仅有平台级扩展能力、当前发布版本仅部分覆盖飞行场景，或低空仅为若干场景之一；这类条目按 `la > 0` 一并归入低空组。
 - **获取方式（`access` 字段）**：`open` 为默认档——官方页面公开提供下载，页面卡片不另加徽章；`preview`（仅预览子集）、`register`（需平台账号）、`request`（需申请审批）、`pending`（尚未发布）四档会在卡片上标出，并集中列于「获取受限」表。该字段只记录**获取门槛**，不等同于许可条款——各数据集的许可证（CC BY、CC BY-NC、自定义学术用途等）请以官网为准。
-- **数据来源（`source` 字段）**：`real` 实测——真实传感器 / 外场采集；`mixed` 混合——真实采集与合成增强并用；`sim` 仿真——射线追踪、数字孪生或渲染器生成，无真实采集。判定口径看**底层数据是否来自真实传感器采集**：由实测 I/Q 处理出的微多普勒谱图仍算实测（如 MathWorks Radar Drone），纯渲染 / 射线追踪生成的一律算仿真（LAMBDA、Sensiverse、DeepVerse 6G、SynthSoM、Great-MSD、Multimodal-NF、LAE UAV、UAV Wireless MM-Bench），真实与合成拼接的算混合（DrIFT、FlyAwareV2、UAV-Flow、CageDroneRF、A2G CIR + RT、AERPAW AADM）。每条都必须显式声明，`gen.js` 生成时会校验缺失或非法取值。
+- **数据来源（`source` 字段）**：`real` 实测——真实传感器 / 外场采集；`mixed` 混合——真实采集与合成增强并用；`sim` 仿真——射线追踪、数字孪生或渲染器生成，无真实采集。判定口径看**底层数据是否来自真实传感器采集**：由实测 I/Q 处理出的微多普勒谱图仍算实测（如 MathWorks Radar Drone），纯渲染 / 射线追踪生成的一律算仿真（LAMBDA、Sensiverse、DeepVerse 6G、SynthSoM、Great-MSD、Multimodal-NF、LAE UAV、UAV Wireless MM-Bench、AirV2X-Perception、V2U-COO、Griffin、OPV2V-Air、VVSim），真实与合成拼接的算混合（DrIFT、FlyAwareV2、UAV-Flow、CageDroneRF、A2G CIR + RT、AERPAW AADM）。每条都必须显式声明，`gen.js` 生成时会校验缺失或非法取值。
 - **信道级数据颜色标注**：🟢 有 CSI —— 提供完整 MIMO 信道 CSI（含仿真射线追踪与实测信道）；🟡 部分 CSI —— 有实测信道测量（波束 SNR、功率时延谱、下行信道传递函数等），但未给完整 MIMO CSI；🔵 仅射频信号 —— 数据是接收机采到的射频波形 / 频谱（原始 I/Q、距离-多普勒图等）或射频侧指标，**本身不含 CSI**，矩阵中 `CSI` 列为 `×`、`射频信号` 列为 `✓` 或有限支持；⚪ 均无 —— 既无 CSI 也无射频采集数据。同一颜色同时体现在总览表、矩阵表名称前的圆点与详情条目。
 - **核心模态与补充模态**：核心模态为低空、CSI、RGB/深度、LiDAR、雷达、IMU/GPS、天气/时间 7 类；**射频信号**、**红外**与**声学**为补充模态。射频信号见于 DroneRF 系列、RFUAV、CageDroneRF、KU Leuven Drone RF、EM-134K / EM-Bench、LIPASE、TSMS-Drone（雷达与射频同步采集）、AERPAW AADM、AERPAW、PML-CellularEye（后两条同时含 CSI）与 Cross-layer UAV 6G、LACN、TalTech UAV 5G mmWave（仅射频侧指标）；红外见于 Anti-UAV300、Drone-detection、NeoDrone 与 PML-CellularEye（部分）；声学见于 DroneRFc-MM、Drone-detection、LuViRA、ITU-ARIS Acoustic、DADS 与 Lund UAV Audio。
 - **年份**：以 LAMBDA 论文表1 为准；个别数据集论文发表年与数据集发布年不同，已在详情中注明出处。

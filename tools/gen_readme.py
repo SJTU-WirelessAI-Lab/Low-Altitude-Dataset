@@ -245,7 +245,8 @@ NOTES = {
 '- **数据来源（`source` 字段）**：`real` 实测——真实传感器 / 外场采集；`mixed` 混合——真实采集与合成增强并用；'
 '`sim` 仿真——射线追踪、数字孪生或渲染器生成，无真实采集。判定口径看**底层数据是否来自真实传感器采集**：'
 '由实测 I/Q 处理出的微多普勒谱图仍算实测（如 MathWorks Radar Drone），纯渲染 / 射线追踪生成的一律算仿真'
-'（LAMBDA、Sensiverse、DeepVerse 6G、SynthSoM、Great-MSD、Multimodal-NF、LAE UAV、UAV Wireless MM-Bench），'
+'（LAMBDA、Sensiverse、DeepVerse 6G、SynthSoM、Great-MSD、Multimodal-NF、LAE UAV、UAV Wireless MM-Bench、'
+'AirV2X-Perception、V2U-COO、Griffin、OPV2V-Air、VVSim），'
 '真实与合成拼接的算混合（DrIFT、FlyAwareV2、UAV-Flow、CageDroneRF、A2G CIR + RT、AERPAW AADM）。每条都必须显式声明，'
 '`gen.js` 生成时会校验缺失或非法取值。',
 '- **信道级数据颜色标注**：🟢 有 CSI —— 提供完整 MIMO 信道 CSI（含仿真射线追踪与实测信道）；'
@@ -294,7 +295,7 @@ NOTES = {
 'acquisition. The criterion is **whether the underlying data came from real sensor acquisition**: micro-Doppler '
 'spectrograms computed from measured I/Q still count as measured (e.g. MathWorks Radar Drone); anything purely '
 'rendered or ray-traced counts as simulated (LAMBDA, Sensiverse, DeepVerse 6G, SynthSoM, Great-MSD, Multimodal-NF, '
-'LAE UAV, UAV Wireless MM-Bench); real stitched with synthetic counts as mixed (DrIFT, FlyAwareV2, UAV-Flow, '
+'LAE UAV, UAV Wireless MM-Bench, AirV2X-Perception, V2U-COO, Griffin, OPV2V-Air, VVSim); real stitched with synthetic counts as mixed (DrIFT, FlyAwareV2, UAV-Flow, '
 'CageDroneRF, A2G CIR + RT, AERPAW AADM). Every entry must declare this explicitly, and `gen.js` rejects a missing '
 'or invalid value at generation time.',
 '- **Channel-level colour coding**: 🟢 full CSI — provides complete MIMO channel CSI (both ray-traced simulation and '
