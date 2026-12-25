@@ -37,7 +37,7 @@ const CJK = /[\u4e00-\u9fa5]/;
 ck('模态数与顺序', M.map(m => m.key), ['la','csi','rf','rgb','ir','lidar','radar','imu','weather','acoustic']);
 ck('核心模态数', M.filter(m => m.core).length, 7);
 ck('补充模态', M.filter(m => !m.core).map(m => m.key), ['rf','ir','acoustic']);
-ck('数据集总数', D.length, 91);
+ck('数据集总数', D.length, 94);
 
 /* 每条都必须有 10 个模态字段且取值合法 */
 const missing = D.filter(d => M.some(m => !(d.modality[m.key] === 1 || d.modality[m.key] === .5 || d.modality[m.key] === 0)));
@@ -51,18 +51,18 @@ ck('descZh 过短（<10 字）', D.filter(d => d.descZh.length < 10).map(d => d.
 
 /* 分组 */
 const la = D.filter(d => d.modality.la > 0), gen = D.filter(d => d.modality.la === 0);
-ck('低空 / 通用', [la.length, gen.length], [77, 14]);
+ck('低空 / 通用', [la.length, gen.length], [80, 14]);
 
 /* 获取方式 */
 const LEGAL_ACCESS = ['open','preview','register','request','pending'];
 ck('access 字段非法或缺失', D.filter(d => !LEGAL_ACCESS.includes(d.access)).map(d => d.id), []);
-ck('access 分布', ['open','preview','register','request','pending'].map(k => D.filter(d => (d.access||'open') === k).length), [74,5,5,4,3]);
+ck('access 分布', ['open','preview','register','request','pending'].map(k => D.filter(d => (d.access||'open') === k).length), [77,5,5,4,3]);
 ck('非开放条目', D.filter(d => d.access !== 'open').map(d => d.id).sort(),
    ['a2a-uav','a2g-cir-rt','aerpaw','agi-coop','ata','cooperative-uav-isac','cpd-uav','diat-msat','eflash','isac-uav-ilmenau','multifly','taltech-5g-mmwave','tmrgbt-d2d','tricross-d2d','uav-csi','uav-mm3d','v2u-coo']);
 
 /* CSI / 射频：两类模态不得混用 */
-ck('CSI 分布 (1/.5/0)', [1,.5,0].map(v => D.filter(d => d.modality.csi === v).length), [17, 10, 64]);
-ck('射频分布 (1/.5/0)', [1,.5,0].map(v => D.filter(d => d.modality.rf === v).length), [15, 5, 71]);
+ck('CSI 分布 (1/.5/0)', [1,.5,0].map(v => D.filter(d => d.modality.csi === v).length), [18, 10, 66]);
+ck('射频分布 (1/.5/0)', [1,.5,0].map(v => D.filter(d => d.modality.rf === v).length), [16, 6, 72]);
 const RF_ONLY = ['dronerfa','dronerfb-dir','dronerfc-mm','rfuav','cagedronerf',
                  'ku-leuven-drone-rf','drone-rf-mendeley','em-134k','em-bench','lipase','uavsig'];
 ck('纯射频条目：CSI 必须为 0', RF_ONLY.filter(i => byId[i].modality.csi !== 0), []);
@@ -72,8 +72,8 @@ ck('部分 CSI 条目', D.filter(d => d.modality.csi === .5).map(d => d.id).sort
 ck('Cross-layer UAV 6G 只有 KPI', [byId['crosslayer-uav6g'].modality.csi, byId['crosslayer-uav6g'].modality.rf], [0, .5]);
 ck('AERPAW 两者兼有', [byId['aerpaw'].modality.csi, byId['aerpaw'].modality.rf], [.5, 1]);
 ck('PML-CellularEye 两者兼有', [byId['pml-cellulareye'].modality.csi, byId['pml-cellulareye'].modality.rf], [.5, 1]);
-ck('低空且含 CSI 计数', D.filter(d => d.modality.la > 0 && d.modality.csi > 0).length, 19);
-ck('低空且含射频计数', D.filter(d => d.modality.la > 0 && d.modality.rf > 0).length, 18);
+ck('低空且含 CSI 计数', D.filter(d => d.modality.la > 0 && d.modality.csi > 0).length, 20);
+ck('低空且含射频计数', D.filter(d => d.modality.la > 0 && d.modality.rf > 0).length, 20);
 
 /* 新增条目 */
 ck('DroneRF(Mendeley) 模态', byId['drone-rf-mendeley'].modality, { la:1, csi:0, rf:1, rgb:0, ir:0, lidar:0, radar:0, imu:0, weather:0, acoustic:0 });
@@ -108,6 +108,19 @@ ck('TriCross-D2D 纯 RGB 单模态', byId['tricross-d2d'].modality, { la:1, csi:
 ck('TriCross-D2D 仅样例', byId['tricross-d2d'].access, 'preview');
 ck('TMRGBT-D2D 双模态且年份为 2025', [byId['tmrgbt-d2d'].year, byId['tmrgbt-d2d'].modality.rgb, byId['tmrgbt-d2d'].modality.ir], [2025, 1, 1]);
 ck('CPD-UAV 掩码数据需申请', [byId['cpd-uav'].access, byId['cpd-uav'].modality.ir], ['request', 0]);
+
+/* 2026-12-25 补录 3 条：DRFF-R2 / 6GL-CLD26_v2 / UAV-RIS-140G */
+ck('DRFF-R2 模态（纯射频实测盲辨 I/Q）', byId['drff-r2'].modality, { la:1, csi:0, rf:1, rgb:0, ir:0, lidar:0, radar:0, imu:0, weather:0, acoustic:0 });
+ck('DRFF-R2 来源/获取/无线类型', [byId['drff-r2'].source, byId['drff-r2'].access, byId['drff-r2'].wirelessTypes], ['real', 'open', ['Raw I/Q']]);
+ck('DRFF-R2 年份月份', [byId['drff-r2'].year, byId['drff-r2'].month], [2026, '02']);
+ck('6GL-CLD26_v2 模态（遥测+RAN 指标）', byId['6gl-cld26'].modality, { la:1, csi:0, rf:.5, rgb:0, ir:0, lidar:0, radar:0, imu:1, weather:0, acoustic:0 });
+ck('6GL-CLD26_v2 来源/获取/无线类型', [byId['6gl-cld26'].source, byId['6gl-cld26'].access, byId['6gl-cld26'].wirelessTypes], ['real', 'open', ['RF KPI']]);
+ck('UAV-RIS-140G 模态（仅仿真 CSI）', byId['uav-ris-140g'].modality, { la:1, csi:1, rf:0, rgb:0, ir:0, lidar:0, radar:0, imu:0, weather:0, acoustic:0 });
+ck('UAV-RIS-140G 来源/获取/无线类型', [byId['uav-ris-140g'].source, byId['uav-ris-140g'].access, byId['uav-ris-140g'].wirelessTypes], ['sim', 'open', ['MIMO CSI']]);
+ck('三条新条目双语齐全', ['drff-r2','6gl-cld26','uav-ris-140g'].filter(id => {
+  const d = byId[id];
+  return !d.descZh || !d.descEn || !d.focusZh || !d.focusEn || !d.site || !d.paper || d.descZh.length < 200 || CJK.test(d.descEn);
+}), []);
 
 /* 2026-12 补录：空地协同感知 7 条（AGI-Coop 论文 arXiv:2612.06581 表1 空地对比组） */
 const AG7 = ['agc-drive','airv2x','v2u-coo','griffin','opv2v-air','v2u4real','vvsim'];
@@ -163,7 +176,7 @@ const clearFacets = () => { st.facets = { scope: new Set(), year: new Set(), mod
   chan: new Set(), wtype: new Set(), access: new Set(), source: new Set(), team: new Set() }; };
 const pick = (k, ...vs) => { st.facets[k] = new Set(vs); };
 const hit = (k) => { pick('mod', k); const n = ctx.__f().length; clearFacets(); return n; };
-ck('射频筛选命中数', hit('rf'), 20);
+ck('射频筛选命中数', hit('rf'), 22);
 ck('红外筛选命中数', hit('ir'), 9);
 ck('声学筛选命中数', hit('acoustic'), 8);
 ck('红外命中条目', (() => { pick('mod', 'ir'); const ids = ctx.__f().map(d => d.id).sort(); clearFacets(); return ids; })(),
@@ -177,7 +190,7 @@ clearFacets();
 
 /* 其他行多选取「或」 */
 pick('year', '2026', '2025');
-ck('年份多选取「或」', ctx.__f().length, 60);
+ck('年份多选取「或」', ctx.__f().length, 63);
 ck('年份或结果的年份集合', [...new Set(ctx.__f().map(d => d.year))].sort(), [2025, 2026]);
 clearFacets();
 
@@ -214,16 +227,16 @@ ck('搜 2026-10（年月）', q('2026-10') > 0, true);
 /* 渲染：中文（默认语言） */
 ctx.__mx();
 const cnt = (html) => (html.match(/<tr /g) || []).length;
-ck('低空矩阵行数', cnt(els['#matrix-table'].innerHTML), 77);
+ck('低空矩阵行数', cnt(els['#matrix-table'].innerHTML), 80);
 ck('通用矩阵行数', cnt(els['#matrix-table-other'].innerHTML), 14);
 ck('矩阵表头列数', (els['#matrix-table'].innerHTML.match(/<th[ >]/g) || []).length, 12);
 ck('矩阵含射频列', els['#matrix-table'].innerHTML.includes('射频信号'), true);
-ck('矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar csi-rf/g) || []).length, 16);
+ck('矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar csi-rf/g) || []).length, 18);
 const mxYM = () => ['#matrix-table', '#matrix-table-other'].reduce((n, sel) =>
   n + (els[sel].innerHTML.match(/<span class="yr">\d{4}-\d{2}<\/span>/g) || []).length, 0);
-ck('矩阵年份带月份数', mxYM(), 67);
-ck('矩阵纯年份数', 91 - mxYM(), 24);
-ck('矩阵计数标签', [els['#mx-la-count'].textContent, els['#mx-gen-count'].textContent], ['77 个','14 个']);
+ck('矩阵年份带月份数', mxYM(), 70);
+ck('矩阵纯年份数', 94 - mxYM(), 24);
+ck('矩阵计数标签', [els['#mx-la-count'].textContent, els['#mx-gen-count'].textContent], ['80 个','14 个']);
 /* ---------------- 分面筛选：结构与计数 ---------------- */
 ctx.__facets();
 const FAC = () => els['#facets'].innerHTML;
@@ -238,11 +251,11 @@ ck('分面胶囊总数', (FAC().match(/class="f-chip/g) || []).length, 73);
 ck('模态行胶囊数', (FAC().match(/data-facet="mod"/g) || []).length, 10);
 ck('补充模态虚线胶囊数', (FAC().match(/class="f-chip sub"/g) || []).length, 3);
 ck('年份胶囊数', (FAC().match(/data-facet="year"/g) || []).length, 11);
-ck('范围计数', [facCount('scope', 'la'), facCount('scope', 'gen')], [77, 14]);
-ck('模态计数（低空 / LiDAR）', [facCount('mod', 'la'), facCount('mod', 'lidar')], [77, 28]);
-ck('信道数据计数', ['full', 'part', 'rf', 'none'].map(v => facCount('chan', v)), [17, 10, 18, 46]);
-ck('获取方式计数', ['open', 'preview', 'register', 'request', 'pending'].map(v => facCount('access', v)), [74, 5, 5, 4, 3]);
-ck('数据来源计数', ['real', 'mixed', 'sim'].map(v => facCount('source', v)), [59, 10, 22]);
+ck('范围计数', [facCount('scope', 'la'), facCount('scope', 'gen')], [80, 14]);
+ck('模态计数（低空 / LiDAR）', [facCount('mod', 'la'), facCount('mod', 'lidar')], [80, 28]);
+ck('信道数据计数', ['full', 'part', 'rf', 'none'].map(v => facCount('chan', v)), [18, 10, 20, 46]);
+ck('获取方式计数', ['open', 'preview', 'register', 'request', 'pending'].map(v => facCount('access', v)), [77, 5, 5, 4, 3]);
+ck('数据来源计数', ['real', 'mixed', 'sim'].map(v => facCount('source', v)), [61, 10, 23]);
 ck('研究团队胶囊数', (FAC().match(/data-facet="team"/g) || []).length, 12);
 
 /* ARM-Omni（FARM）专门断言 */
@@ -254,16 +267,16 @@ ck('ARM-Omni 无线类型', ARM.wirelessTypes, ['RF KPI']);
 ck('ARM-Omni 团队归类', facCount('team', 'hkustgz'), 1);
 ck('搜 ARM-Omni 命中', (() => { st.q = 'ARM-Omni'; const n = ctx.__f().length; st.q = ''; return n; })(), 1);
 ck('研究团队计数', ['nuaa','armed','seu','zju','kuleuven','asu','sjtu','ncsu','ilmenau','sweden','other']
-   .map(v => facCount('team', v)), [4,4,4,3,4,4,3,2,2,3,57]);
+   .map(v => facCount('team', v)), [4,4,5,3,4,4,3,2,2,3,59]);
 ck('研究团队计数闭合到总数', ['nuaa','armed','seu','zju','kuleuven','asu','sjtu','ncsu','ilmenau','sweden','other']
-   .reduce((n,v) => n + facCount('team', v), 0), 90);
-ck('无线类型计数（MIMO CSI / 无适用）', [facCount('wtype', 'MIMO CSI'), facCount('wtype', 'none')], [17, 37]);
+   .reduce((n,v) => n + facCount('team', v), 0), 93);
+ck('无线类型计数（MIMO CSI / 无适用）', [facCount('wtype', 'MIMO CSI'), facCount('wtype', 'none')], [18, 37]);
 
 /* 作者分面：全部署名作者进入维度，默认折叠，展开可见全体 */
-ck('作者总数', ctx.__AUTHOR_KEYS.length, 452);
+ck('作者总数', ctx.__AUTHOR_KEYS.length, 462);
 ck('作者默认显示胶囊数', (FAC().match(/data-facet="author"/g) || []).length, 9);
 ck('作者行更多按钮', (FAC().match(/data-more="author"/g) || []).length, 1);
-ck('作者行更多文案', (FAC().match(/class="f-more"[^>]*>([^<]+)</) || [])[1], '更多 +443');
+ck('作者行更多文案', (FAC().match(/class="f-more"[^>]*>([^<]+)</) || [])[1], '更多 +453');
 ck('作者解析剔除 et al 与团队署名',
    ctx.__D.filter(d => /et al|团队|AISKYEYE team/.test(ctx.__authors(d).join(' '))).map(d => d.id), []);
 ck('首位作者计数', facCount('author', ctx.__AUTHOR_KEYS[0]), 4);
@@ -275,7 +288,7 @@ clearFacets(); ctx.__facets();
 ck('展开后作者胶囊数', (() => {
   st.expanded.add('author'); ctx.__facets();
   return (FAC().match(/data-facet="author"/g) || []).length;
-})(), 452);
+})(), 462);
 ck('展开后仍可收起', (FAC().match(/data-more="author"/g) || []).length, 1);
 st.expanded.clear(); ctx.__facets();
 ck('作者筛选命中数', (() => {
@@ -305,15 +318,15 @@ clearFacets(); ctx.__facets();
 ck('清空后重置按钮复原', els['#reset'].textContent, '重置');
 ctx.__stats();
 ck('hero 统计', (els['#stats'].innerHTML.match(/<div class="num[^"]*">([^<]*)<\/div>/g) || []).map(x => x.replace(/<[^>]+>/g, '')),
-   ['91','77','14','19','18','2012\u20132026']);
+   ['94','80','14','20','20','2012\u20132026']);
 ctx.__cards();
-ck('卡片总数', (els['#grid-host'].innerHTML.match(/<article class="/g) || []).length, 91);
+ck('卡片总数', (els['#grid-host'].innerHTML.match(/<article class="/g) || []).length, 94);
 ck('access 徽章只标非开放', (els['#grid-host'].innerHTML.match(/badge-access/g) || []).length, 17);
 /* 关键：射频类卡片不得再出现「部分 CSI」，且要有「射频信号」徽章 */
 ck('「部分 CSI」徽章数 = 真·部分 CSI 条目数', (els['#grid-host'].innerHTML.match(/部分 CSI/g) || []).length, 10);
-ck('「射频信号」徽章数', (els['#grid-host'].innerHTML.match(/badge-csi csi-rf/g) || []).length, 18);
-ck('「部分射频」标记 KPI 条目', (els['#grid-host'].innerHTML.match(/部分射频/g) || []).length, 5);
-ck('结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), '显示 91 / 91 条索引记录（低空相关 77 · 通用基准 14）');
+ck('「射频信号」徽章数', (els['#grid-host'].innerHTML.match(/badge-csi csi-rf/g) || []).length, 20);
+ck('「部分射频」标记 KPI 条目', (els['#grid-host'].innerHTML.match(/部分射频/g) || []).length, 6);
+ck('结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), '显示 94 / 94 条索引记录（低空相关 80 · 通用基准 14）');
 
 /* 无 paper 的条目：卡片不得输出 href="undefined" */
 ck('卡片无 undefined 链接', /href="undefined"/.test(els['#grid-host'].innerHTML), false);
@@ -323,10 +336,10 @@ ck('无正式论文标签数', (els['#grid-host'].innerHTML.match(/无正式论�
 const MONTH_RE = /^(0[1-9]|1[0-2])$/;
 const HC = els['#grid-host'].innerHTML;
 ck('月份字段格式合法', D.filter(d => d.month && !MONTH_RE.test(d.month)).map(d => d.id), []);
-ck('有月份条目数', D.filter(d => d.month).length, 67);
+ck('有月份条目数', D.filter(d => d.month).length, 70);
 ck('无月份条目不编造', byId['visdrone'].month === undefined, true);
 ck('16-Ch 声学数据集月份', [byId['drone-acoustic-16ch'].year, byId['drone-acoustic-16ch'].month], [2026, '10']);
-ck('卡片 YYYY-MM 徽章数', (HC.match(/<span class="badge-year">\d{4}-\d{2}<\/span>/g) || []).length, 67);
+ck('卡片 YYYY-MM 徽章数', (HC.match(/<span class="badge-year">\d{4}-\d{2}<\/span>/g) || []).length, 70);
 ck('卡片纯年份徽章数', (HC.match(/<span class="badge-year">\d{4}<\/span>/g) || []).length, 24);
 ck('截图目标卡片显示 2026-10', HC.includes('<span class="badge-year">2026-10</span>'), true);
 
@@ -390,13 +403,13 @@ ck('英文出处覆盖', ctx.__fo(byId['dronerfa'], 'venue'), 'Journal of Electr
 ck('英文全角括号转半角', ctx.__fo(byId['dads'], 'authors'), 'Community (schiffman / geronimobasso)');
 
 ctx.__mx();
-ck('英文矩阵行数', [cnt(els['#matrix-table'].innerHTML), cnt(els['#matrix-table-other'].innerHTML)], [77, 14]);
+ck('英文矩阵行数', [cnt(els['#matrix-table'].innerHTML), cnt(els['#matrix-table-other'].innerHTML)], [80, 14]);
 ck('英文矩阵表头', els['#matrix-table'].innerHTML.includes('Main focus'), true);
 ck('英文矩阵含模态名', els['#matrix-table'].innerHTML.includes('Weather/Time'), true);
 ck('英文矩阵表头无中文', els['#matrix-table'].innerHTML.split('</thead>')[0].includes('数据集'), false);
-ck('英文矩阵计数', [els['#mx-la-count'].textContent, els['#mx-gen-count'].textContent], ['77 datasets','14 datasets']);
-ck('英文矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar csi-rf/g) || []).length, 16);
-ck('英文矩阵年份带月份数', mxYM(), 67);
+ck('英文矩阵计数', [els['#mx-la-count'].textContent, els['#mx-gen-count'].textContent], ['80 datasets','14 datasets']);
+ck('英文矩阵射频色条数', (els['#matrix-table'].innerHTML.match(/csi-bar csi-rf/g) || []).length, 18);
+ck('英文矩阵年份带月份数', mxYM(), 70);
 
 ctx.__facets();
 const FACE = FAC();
@@ -409,17 +422,17 @@ ck('英文重置按钮', els['#reset'].textContent, 'Reset');
 ctx.__stats();
 ck('英文 hero 统计标签', els['#stats'].innerHTML.includes('Datasets'), true);
 ck('英文 hero 统计值不变', (els['#stats'].innerHTML.match(/<div class="num[^"]*">([^<]*)<\/div>/g) || []).map(x => x.replace(/<[^>]+>/g, '')),
-   ['91','77','14','19','18','2012\u20132026']);
+   ['94','80','14','20','20','2012\u20132026']);
 
 ctx.__cards();
 const HE = els['#grid-host'].innerHTML;
-ck('英文卡片总数', (HE.match(/<article class="/g) || []).length, 91);
-ck('英文结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), 'Showing 91 of 91 entries (low-altitude 77 · general 14)');
+ck('英文卡片总数', (HE.match(/<article class="/g) || []).length, 94);
+ck('英文结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), 'Showing 94 of 94 entries (low-altitude 80 · general 14)');
 ck('英文卡片无 undefined 链接', /href="undefined"/.test(HE), false);
 ck('英文卡片机构已英文化', HE.includes('浙江大学') || HE.includes('中国科学院大学'), false);
 ck('英文卡片按钮文案', HE.includes('Dataset site') && HE.includes('>Authors<'), true);
 ck('英文卡片无正式论文标签', (HE.match(/No paper</g) || []).length, 10);
-ck('英文卡片月份格式不变', (HE.match(/<span class="badge-year">\d{4}-\d{2}<\/span>/g) || []).length, 67);
+ck('英文卡片月份格式不变', (HE.match(/<span class="badge-year">\d{4}-\d{2}<\/span>/g) || []).length, 70);
 /* 作者中文人名保留原文，不应因英文化而丢失 */
 ck('英文卡片保留中文作者名', HE.includes('史治国'), true);
 
@@ -427,7 +440,7 @@ ck('英文卡片保留中文作者名', HE.includes('史治国'), true);
 ctx.__setLang('zh');
 ck('切回中文', ctx.__lang(), 'zh');
 ctx.__cards();
-ck('切回后结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), '显示 91 / 91 条索引记录（低空相关 77 · 通用基准 14）');
+ck('切回后结果行', els['#result-line'].innerHTML.replace(/<[^>]+>/g, ''), '显示 94 / 94 条索引记录（低空相关 80 · 通用基准 14）');
 ck('切回后机构中文', els['#grid-host'].innerHTML.includes('浙江大学信息与电子工程学院'), true);
 
 /* 默认排序：按年月从新到旧，同年内不再退化为名称字母序 */

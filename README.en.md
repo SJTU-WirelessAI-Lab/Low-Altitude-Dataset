@@ -16,7 +16,7 @@ The catalogue is built on Table 1 of **[LAMBDA: A Low-Altitude Multimodal Base D
 
 > 📦 **Structured data**: [data/datasets.json](https://cdn.jsdelivr.net/gh/SJTU-WirelessAI-Lab/Low-Altitude-Dataset@main/data/datasets.json) — served by jsDelivr as `application/json` and directly fetchable; the CDN caches, so treat the in-repo file at the same path as authoritative.
 
-**Growth**: the catalogue currently covers publication years up to 2026, with **77** low-altitude entries in total, **10** of which provide full MIMO channel CSI. The chart below accumulates by publication year: the solid line counts all low-altitude entries, the dashed line those with full CSI.
+**Growth**: the catalogue currently covers publication years up to 2026, with **80** low-altitude entries in total, **11** of which provide full MIMO channel CSI. The chart below accumulates by publication year: the solid line counts all low-altitude entries, the dashed line those with full CSI.
 
 ![Cumulative low-altitude entries (2015–2026)](assets/timeline-en.svg)
 
@@ -35,15 +35,15 @@ The catalogue is built on Table 1 of **[LAMBDA: A Low-Altitude Multimodal Base D
 
 ## Dataset overview
 
-**91** indexed records (including LAMBDA itself), spanning **2012–2026**: **77 low-altitude** and **14 general / upstream benchmarks**.
+**94** indexed records (including LAMBDA itself), spanning **2012–2026**: **80 low-altitude** and **14 general / upstream benchmarks**.
 
 **Channel-level annotation**: 🟢 full CSI (complete MIMO channel); 🟡 partial CSI (measured channel data, but not full MIMO CSI); 🔵 RF signal only (waveform, spectrum or RF metrics; the data itself carries no CSI); ⚪ none. **CSI and RF signal are distinct modalities** and do not substitute for each other: the first is a channel-estimation product, the second is the raw waveform or spectrum captured by the receiver.
 
-**Access**: **open** is the default (publicly downloadable from the official page; no badge on the card). Four restricted cases are flagged separately — **preview** (subset only), **register** (platform account), **request** (email / form approval) and **unreleased** (announced but not yet available). Of the 91 entries: open 74, preview 5, register 5, request 4, unreleased 3.
+**Access**: **open** is the default (publicly downloadable from the official page; no badge on the card). Four restricted cases are flagged separately — **preview** (subset only), **register** (platform account), **request** (email / form approval) and **unreleased** (announced but not yet available). Of the 94 entries: open 77, preview 5, register 5, request 4, unreleased 3.
 
-**Data origin**: **measured** (real sensors / field campaign), **mixed** (real acquisition plus synthetic augmentation), **simulated** (ray tracing / digital twin / renderer). Of the 91 entries: measured 59, mixed 10, simulated 22; among the 77 low-altitude entries: measured 54, mixed 6, simulated 17.
+**Data origin**: **measured** (real sensors / field campaign), **mixed** (real acquisition plus synthetic augmentation), **simulated** (ray tracing / digital twin / renderer). Of the 94 entries: measured 61, mixed 10, simulated 23; among the 80 low-altitude entries: measured 56, mixed 6, simulated 18.
 
-### Low-altitude datasets (77)
+### Low-altitude datasets (80)
 
 | # | Dataset | Origin | CSI | RF | Year | Authors | Affiliation | Website |
 |---|--------|:----:|:---:|:----:|------|------|------|------|
@@ -90,40 +90,43 @@ The catalogue is built on Table 1 of **[LAMBDA: A Low-Altitude Multimodal Base D
 | 41 | **UAVScenes** | Measured | ⚪ | · | 2025 | Sijie Wang, Siqi Li, Yawei Zhang, Shangshu Yu, Shenghai Yuan, et al., Lihua Xie, Wee Peng Tay | Nanyang Technological University / Shanghai Jiao Tong University, among others | [link](https://github.com/sijieaaa/UAVScenes) |
 | 42 | **V2U-COO** | Simulated | ⚪ | · | 2025-03 | Yuchao Wang, Zhirui Wang, Peirui Cheng, Pengju Tian, Ziyang Yuan, Jing Tian, Wensheng Wang, Liangjin Zhao | Aerospace Information Research Institute, Chinese Academy of Sciences | [link](https://github.com/wyccoo/uvcp) |
 | 43 | **16-Ch UAV Acoustic** | Measured | ⚪ | · | 2026-10 | Huilong Wang, Peng Chen, Zhimin Chen, Yuye Liu | Southeast University / Shanghai Dianji University | [link](https://doi.org/10.5281/zenodo.23613504) |
-| 44 | **A2A-UAV** | Measured | ⚪ | · | 2026-11 | Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu | Nanjing University of Aeronautics and Astronautics (NUAA) / HKUST | [link](https://github.com/lht-research/A2A-UAV) |
-| 45 | **A2G CIR + RT (Multi-band)** | Mixed | 🟡 | · | 2026-11 | Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al. | Nanjing University of Aeronautics and Astronautics (NUAA) | [link](https://doi.org/10.17632/pztzfz4vy4.1) |
-| 46 | **AERPAW AADM** | Mixed | ⚪ | 🔵 | 2026-03 | Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc | North Carolina State University | [link](https://doi.org/10.5061/dryad.7d7wm3898) |
-| 47 | **AGI-Coop** | Measured | ⚪ | · | 2026-12 | Tianheng Zhu, Yumeng Bai, Zhenhao Wang, et al. | Purdue University | [link](https://purr.purdue.edu/projects/cooperativepercep) |
-| 48 | **ARM-Omni (FARM)** | Simulated | ⚪ | 🔹 | 2026-05 | Shijian Gao, Jiahui Liang, Yifeng Yuan, Wenlihan Lu, Guobin Shen, Liuqing Yang | The Hong Kong University of Science and Technology (Guangzhou) | [link](https://huggingface.co/datasets/jliang097/FARM_training_test) |
-| 49 | **ATA** | Measured | ⚪ | · | 2026-06 | Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen | Engineering University of the Chinese People's Armed Police Force | [link](https://github.com/kkbushi/ATA) |
-| 50 | **CPD-UAV** | Measured | ⚪ | · | 2026-06 | Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying | Engineering University of the Chinese People's Armed Police Force | [link](https://github.com/18510004596/CPD-UAV) |
-| 51 | **CageDroneRF** | Mixed | ⚪ | 🔵 | 2026-01 | Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang | Rowan University | [link](https://arxiv.org/abs/2601.03302) |
-| 52 | **Cooperative Monostatic/Bistatic UAV ISAC** | Measured | 🟡 | · | 2026-08 | Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu | NUAA / Queen’s University Belfast | [link](https://www.mdpi.com/1424-8220/26/16/5015#data-availability) |
-| 53 | **Cross-layer UAV 6G** | Measured | ⚪ | 🔹 | 2026-07 | Francesco Paolucci, Emilio Paolini, Massimo Satler, et al. | CNIT / Scuola Superiore Sant'Anna | [link](https://zenodo.org/records/21468734) |
-| 54 | **DroneRFc-MM** | Measured | ⚪ | 🔵 | 2026 | 虞涛菘, 杨倩倩, 胡卓, 李明锴, 吴嘉俊, 苏煜繁, 潘俊宇, 史治国, 陈积明 | Zhejiang Provincial Key Laboratory of Airspace Perception and Autonomous Unmanned Systems, Zhejiang University | [link](https://www.scidb.cn/detail?dataSetId=0af05173ce5d45528ebd707d67f3d641) |
-| 55 | **FR3 UxNB CKM** | Simulated | ⚪ | 🔹 | 2026-08 | Guillem Moreno-Garcia, Sergi Abadal, Evgenii Vinogradov | KU Leuven / Universitat Politècnica de Catalunya (UPC) | [link](https://doi.org/10.5281/zenodo.21839568) |
-| 56 | **FlyAwareV2** | Mixed | ⚪ | · | 2026-03 | Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh | University of Padova | [link](https://medialab.dei.unipd.it/paper_data/FlyAwareV2) |
-| 57 | **Griffin** | Simulated | ⚪ | · | 2026-03 | Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Zeyu Han, Haibao Yu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang | Tsinghua University / The Hong Kong Polytechnic University / University of Pennsylvania / The University of Hong Kong | [link](https://github.com/wang-jh18-SVM/Griffin) |
-| 58 | **ITU-ARIS Acoustic** | Measured | ⚪ | · | 2026-09 | İhsan Mert Muhacıroğlu, Tayfun Akgül | Istanbul Technical University (ARIS Lab) | [link](https://zenodo.org/records/22682339) |
-| 59 | **LACN-Dataset** | Measured | ⚪ | 🔹 | 2026-04 | Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui | UESTC / CUHK-Shenzhen / HKUST / China Mobile | [link](https://github.com/ycw671/LACN-Dataset/tree/main/dataset) |
-| 60 | **LIVE-RIS** | Measured | 🟡 | · | 2026-09 | David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann | Ruhr University Bochum | [link](https://zenodo.org/records/23011126) |
-| 61 | **MultiFly** | Measured | ⚪ | · | 2026-10 | Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers | Fraunhofer IVI / TU Munich / University of Cambridge / TH Ingolstadt | [link](https://markus-42.github.io/multifly/) |
-| 62 | **Multimodal-NF** | Simulated | 🟢 | · | 2026-03 | Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin | Southeast University | [link](https://lmyxxn.github.io/6GXLMIMODatasets/) |
-| 63 | **OPV2V-Air** | Simulated | ⚪ | · | 2026-03 | Xianke Wu, Xinyi Li, Minxue Li, Jian Di, Guiyang Luo, Yonglin Tian | Beijing University of Posts and Telecommunications / Shanxi Datong University / University of Science and Technology of China / Institute of Automation, Chinese Academy of Sciences | [link](https://huggingface.co/datasets/Flying-Intelligence/OPV2V-Air) |
-| 64 | **PML-CellularEye** | Measured | 🟡 | 🔵 | 2026-05 | Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You | Purple Mountain Laboratories / Southeast University | [link](https://ffxu1024.github.io/CellularEye/) |
-| 65 | **SkyEV** | Measured | ⚪ | · | 2026-07 | Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno | ETH Zurich | [link](https://arxiv.org/abs/2607.18747) |
-| 66 | **TSMS-Drone** | Measured | ⚪ | 🔵 | 2026-03 | Seung-Kyu Han, Young-Ho Jung | Korea Aerospace University | [link](https://doi.org/10.25452/figshare.plus.30027313) |
-| 67 | **TalTech UAV 5G mmWave** | Measured | ⚪ | 🔹 | 2026 | Junaid Sajid, Marika Kulmar, Lauri Anton, Margus Rohtla, Priit Roosipuu, Ivo Müürsepp, Muhammad Mahtab Alam | Tallinn University of Technology / University of Essex | [link](https://data.taltech.ee/records/p1hk3-ve652) |
-| 68 | **TriCross-D2D** | Measured | ⚪ | · | 2026-06 | Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu | Engineering University of the Chinese People's Armed Police Force | [link](https://github.com/vv0930/TriCross-D2D) |
-| 69 | **UAV Wireless MM-Bench** | Simulated | ⚪ | · | 2026-03 | Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti | CNR-ISTI (Italy) | [link](https://doi.org/10.5281/zenodo.17486134) |
-| 70 | **UAV-5G CSI (DFKI)** | Measured | 🟡 | · | 2026-11 | Qiuheng Zhou, Sergiy Melnyk, Hans D. Schotten, Robert Vilter, Nick Stuckert | DFKI GmbH / RPTU Kaiserslautern-Landau / TH Wildau | [link](https://git-in.dfki.de/Greatqz/uav-csi) |
-| 71 | **UAV-CUFAS** | Measured | ⚪ | · | 2026-11 | Vesal Ahsani, Homayoun Najjaran, Afzal Suleman | University of Victoria (CfAR) | [link](https://doi.org/10.5281/zenodo.23956461) |
-| 72 | **UAV-Flow** | Mixed | ⚪ | · | 2026-11 | Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu | Beihang University / National University of Singapore / CUHK MMLab | [link](https://prince687028.github.io/UAV-Flow/) |
-| 73 | **UAV-VisLoc** | Measured | ⚪ | · | 2026-11 | Wenjia Xu, Xuhao Chen, Jiaqi Cao, Jiuniu Wang, Zhiwei Wei, Chunbo Liu, Deyan Wang, Fanchen Meng, Mugen Peng | Beijing University of Posts and Telecommunications (BUPT) / City University of Hong Kong / et al. | [link](https://doi.org/10.5281/zenodo.24442075) |
-| 74 | **V2U4Real** | Measured | ⚪ | · | 2026-07 | Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen | Xiamen University | [link](https://github.com/VjiaLi/V2U4Real) |
-| 75 | **VVSim** | Simulated | ⚪ | · | 2026-04 | Zengle Zhu, Zhen Li, Tianyi Huai, Tianshun Li, Zihang Xu, Liuqing Yang, Rongqing Zhang, Xinhu Zheng | The Hong Kong University of Science and Technology (Guangzhou) / The Hong Kong University of Science and Technology | [link](https://github.com/LOTEAT/vvdetection3d) |
-| 76 | **Huangpu River Water–Air** ⭐ | Simulated | 🟢 | · | 2026-09 | Haofeng Zhong, Jianhua Mo | Shanghai Jiao Tong University | [link](https://doi.org/10.57760/sciencedb.0130w) |
-| 77 | **LAMBDA** ⭐ | Simulated | 🟢 | · | 2026-07 | Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao | Shanghai Jiao Tong University | [link](https://doi.org/10.57760/sciencedb.36052) |
+| 44 | **6GL-CLD26_v2** | Measured | ⚪ | 🔹 | 2026-07 | Francesco Paolucci, Emilio Paolini, Massimo Satler, Michelangelo Guaitolini, Filippo Cugini, Andrea Sgambelluri | Consorzio Nazionale Interuniversitario per le Telecomunicazioni (CNIT) / Scuola Superiore Sant'Anna | [link](https://doi.org/10.5281/zenodo.21240929) |
+| 45 | **A2A-UAV** | Measured | ⚪ | · | 2026-11 | Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu | Nanjing University of Aeronautics and Astronautics (NUAA) / HKUST | [link](https://github.com/lht-research/A2A-UAV) |
+| 46 | **A2G CIR + RT (Multi-band)** | Mixed | 🟡 | · | 2026-11 | Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al. | Nanjing University of Aeronautics and Astronautics (NUAA) | [link](https://doi.org/10.17632/pztzfz4vy4.1) |
+| 47 | **AERPAW AADM** | Mixed | ⚪ | 🔵 | 2026-03 | Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc | North Carolina State University | [link](https://doi.org/10.5061/dryad.7d7wm3898) |
+| 48 | **AGI-Coop** | Measured | ⚪ | · | 2026-12 | Tianheng Zhu, Yumeng Bai, Zhenhao Wang, et al. | Purdue University | [link](https://purr.purdue.edu/projects/cooperativepercep) |
+| 49 | **ARM-Omni (FARM)** | Simulated | ⚪ | 🔹 | 2026-05 | Shijian Gao, Jiahui Liang, Yifeng Yuan, Wenlihan Lu, Guobin Shen, Liuqing Yang | The Hong Kong University of Science and Technology (Guangzhou) | [link](https://huggingface.co/datasets/jliang097/FARM_training_test) |
+| 50 | **ATA** | Measured | ⚪ | · | 2026-06 | Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen | Engineering University of the Chinese People's Armed Police Force | [link](https://github.com/kkbushi/ATA) |
+| 51 | **CPD-UAV** | Measured | ⚪ | · | 2026-06 | Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying | Engineering University of the Chinese People's Armed Police Force | [link](https://github.com/18510004596/CPD-UAV) |
+| 52 | **CageDroneRF** | Mixed | ⚪ | 🔵 | 2026-01 | Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang | Rowan University | [link](https://arxiv.org/abs/2601.03302) |
+| 53 | **Cooperative Monostatic/Bistatic UAV ISAC** | Measured | 🟡 | · | 2026-08 | Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu | NUAA / Queen’s University Belfast | [link](https://www.mdpi.com/1424-8220/26/16/5015#data-availability) |
+| 54 | **Cross-layer UAV 6G** | Measured | ⚪ | 🔹 | 2026-07 | Francesco Paolucci, Emilio Paolini, Massimo Satler, et al. | CNIT / Scuola Superiore Sant'Anna | [link](https://zenodo.org/records/21468734) |
+| 55 | **DRFF-R2** | Measured | ⚪ | 🔵 | 2026-02 | Haolin Zheng, Ning Gao, Zhenghang Zhu, Zhijun Huang, Shi Jin, Michail Matthaiou | Southeast University / Queen's University Belfast | [link](https://www.scidb.cn/detail?dataSetId=b8a16448c1284fd1be1ded9ccc45be20) |
+| 56 | **DroneRFc-MM** | Measured | ⚪ | 🔵 | 2026 | 虞涛菘, 杨倩倩, 胡卓, 李明锴, 吴嘉俊, 苏煜繁, 潘俊宇, 史治国, 陈积明 | Zhejiang Provincial Key Laboratory of Airspace Perception and Autonomous Unmanned Systems, Zhejiang University | [link](https://www.scidb.cn/detail?dataSetId=0af05173ce5d45528ebd707d67f3d641) |
+| 57 | **FR3 UxNB CKM** | Simulated | ⚪ | 🔹 | 2026-08 | Guillem Moreno-Garcia, Sergi Abadal, Evgenii Vinogradov | KU Leuven / Universitat Politècnica de Catalunya (UPC) | [link](https://doi.org/10.5281/zenodo.21839568) |
+| 58 | **FlyAwareV2** | Mixed | ⚪ | · | 2026-03 | Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh | University of Padova | [link](https://medialab.dei.unipd.it/paper_data/FlyAwareV2) |
+| 59 | **Griffin** | Simulated | ⚪ | · | 2026-03 | Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Zeyu Han, Haibao Yu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang | Tsinghua University / The Hong Kong Polytechnic University / University of Pennsylvania / The University of Hong Kong | [link](https://github.com/wang-jh18-SVM/Griffin) |
+| 60 | **ITU-ARIS Acoustic** | Measured | ⚪ | · | 2026-09 | İhsan Mert Muhacıroğlu, Tayfun Akgül | Istanbul Technical University (ARIS Lab) | [link](https://zenodo.org/records/22682339) |
+| 61 | **LACN-Dataset** | Measured | ⚪ | 🔹 | 2026-04 | Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui | UESTC / CUHK-Shenzhen / HKUST / China Mobile | [link](https://github.com/ycw671/LACN-Dataset/tree/main/dataset) |
+| 62 | **LIVE-RIS** | Measured | 🟡 | · | 2026-09 | David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann | Ruhr University Bochum | [link](https://zenodo.org/records/23011126) |
+| 63 | **MultiFly** | Measured | ⚪ | · | 2026-10 | Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers | Fraunhofer IVI / TU Munich / University of Cambridge / TH Ingolstadt | [link](https://markus-42.github.io/multifly/) |
+| 64 | **Multimodal-NF** | Simulated | 🟢 | · | 2026-03 | Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin | Southeast University | [link](https://lmyxxn.github.io/6GXLMIMODatasets/) |
+| 65 | **OPV2V-Air** | Simulated | ⚪ | · | 2026-03 | Xianke Wu, Xinyi Li, Minxue Li, Jian Di, Guiyang Luo, Yonglin Tian | Beijing University of Posts and Telecommunications / Shanxi Datong University / University of Science and Technology of China / Institute of Automation, Chinese Academy of Sciences | [link](https://huggingface.co/datasets/Flying-Intelligence/OPV2V-Air) |
+| 66 | **PML-CellularEye** | Measured | 🟡 | 🔵 | 2026-05 | Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You | Purple Mountain Laboratories / Southeast University | [link](https://ffxu1024.github.io/CellularEye/) |
+| 67 | **SkyEV** | Measured | ⚪ | · | 2026-07 | Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno | ETH Zurich | [link](https://arxiv.org/abs/2607.18747) |
+| 68 | **TSMS-Drone** | Measured | ⚪ | 🔵 | 2026-03 | Seung-Kyu Han, Young-Ho Jung | Korea Aerospace University | [link](https://doi.org/10.25452/figshare.plus.30027313) |
+| 69 | **TalTech UAV 5G mmWave** | Measured | ⚪ | 🔹 | 2026 | Junaid Sajid, Marika Kulmar, Lauri Anton, Margus Rohtla, Priit Roosipuu, Ivo Müürsepp, Muhammad Mahtab Alam | Tallinn University of Technology / University of Essex | [link](https://data.taltech.ee/records/p1hk3-ve652) |
+| 70 | **TriCross-D2D** | Measured | ⚪ | · | 2026-06 | Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu | Engineering University of the Chinese People's Armed Police Force | [link](https://github.com/vv0930/TriCross-D2D) |
+| 71 | **UAV Wireless MM-Bench** | Simulated | ⚪ | · | 2026-03 | Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti | CNR-ISTI (Italy) | [link](https://doi.org/10.5281/zenodo.17486134) |
+| 72 | **UAV-5G CSI (DFKI)** | Measured | 🟡 | · | 2026-11 | Qiuheng Zhou, Sergiy Melnyk, Hans D. Schotten, Robert Vilter, Nick Stuckert | DFKI GmbH / RPTU Kaiserslautern-Landau / TH Wildau | [link](https://git-in.dfki.de/Greatqz/uav-csi) |
+| 73 | **UAV-CUFAS** | Measured | ⚪ | · | 2026-11 | Vesal Ahsani, Homayoun Najjaran, Afzal Suleman | University of Victoria (CfAR) | [link](https://doi.org/10.5281/zenodo.23956461) |
+| 74 | **UAV-Flow** | Mixed | ⚪ | · | 2026-11 | Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu | Beihang University / National University of Singapore / CUHK MMLab | [link](https://prince687028.github.io/UAV-Flow/) |
+| 75 | **UAV-RIS-140G** | Simulated | 🟢 | · | 2026-12 | Akua Achiaa, Justice Owusu Agyemang, James Dzisi Gadze | Koforidua Technical University / Kwame Nkrumah University of Science and Technology | [link](https://doi.org/10.5281/zenodo.25414540) |
+| 76 | **UAV-VisLoc** | Measured | ⚪ | · | 2026-11 | Wenjia Xu, Xuhao Chen, Jiaqi Cao, Jiuniu Wang, Zhiwei Wei, Chunbo Liu, Deyan Wang, Fanchen Meng, Mugen Peng | Beijing University of Posts and Telecommunications (BUPT) / City University of Hong Kong / et al. | [link](https://doi.org/10.5281/zenodo.24442075) |
+| 77 | **V2U4Real** | Measured | ⚪ | · | 2026-07 | Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen | Xiamen University | [link](https://github.com/VjiaLi/V2U4Real) |
+| 78 | **VVSim** | Simulated | ⚪ | · | 2026-04 | Zengle Zhu, Zhen Li, Tianyi Huai, Tianshun Li, Zihang Xu, Liuqing Yang, Rongqing Zhang, Xinhu Zheng | The Hong Kong University of Science and Technology (Guangzhou) / The Hong Kong University of Science and Technology | [link](https://github.com/LOTEAT/vvdetection3d) |
+| 79 | **Huangpu River Water–Air** ⭐ | Simulated | 🟢 | · | 2026-09 | Haofeng Zhong, Jianhua Mo | Shanghai Jiao Tong University | [link](https://doi.org/10.57760/sciencedb.0130w) |
+| 80 | **LAMBDA** ⭐ | Simulated | 🟢 | · | 2026-07 | Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao | Shanghai Jiao Tong University | [link](https://doi.org/10.57760/sciencedb.36052) |
 
 ### General / upstream benchmark datasets (14)
 
@@ -146,7 +149,7 @@ These datasets contain **no low-altitude / UAV scenarios at all**. Most are terr
 | 13 | **EM-Bench** | Mixed | ⚪ | 🔵 | 2026-03 | Junyu Shen, Zhendong She, Chenghanyu Zhang, Yuchuang Sun, et al., Maosong Sun | Tsinghua University / BUPT / Tianjin University / IMECAS, among others | [link](https://em-merlin.github.io/) |
 | 14 | **U6G-WISE** | Measured | 🟢 | · | 2026-11 | Yijia Feng, Hanzhong Zhang, Tao Tao, Ting Zhou, Yang Wang, Dong Li, Yunbo Hu, Zhenghang Zhu, Mingrui Zhu, Shuang Chen, Zhi Wang, Guangxing Li, Jingxin Liu, Liyu Cai | Shanghai Academy of Networked Intelligence / Shanghai University / Transcom Technologies | [link](https://doi.org/10.57760/sciencedb.01a31) |
 
-**17 entries with restricted access** (the other 74 are directly downloadable from their official pages):
+**17 entries with restricted access** (the other 77 are directly downloadable from their official pages):
 
 | Dataset | Year | Access | Note |
 |---|---|---|---|
@@ -178,7 +181,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 
 > **About the icons**: Markdown tables cannot fill cell backgrounds (GitHub, GitLab and VS Code all filter `style` and `bgcolor`), so each cell carries a 20×20 icon whose colours match the web version: dark green = included, amber = partial, light grey = absent or not applicable.
 
-### Low-altitude datasets (77)
+### Low-altitude datasets (80)
 
 | Dataset | Year | Low-altitude | CSI | RF | RGB/Depth | IR | LiDAR | Radar | IMU/GPS | Weather/Time | Acoustic | Main focus |
 |--------|------|:----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----:|------------|
@@ -225,6 +228,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 | ⚪ UAVScenes | 2025 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Multi-modal UAV perception benchmark |
 | ⚪ V2U-COO | 2025-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Camera-based simulated vehicle-UAV cooperative 3D detection benchmark (AVCPNet) |
 | ⚪ 16-Ch UAV Acoustic | 2026-10 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | 16-channel passive acoustic monitoring of small UAVs |
+| 🔵 6GL-CLD26_v2 | 2026-07 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Cross-layer dataset from indoor UAV flights over a 5G O-RAN network with telemetry, RAN and QoE measurements |
 | ⚪ A2A-UAV | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | Air-to-air multimodal UAV detection and identification |
 | 🟡 A2G CIR + RT (Multi-band) | 2026-11 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Measured and ray-tracing A2G CIR across urban / suburban / farmland / over-water |
 | 🔵 AERPAW AADM | 2026-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | AERPAW autonomous aerial data mule multi-modal wireless measurements |
@@ -235,6 +239,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 | 🔵 CageDroneRF | 2026-01 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | RF drone detection benchmark with synthetic augmentation |
 | 🟡 Cooperative Monostatic/Bistatic UAV ISAC | 2026-08 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Cooperative monostatic and bistatic low-altitude UAV ISAC sounding |
 | 🔵 Cross-layer UAV 6G | 2026-07 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Cross-layer UAV measurements over a 5G testbed |
+| 🔵 DRFF-R2 | 2026-02 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Multi-scenario UAV RF dataset of raw I/Q recordings from 26 drones across 8 DJI models |
 | 🔵 DroneRFc-MM | 2026 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | Anti-UAV multimodal measured dataset |
 | 🔵 FR3 UxNB CKM | 2026-08 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | FR3 channel knowledge maps for UAV base stations over 66 cities |
 | ⚪ FlyAwareV2 | 2026-03 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | Multimodal cross-domain UAV urban-scene dataset |
@@ -254,6 +259,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 | 🟡 UAV-5G CSI (DFKI) | 2026-11 | ![✓](assets/icon-yes.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Measured UAV-to-ground 5G CSI with synchronized telemetry from an open OAI/USRP testbed |
 | ⚪ UAV-CUFAS | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | UAV flight videos and annotated images for embedded counter-UAS detection |
 | ⚪ UAV-Flow | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Language-guided UAV flight benchmark |
+| 🟢 UAV-RIS-140G | 2026-12 | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Paired 73 and 140 GHz channel snapshots and uplink SINR for cell-free MIMO with a UAV-mounted 256x256 RIS |
 | ⚪ UAV-VisLoc | 2026-11 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Sequential UAV imagery paired with georeferenced satellite tiles for visual geo-localization |
 | ⚪ V2U4Real | 2026-07 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | Real-world vehicle-UAV cooperative 3D perception with multiple LiDARs and cameras |
 | ⚪ VVSim | 2026-04 | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | ![△](assets/icon-part.svg) | ![✓](assets/icon-yes.svg) | ![×](assets/icon-none.svg) | Large-scale simulated aerial-ground cooperative perception with five weather conditions and 11 scenes |
@@ -283,7 +289,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 
 ## Dataset details
 
-### Low-altitude datasets (77)
+### Low-altitude datasets (80)
 
 #### 1. UAV123 (2016-09)  ⚪
 - **Authors**: Matthias Mueller, Neil Smith, Bernard Ghanem
@@ -758,7 +764,18 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A 16-channel planar cross microphone array dataset for passive UAV acoustic monitoring from Southeast University: 200 hovering DJI Flip recordings, 28 field-background and 45 non-drone control recordings, giving 273 records, 4368 WAV files at 48 kHz/16 bit and 7.221 hours in total. The drone subset spans four bearings, four altitudes from 5 to 30 m and six horizontal distances from 5 to 70 m in both quiet outdoor and roadside urban settings, with microphone coordinates, record-level JSON metadata, data splits and reproducible detection and bearing baselines (balanced accuracy 0.917, four-class bearing macro-F1 0.910).
 
-#### 44. A2A-UAV (2026-11)  ⚪
+#### 44. 6GL-CLD26_v2 (2026-07)  🔵
+- **Authors**: Francesco Paolucci, Emilio Paolini, Massimo Satler, Michelangelo Guaitolini, Filippo Cugini, Andrea Sgambelluri
+- **Affiliation**: Consorzio Nazionale Interuniversitario per le Telecomunicazioni (CNIT) / Scuola Superiore Sant'Anna
+- **Venue**: Zenodo (2026) · [Paper](https://doi.org/10.5281/zenodo.21240929)
+- **Website**: [Primary](https://doi.org/10.5281/zenodo.21240929) ｜ [Mirror](https://zenodo.org/records/21240929)
+- **CSI**: No CSI
+- **RF signal**: Partial — RF-side derived metrics only (KPI, RSRP, spectrum statistics), no raw waveform
+- **Data origin**: Measured — Real sensors / field campaign
+- **Access**: Open — Publicly downloadable from the official page
+- **Notes**: The 6G-LEADER Cross-Layer Dataset 2026 version 2 (6GL-CLD26_v2) comes from the EU 6G-LEADER project led by CNIT and Scuola Superiore Sant'Anna, released on Zenodo (record 21240929, 7 July 2026). Measurements are collected while real UAVs fly indoors under a 5G O-RAN network, synchronizing UAV-side telemetry (position, attitude, flight state) with radio access network measurements (O-RAN metrics) and application-level traffic measurements including Quality of Experience indicators, so as to study cross-layer performance coupling, QoE modelling and O-RAN closed-loop control for connected low-altitude drones. The release is a single zip package of about 0.19 GB under CC BY 4.0. The radio side consists of indicator-level RAN measurements rather than raw I/Q or CSI, so RF coverage is partial (rf=0.5) and the wireless type is tagged RF KPI.
+
+#### 45. A2A-UAV (2026-11)  ⚪
 - **Authors**: Hongtao Liang, Yiyao Wan, Kezhi Zhu, Jiayi Zhang, Zequn Jiang, Ziyu Zhou, Jiahuan Ji, Fuhui Zhou, Qihui Wu
 - **Affiliation**: Nanjing University of Aeronautics and Astronautics (NUAA) / HKUST
 - **Venue**: arXiv:2611.21311 (2026) · [Paper](https://arxiv.org/abs/2611.21311)
@@ -769,7 +786,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Preview — Only a subset / preview is public; full data pending release
 - **Notes**: An air-to-air counter-UAV multimodal dataset from NUAA and HKUST: a UAV carries an RGB-thermal gimbal, panoramic camera, spectrum analyser and mmWave radar, and records 15 target drones of 13 commercial models across three outdoor sites by day and night. Totals 105,294 time-aligned samples (210,588 RGB and panoramic images, 209,539 manually verified boxes) with collection-group-separated train, validation and test splits. Thermal and spectrum images are processed display products without calibrated temperature or power, and radar point clouds carry no per-point identity. A 200-sample preview subset is public; the full set awaits paper acceptance.
 
-#### 45. A2G CIR + RT (Multi-band) (2026-11)  🟡
+#### 46. A2G CIR + RT (Multi-band) (2026-11)  🟡
 - **Authors**: Qiuming Zhu, Nan Ming, Jianan Xie, Weidong Li, Junwei Bao, Kai Mao, et al.
 - **Affiliation**: Nanjing University of Aeronautics and Astronautics (NUAA)
 - **Venue**: Mendeley Data V1 (2026)
@@ -780,7 +797,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Preview — Only a subset / preview is public; full data pending release
 - **Notes**: A paired measured and ray-traced air-ground CIR dataset from the same NUAA group: nominally urban, suburban, farmland and over-water scenarios at 1.4, 3.2 and 4.9 GHz, flight altitudes of 25, 50 and 100 m, and 50 MHz bandwidth, giving measured CIR alongside ray-tracing output so that digital-twin error can be quantified. Note that the public files currently cover only 100 m altitude at 1.4 and 3.2 GHz (one .xlsx per scene, 33-269 MB); 4.9 GHz and the 25/50 m tiers are not yet released, hence the preview-only access level. V1 was released on 16 November 2026 under CC BY 4.0.
 
-#### 46. AERPAW AADM (2026-03)  🔵
+#### 47. AERPAW AADM (2026-03)  🔵
 - **Authors**: Md Sharif Hossen, Cole Dickerson, Ozgur Ozdemir, Mihail Sichitiu, Ismail Guvenc
 - **Affiliation**: North Carolina State University
 - **Venue**: Dryad V4 (2026)
@@ -791,7 +808,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: The multimodal wireless measurement set for AERPAW's Autonomous Aerial Data Mule (AADM) challenge at North Carolina State University: a 7.7 GB package containing the USRP measurements used in the competition, UAV telemetry, position estimates from Keysight RF sensors, LoRa receiver link quality and Fortem radar measurements, spanning both the phase-one digital-twin environment and the final phase-two outdoor flights. The task, one autonomous drone acting as a data relay that plans trajectories and access decisions to maximize downloads under a deadline, gives the data natural labels for multi-cell association, scheduling and air-ground propagation, and makes it useful for digital-twin-to-reality transfer studies. Carries its own Dryad DOI (V4, 12 March 2026) and can be cited independently within the AERPAW family.
 
-#### 47. AGI-Coop (2026-12)  ⚪
+#### 48. AGI-Coop (2026-12)  ⚪
 - **Authors**: Tianheng Zhu, Yumeng Bai, Zhenhao Wang, et al.
 - **Affiliation**: Purdue University
 - **Venue**: arXiv:2612.06581 (2026) · [Paper](https://arxiv.org/abs/2612.06581)
@@ -802,7 +819,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Preview — Only a subset / preview is public; full data pending release
 - **Notes**: A real-world air-ground-infrastructure cooperative perception dataset from Purdue University (AGI-Coop): two instrumented vehicles, one roadside unit and two UAVs are deployed at a signalized intersection, with the drones in hovering (about 122 m) and escort (about 70 m) modes to cover ground blind spots from above. It contains 54K synchronized multi-agent frames and 3.67M annotated 3D boxes, including 163K LiDAR sweeps from three ground agents, 84K UAV images and a radar modality. A photogrammetry-based alignment pipeline registers UAV imagery into the same metric frame as ground sensors, with V2V, V2I, V2U and V2I2U detection baselines. Only a sample is currently public; the full dataset and codebase are stated to follow publication, hence the preview access level.
 
-#### 48. ARM-Omni (FARM) (2026-05)  🔵
+#### 49. ARM-Omni (FARM) (2026-05)  🔵
 - **Authors**: Shijian Gao, Jiahui Liang, Yifeng Yuan, Wenlihan Lu, Guobin Shen, Liuqing Yang
 - **Affiliation**: The Hong Kong University of Science and Technology (Guangzhou)
 - **Venue**: arXiv:2604.17362 (2026) · [Paper](https://arxiv.org/abs/2604.17362)
@@ -813,7 +830,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: ARM-Omni is an aerial radio map (ARM) dataset from HKUST (Guangzhou), released with the FARM foundation model (arXiv:2604.17362). It is generated by Sionna RT ray tracing over 130 OpenStreetMap urban districts (1 km2 each, 1 m elevation data), spanning seven carrier frequencies (2.1/2.6/3.3/3.5/4.9/5.9/7.1 GHz), four antenna patterns (isotropic plus 30/60/120-degree beams) with three random yaw angles per site, and receiver heights from 5 to 150 m in 30 layers at 5 m steps, about 26.4 million maps in the full release. Hugging Face hosts ARM subsets for D1-D10 training and in-domain evaluation plus P1/F1/A1 zero-shot evaluation, 13 groups and 128 scenes, each scene a .tar.gz archive expanding to 1x30x512x512 .npy tensors with transmitter position tables, under the MIT license; a fuller ARM-Omni release is planned for a future update. The data are simulated RSS/pathloss fields, i.e. propagation-KPI grids rather than raw I/Q or CSI, hence partial RF coverage and no CSI.
 
-#### 49. ATA (2026-06)  ⚪
+#### 50. ATA (2026-06)  ⚪
 - **Authors**: Wenchao Kang, Xuekai Zhang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Kang Liu, Qinghe Chen
 - **Affiliation**: Engineering University of the Chinese People's Armed Police Force
 - **Venue**: Drones 10(6):429 (2026) · [Paper](https://doi.org/10.3390/drones10060429)
@@ -824,7 +841,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Unreleased — Announced but not yet available
 - **Notes**: An air-to-air visual-language tracking benchmark for tiny counter-UAV targets from the Engineering University of the Chinese People's Armed Police Force (ATA): 50 real flight sequences totalling 38,094 frames, standardized to 1920x1080 at 30 fps for about 21 minutes and split into 40 training and 10 test sequences. Each sequence provides per-frame boxes (groundtruth.txt) and a video-level English description (language.txt), supporting both box-only and language-assisted settings. Targets average only 0.03 percent of the frame area, and the data covers dual dynamic disturbance (platform and target both moving), complex background switches and same-class drone distractors; the paper benchmarks eight representative trackers and validates an adjacent-frame temporal enhancement module (AFTE). As of November 2026 the GitHub repository holds only a description page and states that data will follow once organized, hence the unreleased access level.
 
-#### 50. CPD-UAV (2026-06)  ⚪
+#### 51. CPD-UAV (2026-06)  ⚪
 - **Authors**: Xuekai Zhang, Wenchao Kang, Yueping Peng, Wei Tang, Qilong Li, Hexiang Hao, Liming Hou, Xin Ying
 - **Affiliation**: Engineering University of the Chinese People's Armed Police Force
 - **Venue**: Drones 10(6):447 (2026) · [Paper](https://doi.org/10.3390/drones10060447)
@@ -835,7 +852,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: On request — Requires an email / form request and approval
 - **Notes**: A UAV-view detection benchmark for persons visually blended into their surroundings (CPD-UAV), framed as wilderness search and rescue, from the Engineering University of the Chinese People's Armed Police Force. A DJI Mavic 3T simulates search-and-rescue scan tracks at 20-80 m altitude and varying oblique angles; 15 videos are subsampled every 10 frames and standardized to 1920x1080, giving 1,061 images (929 field captures plus 132 web-sourced) split 848/106/107 into train, validation and test. Terrain is jungle 46 percent, grassland 42 percent, snow 6.5 percent and desert 5.5 percent (snow and desert are web-sourced additions that suppress green and brown colour priors). Targets are people in low-contrast outdoor gear, crouching or hidden under foliage, which is artificial rather than natural camouflage, so conventional camouflaged-object-detection datasets show a clear domain shift. Labels are pixel-level binary masks (ISAT plus Segment Anything, semi-automatic then manually refined; 30 sampled images give a mean IoU of 90.89 percent), not boxes, and target areas are mostly below 2.5 percent with a long-tailed distribution. Only part is public: the GitHub repository holds 31 image-mask pairs and the full 1,061 images require a formal request to the corresponding author, approved case by case and restricted to humanitarian non-commercial research (the paper carries a DURC dual-use statement, which is why full access is limited). The authors note the absence of fog, rain, extreme low light and seasonal variation.
 
-#### 51. CageDroneRF (2026-01)  🔵
+#### 52. CageDroneRF (2026-01)  🔵
 - **Authors**: Mohammad Rostami, Atik Faysal, Hongtao Xia, Hadi Kasasbeh, Ziang Gao, Huaxia Wang
 - **Affiliation**: Rowan University
 - **Venue**: arXiv:2601.03302 · [Paper](https://arxiv.org/abs/2601.03302)
@@ -846,7 +863,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An RF drone detection and identification benchmark built from real captures plus systematic synthetic augmentation (SNR control, interference injection, frequency shifting), covering a broad set of contemporary models. Supports classification, open-set recognition and detection.
 
-#### 52. Cooperative Monostatic/Bistatic UAV ISAC (2026-08)  🟡
+#### 53. Cooperative Monostatic/Bistatic UAV ISAC (2026-08)  🟡
 - **Authors**: Nan Ming, Hanwen Xu, Kai Mao, Hanpeng Li, Mingqi Guo, Xiaomin Chen, Qiuming Zhu
 - **Affiliation**: NUAA / Queen’s University Belfast
 - **Venue**: Sensors 26(16):5015 · [Paper](https://doi.org/10.3390/s26165015)
@@ -857,7 +874,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: On request — Requires an email / form request and approval
 - **Notes**: A cooperative ISAC measurement dataset from NUAA and Queen's University Belfast that runs airborne monostatic and air-to-ground bistatic sounding in the same low-altitude urban scenario. The main delivered products are CIR and power delay profiles. Access requires a request to the corresponding author, and the scope of raw I/Q delivery is not specified, hence the on-request access level.
 
-#### 53. Cross-layer UAV 6G (2026-07)  🔵
+#### 54. Cross-layer UAV 6G (2026-07)  🔵
 - **Authors**: Francesco Paolucci, Emilio Paolini, Massimo Satler, et al.
 - **Affiliation**: CNIT / Scuola Superiore Sant'Anna
 - **Venue**: Zenodo (2026) · [Paper](https://doi.org/10.5281/zenodo.21468734)
@@ -868,7 +885,18 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A cross-layer dataset from a 5G testbed with a UAV as the mobile terminal, synchronizing UAV mobility traces, O-RAN disaggregated DU/CU/UE radio metrics and application-layer performance (synthetic traffic, video streaming). Useful for cross-layer optimization; the radio side provides KPIs only, not raw waveforms.
 
-#### 54. DroneRFc-MM (2026)  🔵
+#### 55. DRFF-R2 (2026-02)  🔵
+- **Authors**: Haolin Zheng, Ning Gao, Zhenghang Zhu, Zhijun Huang, Shi Jin, Michail Matthaiou
+- **Affiliation**: Southeast University / Queen's University Belfast
+- **Venue**: Scientific Data (2026) · [Paper](https://doi.org/10.1038/s41597-026-08490-8)
+- **Website**: [Primary](https://www.scidb.cn/detail?dataSetId=b8a16448c1284fd1be1ded9ccc45be20) ｜ [Mirror](https://doi.org/10.57760/sciencedb.36815)
+- **CSI**: No CSI
+- **RF signal**: Yes — provides raw RF captures (raw I/Q, spectrum, signal segments, etc.)
+- **Data origin**: Measured — Real sensors / field campaign
+- **Access**: Open — Publicly downloadable from the official page
+- **Notes**: DRFF-R2 is a multi-scenario UAV RF dataset from Southeast University with Queen's University Belfast, published as 'A Multi-Scenario UAV RF Dataset with Real-World Acquisition and Signal Processing Benchmarking' in Scientific Data (online 22 October 2026, arXiv:2603.00106). A dedicated UHD software-defined-radio platform on a mobile workstation records signals under a unified hardware and environment configuration from 26 consumer DJI drones across eight models (Mini 5 Pro, Mini 4 Pro, Mini 3 Pro, Mavic 3, Mavic 3C, Mavic Air 3S, Mavic Air 2S, Mavic Air 2), covering cruise, takeoff, ascent, descent, landing and hovering states as well as varying altitudes, speeds, acquisition days, indoor/outdoor settings and receiver configurations at 2.4 GHz and 5.8 GHz. The data are organized into seven task-oriented subsets for single-drone flight-state recognition, multi-UAV co-channel mixture separation, dual-band frequency hopping, cross-day and cross-receiver domain adaptation and Wi-Fi coexistence. Hosted on ScienceDB (DOI:10.57760/sciencedb.36815, CSTR:31253.11.sciencedb.36815) as 736 files totaling 374.33 GB under CC BY 4.0, with the acquisition scripts released. The release consists of raw I/Q recordings without channel estimation, hence csi is 0 and rf is 1.
+
+#### 56. DroneRFc-MM (2026)  🔵
 - **Authors**: 虞涛菘, 杨倩倩, 胡卓, 李明锴, 吴嘉俊, 苏煜繁, 潘俊宇, 史治国, 陈积明
 - **Affiliation**: Zhejiang Provincial Key Laboratory of Airspace Perception and Autonomous Unmanned Systems, Zhejiang University
 - **Venue**: Journal of Electronics & Information Technology (online first, 2026) · [Paper](https://jeit.ac.cn/cn/article/doi/10.11999/JEIT260889)
@@ -879,7 +907,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A counter-UAV multimodal dataset with six synchronized sensor types: gimbal camera, wide-angle camera, RF front end (USRP-2955 with VERT2450 at 2.45 GHz), LiDAR (RoboSense EM4), mmWave radar (Arbe Phoenix, 77-81 GHz) and a microphone array. Covers six consumer DJI models over more than 30 minutes of flight, with fine-grained labels for model, 3D position, attitude and velocity, plus sample-processing code.
 
-#### 55. FR3 UxNB CKM (2026-08)  🔵
+#### 57. FR3 UxNB CKM (2026-08)  🔵
 - **Authors**: Guillem Moreno-Garcia, Sergi Abadal, Evgenii Vinogradov
 - **Affiliation**: KU Leuven / Universitat Politècnica de Catalunya (UPC)
 - **Venue**: Zenodo V1 (2026)
@@ -890,7 +918,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An FR3 channel knowledge map (CKM) dataset for UAV base stations from KU Leuven and UPC, targeting 7.125 GHz UxNB deployment and environment-aware channel modeling. High-fidelity ray tracing combined with a 3D building database (to compensate for missing OpenStreetMap heights) produces 16,180 samples over 3,236 urban layouts in 66 cities worldwide. Each sample is a 513x513 grid storing building geometry, line-of-sight state, attenuation, delay spread, angular spread and variable transmitter height, supporting zero-shot spatial generalization. Released as one 2.7 GB .h5 file under CC BY 4.0; it provides propagation-KPI grids rather than raw I/Q or full CSI, hence partial RF coverage and no CSI. The companion paper was still under review as of December 2026.
 
-#### 56. FlyAwareV2 (2026-03)  ⚪
+#### 58. FlyAwareV2 (2026-03)  ⚪
 - **Authors**: Francesco Barbato, Matteo Caligiuri, Pietro Zanuttigh
 - **Affiliation**: University of Padova
 - **Venue**: Signal Processing: Image Communication (2026) · [Paper](https://doi.org/10.1016/j.image.2026.117483)
@@ -901,7 +929,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A multimodal cross-domain UAV dataset for urban scene understanding that fuses real and synthetic imagery with RGB, depth and semantic labels under varying weather and day-night conditions. Synthetic depth comes directly from CARLA/UE 3D geometry; real samples (VisDrone for training, UAVid for testing) lack depth, so Marigold monocular estimation is used instead, meaning depth there is estimated rather than sensed and per-sample normalization removes absolute scale.
 
-#### 57. Griffin (2026-03)  ⚪
+#### 59. Griffin (2026-03)  ⚪
 - **Authors**: Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Zeyu Han, Haibao Yu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang
 - **Affiliation**: Tsinghua University / The Hong Kong Polytechnic University / University of Pennsylvania / The University of Hong Kong
 - **Venue**: AAAI 2026 · [Paper](https://arxiv.org/abs/2503.06983)
@@ -912,7 +940,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An aerial-ground cooperative detection and tracking dataset (Griffin) from Tsinghua University with the Hong Kong Polytechnic University, the University of Pennsylvania and the University of Hong Kong. A CARLA-AirSim co-simulation generates more than 250 dynamic scenes where the ground vehicle carries four cameras and an 80-beam LiDAR while the UAV carries five cameras (no LiDAR), cruising at altitudes of 20-60 m (fixed 25/40/55 m and random 20-60 m variants) with realistic drone attitude dynamics. Scenes span sunny, rainy and foggy weather, noon, sunset and night, and several wind speeds, totaling 37.7K frames, about 340K images and 915K 3D annotations with tracking IDs and per-object occlusion-aware visibility labels. A unified benchmarking framework with the AGILE instance-level fusion baseline and robustness protocols for latency, packet loss and localization error is included. Data are available via Baidu Netdisk and Hugging Face; code is MIT-licensed.
 
-#### 58. ITU-ARIS Acoustic (2026-09)  ⚪
+#### 60. ITU-ARIS Acoustic (2026-09)  ⚪
 - **Authors**: İhsan Mert Muhacıroğlu, Tayfun Akgül
 - **Affiliation**: Istanbul Technical University (ARIS Lab)
 - **Venue**: IEEE SIU 2026 / Zenodo · [Paper](https://doi.org/10.1109/SIU71813.2026.11636719)
@@ -923,7 +951,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An outdoor UAV acoustic detection dataset derived from a single continuous 3.12-hour recording, split into 5491 one-second clips (4491 drone, 1000 background) with a leakage-safe grouping and splitting protocol.
 
-#### 59. LACN-Dataset (2026-04)  🔵
+#### 61. LACN-Dataset (2026-04)  🔵
 - **Authors**: Boqun Huang, Yancheng Wang, Wei Guo, Zhaojie Guo, Di Wu, Ran Li, Dayang Liu, Wanshun Lan, Chuan Huang, Shuguang Cui
 - **Affiliation**: UESTC / CUHK-Shenzhen / HKUST / China Mobile
 - **Venue**: arXiv:2604.17781 · [Paper](https://arxiv.org/abs/2604.17781)
@@ -934,7 +962,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A measured 5G NR low-altitude coverage dataset from UESTC and collaborators: paired RSRP, SINR and position logs recorded at four nominal UAV altitudes (about 75, 230, 400 and 500 m) before and after base-station configuration optimization. The paired structure supports before-and-after coverage comparison and deployment-parameter tuning for low-altitude networks; the radio data are derived KPIs rather than raw waveforms.
 
-#### 60. LIVE-RIS (2026-09)  🟡
+#### 62. LIVE-RIS (2026-09)  🟡
 - **Authors**: David Müller, Kevin Weinberger, Aydin Sezgin, Martin Mönnigmann
 - **Affiliation**: Ruhr University Bochum
 - **Venue**: Zenodo / arXiv:2609.34993 · [Paper](https://arxiv.org/abs/2609.34993)
@@ -945,7 +973,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An indoor in-flight measurement dataset for a UAV-mounted reconfigurable intelligent surface, from Ruhr University Bochum. A vector network analyser records S21 channel transfer functions together with the RIS configuration, state estimates and position ground truth. Aimed at airborne RIS channel modelling and beam-control validation; the Zenodo package is about 19.7 MB.
 
-#### 61. MultiFly (2026-10)  ⚪
+#### 63. MultiFly (2026-10)  ⚪
 - **Authors**: Markus Gross, Andreas Greiner, Taehyoung Kim, Sivasubiramaniam Subbiah, Tomaž Cotič, Conrad Christoph, Oussema Dhaouadi, Simon Zieher, Surya Kumar, Gordon Elger, Henri Meeß, Olaf Wysocki, Paul Spannaus, Daniel Cremers
 - **Affiliation**: Fraunhofer IVI / TU Munich / University of Cambridge / TH Ingolstadt
 - **Venue**: arXiv:2610.10359 (2026) · [Paper](https://arxiv.org/abs/2610.10359)
@@ -956,7 +984,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Unreleased — Announced but not yet available
 - **Notes**: A real low-altitude multimodal perception dataset from Fraunhofer IVI with TU Munich, Cambridge and TH Ingolstadt. Only 115 RGB frames are hand-annotated; shared 3D geometry propagates those labels to the remaining RGB and thermal images and to 840 million LiDAR and 3.4 million radar points, yielding 17,272 synchronized samples over four suburban scenes, two flight altitudes and 15 classes, with 89.93 percent mean agreement between propagated and held-out manual labels. Calibration and GNSS-RTK/IMU data are included; as of November 2026 data and code are still marked as forthcoming.
 
-#### 62. Multimodal-NF (2026-03)  🟢
+#### 64. Multimodal-NF (2026-03)  🟢
 - **Authors**: Mengyuan Li, Qianfan Lu, Jiachen Tian, Hongjun Hu, Yu Han, Xiao Li, Chao-Kai Wen, Shi Jin
 - **Affiliation**: Southeast University
 - **Venue**: arXiv:2603.28280 · [Paper](https://arxiv.org/abs/2603.28280)
@@ -967,7 +995,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A wireless dataset for near-field low-altitude XL-MIMO, synchronizing near-field CSI with RGB, LiDAR and GPS observations. Addresses the near-field regime of large-aperture arrays where far-field plane-wave assumptions break down.
 
-#### 63. OPV2V-Air (2026-03)  ⚪
+#### 65. OPV2V-Air (2026-03)  ⚪
 - **Authors**: Xianke Wu, Xinyi Li, Minxue Li, Jian Di, Guiyang Luo, Yonglin Tian
 - **Affiliation**: Beijing University of Posts and Telecommunications / Shanxi Datong University / University of Science and Technology of China / Institute of Automation, Chinese Academy of Sciences
 - **Venue**: arXiv:2603.13919 (2026) · [Paper](https://arxiv.org/abs/2603.13919)
@@ -978,7 +1006,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A simulated ground-air cooperative 3D vehicle detection benchmark (OPV2V-Air) from Beijing University of Posts and Telecommunications with Shanxi Datong University, USTC and the Institute of Automation, Chinese Academy of Sciences. Built on OPV2V driving scenarios with synchronized UAV observations, it replays 68 scenarios across eight CARLA 0.9.12 towns (43 train / 9 validate / 16 test) using a modified OpenCDA pipeline, totaling 10,280 frames, 35,313 UAV views and 890,710 aerial-view vehicle 3D boxes sharing one world coordinate system at a nominal 10 Hz. The ground vehicle carries four RGB and four depth cameras plus a 64-beam LiDAR; the UAV carries one downward RGB and depth camera plus a 32-beam LiDAR (vertical field of view -90 to -30 degrees) at a nominal 50 m above its paired vehicle, with BEV visibility maps and per-frame metadata included. Released with the OpenCOOD-Air paper (arXiv:2603.13919v1, renamed AGuide in v2) under the AFL-3.0 licence.
 
-#### 64. PML-CellularEye (2026-05)  🟡
+#### 66. PML-CellularEye (2026-05)  🟡
 - **Authors**: Ziguo Zhong, Yongming Huang, Huazhou Hou, Fanfei Xu, Haisheng Feng, Shengheng Liu, Xiaohu You
 - **Affiliation**: Purple Mountain Laboratories / Southeast University
 - **Venue**: Science China Information Sciences 69(6):167301 (2026) · [Paper](https://doi.org/10.1007/s11432-026-4923-1)
@@ -989,7 +1017,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A measured multimodal dataset acquired with commercial 5G/5G-A base-station equipment, combining raw I/Q, visible and infrared video, and weather records. CSI is archived in the range domain alongside I/Q and recovered as subcarrier-by-slow-time complex CSI with a single FFT via the official toolkit; because acquisition scans 30 beams in time and each beam records one OFDM symbol on one receive channel, there is no MIMO antenna-pair dimension, so the entry is classed as partial CSI. Roughly 2.7 TB on ScienceDB under CC BY-NC 4.0.
 
-#### 65. SkyEV (2026-07)  ⚪
+#### 67. SkyEV (2026-07)  ⚪
 - **Authors**: Jakub Mandula, Sebastian Heusinger, Julian Moosmann, Christian Vogt, Michele Magno
 - **Affiliation**: ETH Zurich
 - **Venue**: arXiv:2607.18747 · [Paper](https://arxiv.org/abs/2607.18747)
@@ -1000,7 +1028,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A synchronized RGB and event-camera dataset for counter-UAV detection and tracking, recorded uncompressed and tightly synchronized. Reproduces real challenges such as camera ego-motion and extreme small-target scale.
 
-#### 66. TSMS-Drone (2026-03)  🔵
+#### 68. TSMS-Drone (2026-03)  🔵
 - **Authors**: Seung-Kyu Han, Young-Ho Jung
 - **Affiliation**: Korea Aerospace University
 - **Venue**: Scientific Data 13:407 (2026) · [Paper](https://doi.org/10.1038/s41597-026-06802-6)
@@ -1011,7 +1039,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A time-synchronized multi-sensor drone dataset from Korea Aerospace University that co-locates a 24 GHz FMCW radar (Analog Devices Eval-TinyRad), a 2.495 GHz CW radar and a 2.4 GHz RF receiver, all on ADALM-Pluto SDR platforms. A single MATLAB main loop drives the three acquisitions in parallel, and alignment relies on structured filenames (Model_Distance_Index.mat) rather than GPS or PPS triggering. Targets are four DJI models plus a four-sided corner reflector, hovering at 1.5 m over 15 standoff distances from 2 to 30 m in 2 m steps, with 500 repetitions per condition split into five interleaved 100-run subsets. FMCW output is a preprocessed 161x4096 range-Doppler map plus a few raw ADC samples and reconstruction code; the CW and RF sides keep complex I/Q (16,384 and 262,144 samples). Released in March 2026 on Figshare under CC BY 4.0 with MATLAB loading, preprocessing, fusion and a GoogLeNet baseline. Its distinguishing feature against the DroneRF series and LSS-FMCWR is cross-sensor time synchronization, which makes it directly usable for radar-RF fusion detection.
 
-#### 67. TalTech UAV 5G mmWave (2026)  🔵
+#### 69. TalTech UAV 5G mmWave (2026)  🔵
 - **Authors**: Junaid Sajid, Marika Kulmar, Lauri Anton, Margus Rohtla, Priit Roosipuu, Ivo Müürsepp, Muhammad Mahtab Alam
 - **Affiliation**: Tallinn University of Technology / University of Essex
 - **Venue**: TalTech Data Repository V1
@@ -1022,7 +1050,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: On request — Requires an email / form request and approval
 - **Notes**: A measured 5G NR n258 (26 GHz) mmWave beam dataset from Tallinn University of Technology and the University of Essex, covering aerial UAV, ground and rooftop measurement points. Each record logs coordinates, SSB beam index, RSSI, RSRP, SINR and RSRQ. The metadata records are public but the files themselves are restricted and require a login with granted permission, hence the on-request access level.
 
-#### 68. TriCross-D2D (2026-06)  ⚪
+#### 70. TriCross-D2D (2026-06)  ⚪
 - **Authors**: Wei Tang, Qilong Li, Yueping Peng, Hexiang Hao, Wenchao Kang, Xuekai Zhang, Liming Hou, Hongyan Lu
 - **Affiliation**: Engineering University of the Chinese People's Armed Police Force
 - **Venue**: Drones 10(6):459 (2026) · [Paper](https://doi.org/10.3390/drones10060459)
@@ -1033,7 +1061,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Preview — Only a subset / preview is public; full data pending release
 - **Notes**: An air-to-air UAV detection benchmark (TriCross-D2D) for cross-scene, cross-view and cross-weather transfer, published by the Engineering University of the Chinese People's Armed Police Force. A DJI Mavic 3T films three consumer targets (Avata 2, Mini 3 Pro, Mini 4 Pro) in a single limited area; 13 RGB videos totalling 23,403 frames are subsampled to 7,045 benchmark images (Source_train 4,045, Target_train 2,000, Target_val 1,000) with 9,771 single-class UAV horizontal boxes. Three domain shifts are coupled: four background contexts (playground, woods, buildings, construction site) times three viewpoints (low angle, eye level, bird's eye) times two weathers (clear-sky capture and fog synthesized from an atmospheric scattering model). Splits are made at video-clip level to avoid frame leakage and support both UDA (source labels only) and SSDA (partial target labels) protocols; the authors' single-factor study finds viewpoint change causes the largest domain gap. Tiny, very tiny and small targets make up 73.8 percent of instances, and dual-annotation mean IoU exceeds 0.75. The GitHub repository currently holds only 32 image-label pairs (about 17 MB) and states the full release is pending, hence preview-only; a 115 cloud-drive mirror with a paper-supplied password also exists.
 
-#### 69. UAV Wireless MM-Bench (2026-03)  ⚪
+#### 71. UAV Wireless MM-Bench (2026-03)  ⚪
 - **Authors**: Najmeh Alibabaie, Antonello Calabrò, Eda Marchetti
 - **Affiliation**: CNR-ISTI (Italy)
 - **Venue**: Drones 10(4):244 (2026) · [Paper](https://doi.org/10.3390/drones10040244)
@@ -1044,7 +1072,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A multimodal UAV wireless simulation benchmark from CNR-ISTI: Wireless InSite X3D ray tracing over 11 rural, suburban and urban areas (Tennessee and Palo Alto in the US, western Pisa, Seoul, Manhattan and others) at 2, 3.5 and 28 GHz, covering static and mobile scenarios with G2A, A2G and A2A links. Each scenario ships five CSV families: node spatial metadata, link-level statistics (path count, received power, mean ToA, delay spread, LOS/NLOS/blocked state), path-level parameters (power, phase, exact ToA, azimuth and elevation of departure and arrival, interaction codes) and the ray interaction sequence, plus 3D geometry as GeoJSON/STL/OBJ/DXF. Entirely simulation-based by the authors' own description, it contains no raw CSI, CIR or measured waveform; antennas are 0 dBi omnidirectional baselines with no beamforming or polarization dimension. Hosted on Zenodo under CC BY 4.0 and readable without commercial simulation software.
 
-#### 70. UAV-5G CSI (DFKI) (2026-11)  🟡
+#### 72. UAV-5G CSI (DFKI) (2026-11)  🟡
 - **Authors**: Qiuheng Zhou, Sergiy Melnyk, Hans D. Schotten, Robert Vilter, Nick Stuckert
 - **Affiliation**: DFKI GmbH / RPTU Kaiserslautern-Landau / TH Wildau
 - **Venue**: IEEE VTC2026-Spring (2026) · [Paper](https://arxiv.org/abs/2611.16644)
@@ -1055,7 +1083,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Register — Requires a (free) account on the hosting platform
 - **Notes**: A measured UAV-to-ground 5G channel dataset from DFKI's Intelligent Networks group with RPTU Kaiserslautern-Landau and TH Wildau: a programmable standalone network built on OpenAirInterface and commodity USRPs taps the gNB's internal SRS estimator for complex-valued channel frequency responses (CFR), synchronized with flight telemetry instead of black-box commercial reports. The campaign at Schönhagen airport covers seven missions at 40, 50 and 60 m altitudes and 5, 10 and 15 m/s maximum speeds, about 100 minutes of flight and more than 600,000 wideband channel snapshots at 100 or 200 Hz with 1 Hz GPS. The paper shows hardware-induced phase noise dominates the observable spectral ridge so that dominant Doppler peaks deviate from ideal kinematics, and benchmarks channel predictors on this hardware-inclusive data. It provides complex-valued channel frequency responses without a documented full MIMO antenna-pair dimension, hence partial CSI under this index's convention. The data lives on DFKI's internal GitLab, where registration requires admin approval, hence the register access level; the paper is the accepted VTC2026-Spring version.
 
-#### 71. UAV-CUFAS (2026-11)  ⚪
+#### 73. UAV-CUFAS (2026-11)  ⚪
 - **Authors**: Vesal Ahsani, Homayoun Najjaran, Afzal Suleman
 - **Affiliation**: University of Victoria (CfAR)
 - **Venue**: Zenodo V1 (2026)
@@ -1066,7 +1094,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An embedded counter-UAS detection dataset from the University of Victoria: 39 original 4K (3840x2160) videos at 60 fps, 512,143 frames and about 142 minutes, covering multirotor, fixed-wing and FPV drones in air-to-air and ground-to-air views with static and moving cameras, single and multiple targets, and chase, panning and crossing scenarios. Of 17,106 frames sampled at 2 fps, 13,104 were retained after detector-assisted labeling, manual verification and CVAT quality control (6,620 train / 2,906 val / 3,578 test) as single-class drone YOLO annotations, plus negative backgrounds and split files. Targets small-object detection and tracker robustness on embedded hardware; about 108 GB under CC BY 4.0, V1 released on 4 November 2026.
 
-#### 72. UAV-Flow (2026-11)  ⚪
+#### 74. UAV-Flow (2026-11)  ⚪
 - **Authors**: Donglin Yang, Xiangyu Wang, Yantong Zhong, Wenhao Zheng, Zihan Ding, Yue Liao, Hongsheng Li, Ke Xu, Si Liu
 - **Affiliation**: Beihang University / National University of Singapore / CUHK MMLab
 - **Venue**: arXiv:2611.17163 (2026) · [Paper](https://arxiv.org/abs/2611.17163)
@@ -1077,7 +1105,18 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A language-guided UAV flight benchmark (Flow, also called Flying-on-a-Word) from Beihang, NUS and CUHK MMLab: 30,692 real trajectories flown by licensed pilots at three campuses (about 5.02 square kilometres) plus 10,109 simulated UAV-Flow-Sim trajectories. Covers eight action types (translate, rotate, hover, retreat, orbit, approach, pass through, land) over more than 100 hours of first-person video, with each sample aligning a natural-language instruction, FPV image, 6-DoF pose, RTK fix and continuous action. A closed-loop simulation protocol is provided; ground truth was captured with a DJI Mavic 3T RTK.
 
-#### 73. UAV-VisLoc (2026-11)  ⚪
+#### 75. UAV-RIS-140G (2026-12)  🟢
+- **Authors**: Akua Achiaa, Justice Owusu Agyemang, James Dzisi Gadze
+- **Affiliation**: Koforidua Technical University / Kwame Nkrumah University of Science and Technology
+- **Venue**: Zenodo (2026) · [Paper](https://doi.org/10.5281/zenodo.25414540)
+- **Website**: [Primary](https://doi.org/10.5281/zenodo.25414540) ｜ [Mirror](https://zenodo.org/records/25414540)
+- **CSI**: Full CSI (complete MIMO channel)
+- **RF signal**: None
+- **Data origin**: Simulated — Ray tracing, digital twin or renderer output; no real acquisition
+- **Access**: Open — Publicly downloadable from the official page
+- **Notes**: A simulated channel dataset from Koforidua Technical University and KNUST for UAV-mounted reconfigurable intelligent surface (RIS) assisted cell-free MIMO: a UAV carries a 256x256-cell RIS, and 300 scenes each contain 16 access points and 40 users, yielding 192,000 AP-user link pairs matched across bands to compare delay spread, angular spread and received power at 73 GHz and 140 GHz. Each scene and band provides one HDF5 channel snapshot with a companion JSON cluster record; each snapshot covers two instants in frame 0 (0 and 40.96 microseconds) while a 150-frame trajectory describes geometry only. For scenes 0-269 the release adds simulated uplink SINR with 10,800 user observations per band, eight receiver configurations, four or sixteen elements per AP, sixteen pilot-noise draws, with and without the RIS branch, and both true and estimated-channel combining vectors. The 140 GHz results extrapolate selected urban macrocell components of 3GPP TR 38.901 beyond 100 GHz. Released under CC BY 4.0 in HDF5 and JSON.
+
+#### 76. UAV-VisLoc (2026-11)  ⚪
 - **Authors**: Wenjia Xu, Xuhao Chen, Jiaqi Cao, Jiuniu Wang, Zhiwei Wei, Chunbo Liu, Deyan Wang, Fanchen Meng, Mugen Peng
 - **Affiliation**: Beijing University of Posts and Telecommunications (BUPT) / City University of Hong Kong / et al.
 - **Venue**: Zenodo V3 (2026)
@@ -1088,7 +1127,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A UAV visual geo-localization dataset (UAV-VisLoc) from BUPT with City University of Hong Kong, Hunan Normal University, the Chinese Academy of Sciences' Aerospace Information Research Institute and others: 14,998 sequential UAV images from 30 flights paired with over 118,000 georeferenced satellite tiles across seven scene types in both RGB and infrared, targeting cross-view localization in GNSS-denied conditions. The real-flight subset (flights 01-21, 11,476 images) was captured in China at 120-850 m along flight paths; the orthoimage-derived subset (flights 22-30, 3,522 images) comes from OpenAerialMap orthoimages on six continents. Image-level metadata and ground truth, quality validation and baselines on the real subset are included. About 193 GB under CC BY 4.0, V3 released on 22 November 2026.
 
-#### 74. V2U4Real (2026-07)  ⚪
+#### 77. V2U4Real (2026-07)  ⚪
 - **Authors**: Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen
 - **Affiliation**: Xiamen University
 - **Venue**: CVPR 2026 · [Paper](https://arxiv.org/abs/2603.25275)
@@ -1099,7 +1138,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A real-world vehicle-UAV cooperative perception dataset (V2U4Real) from Xiamen University. One ground vehicle and one UAV collect synchronized data on urban streets, a university campus and rural roads: the vehicle carries two mechanical 128-beam LiDARs (Ouster OS-128, RoboSense RS-128), one solid-state LiDAR (M1-Plus) and three RGB cameras, while the UAV carries an OS-128 LiDAR and one downward camera. Both agents are equipped with GPS/IMU and hardware time synchronization via PTP/PPS keeps the cross-agent offset within 20 ms. The release contains 56,200 LiDAR frames with multi-view images, 700K annotated 3D boxes over four classes (car, truck, cyclist, pedestrian), and benchmarks for single-agent 3D detection, cooperative 3D detection and object tracking with seven cooperative methods evaluated. Sensor calibration and multi-source registration are documented; MIT-licensed, hosted on Hugging Face with download links released in July 2026.
 
-#### 75. VVSim (2026-04)  ⚪
+#### 78. VVSim (2026-04)  ⚪
 - **Authors**: Zengle Zhu, Zhen Li, Tianyi Huai, Tianshun Li, Zihang Xu, Liuqing Yang, Rongqing Zhang, Xinhu Zheng
 - **Affiliation**: The Hong Kong University of Science and Technology (Guangzhou) / The Hong Kong University of Science and Technology
 - **Venue**: ECCV 2026 · [Paper](https://eccv.ecva.net/virtual/2026/poster/4802)
@@ -1110,7 +1149,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: An aerial-ground cooperative perception dataset (VVSim) from HKUST (Guangzhou), built on an extended AirSim platform with all agent sensors running at 25 Hz. The ground vehicle carries four RGB, four semantic-segmentation and four depth cameras plus one top-mounted LiDAR, while the UAV carries a downward RGB camera and a semantic-segmentation camera, supporting hovering, cyclic and escort flight modes. The dataset provides about 61K fully annotated frames, 255K LiDAR sweeps and 3.5M images (RGB, semantic segmentation, depth) across five weather conditions (sunny, foggy, rainy, cloudy, snowy) and 11 scene types (city, town, university, highway, mountain and others), with 2D/3D boxes, object trajectories and 6-DoF agent states. Accompanied by the VVFormer baseline and OpenMMLab-based training and evaluation code under the Apache-2.0 licence.
 
-#### 76. Huangpu River Water–Air (2026-09) ⭐  🟢
+#### 79. Huangpu River Water–Air (2026-09) ⭐  🟢
 - **Authors**: Haofeng Zhong, Jianhua Mo
 - **Affiliation**: Shanghai Jiao Tong University
 - **Venue**: Science Data Bank V3 (2026)
@@ -1121,7 +1160,7 @@ Coverage follows Table 1 of the LAMBDA paper, plus curator-added datasets: ![inc
 - **Access**: Open — Publicly downloadable from the official page
 - **Notes**: A multimodal simulation dataset for the Huangpu River water-air scene, built by the SJTU Wireless AI group. Unreal Engine 5 reconstructs the 3D river environment; ASVSim models the motion, hydrodynamics and multi-sensor output of shore base stations and vessels; Sionna RT then performs electromagnetic ray tracing on the same per-frame poses to generate multi-band complex CSI plus propagation path parameters (unnormalized complex channel coefficients are retained for cross-band modelling). Modalities include RGB, depth, GPS and pose, LiDAR point cloud, radar point cloud and weather states (clear, rain, cloudy, fog, snow, various times of day). Two motion scenarios (encounter and pursuit) are provided, with cross-modal reads keyed by vessel ID plus frame index. About 375 GB; V1 released on 20 September 2026 and V3 updated on 30 October 2026 under CC BY 4.0. Supports both surface vessels and low-altitude UAVs, per maintainer confirmation on 24 November 2026.
 
-#### 77. LAMBDA (2026-07) ⭐  🟢
+#### 80. LAMBDA (2026-07) ⭐  🟢
 - **Authors**: Lin Zhou, Peichuan Rao, Chenshuo Zhang, Jianhua Mo, Shu Sun, Zhiyong Chen, Meixia Tao
 - **Affiliation**: Shanghai Jiao Tong University
 - **Venue**: arXiv:2607.03826 · Science Data Bank · [Paper](https://arxiv.org/abs/2607.03826)
@@ -1343,12 +1382,12 @@ The `wirelessTypes` field is independent of the modality matrix; tags list only 
 | Beam/RSRP | E-FLASH, DeepSense 6G, AERPAW, LACN-Dataset, TalTech UAV 5G mmWave |
 | CIR/PDP | A2G CIR (3.6 GHz), A2G CIR + RT (Multi-band), Cooperative Monostatic/Bistatic UAV ISAC |
 | I/Q waveform | EM-134K, EM-Bench |
-| MIMO CSI | DeepMIMO, ViWi, WAIR-D, M3SC, DeepVerse 6G, SynthSoM, Multimodal-Wireless, Multimodal-NF, Great-MSD, Sensiverse, MaMIMO-UAV 3D CSI, 3D MaMIMO A2G UAV CSI, LuViRA, ISAC UAV (TU Ilmenau), U6G-WISE, Huangpu River Water–Air, LAMBDA |
+| MIMO CSI | DeepMIMO, ViWi, WAIR-D, M3SC, DeepVerse 6G, SynthSoM, Multimodal-Wireless, Multimodal-NF, Great-MSD, Sensiverse, MaMIMO-UAV 3D CSI, 3D MaMIMO A2G UAV CSI, LuViRA, ISAC UAV (TU Ilmenau), U6G-WISE, Huangpu River Water–Air, LAMBDA, UAV-RIS-140G |
 | Path Loss/RSSI | AERPAW, A2G CIR (3.6 GHz), TalTech UAV 5G mmWave |
-| RF KPI | Cross-layer UAV 6G, AERPAW, AERPAW AADM, LACN-Dataset, TalTech UAV 5G mmWave, FR3 UxNB CKM, ARM-Omni (FARM) |
+| RF KPI | Cross-layer UAV 6G, AERPAW, AERPAW AADM, LACN-Dataset, TalTech UAV 5G mmWave, FR3 UxNB CKM, ARM-Omni (FARM), 6GL-CLD26_v2 |
 | RF samples (CSV) | DroneRF (Mendeley) |
 | Radar I/Q | TSMS-Drone |
-| Raw I/Q | PML-CellularEye, DroneRFa, DroneRFb-DIR, AERPAW, RFUAV, KU Leuven Drone RF, TSMS-Drone, UAVSig |
+| Raw I/Q | PML-CellularEye, DroneRFa, DroneRFb-DIR, AERPAW, RFUAV, KU Leuven Drone RF, TSMS-Drone, UAVSig, DRFF-R2 |
 | Propagation path parameters | UAV Wireless MM-Bench, Huangpu River Water–Air |
 | Channel transfer function | Oryx (Drone Swarm Sounding), ISAC UAV (TU Ilmenau), LIVE-RIS, UAV-5G CSI (DFKI) |
 | Micro-Doppler spectrum | DIAT-µSAT, MathWorks Radar Drone |

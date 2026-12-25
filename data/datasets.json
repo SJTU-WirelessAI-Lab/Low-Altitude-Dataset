@@ -3241,6 +3241,114 @@
       },
       "group": "low-altitude",
       "csiLevel": "none"
+    },
+    {
+      "id": "drff-r2",
+      "name": "DRFF-R2",
+      "year": 2026,
+      "month": "02",
+      "authors": "Haolin Zheng, Ning Gao, Zhenghang Zhu, Zhijun Huang, Shi Jin, Michail Matthaiou",
+      "org": "Southeast University / Queen's University Belfast",
+      "venue": "Scientific Data (2026)",
+      "site": "https://www.scidb.cn/detail?dataSetId=b8a16448c1284fd1be1ded9ccc45be20",
+      "siteAlt": "https://doi.org/10.57760/sciencedb.36815",
+      "paper": "https://doi.org/10.1038/s41597-026-08490-8",
+      "access": "open",
+      "source": "real",
+      "focusZh": "东南大学：多场景无人机射频信号数据集 DRFF-R2（26 架 8 款 DJI 机型、7 个子集、2.4/5.8 GHz 原始 I/Q 录音，规模 374.33 GB）",
+      "focusEn": "Multi-scenario UAV RF dataset of raw I/Q recordings from 26 drones across 8 DJI models",
+      "descZh": "东南大学联合贝尔法斯特女王大学发布的多场景无人机射频数据集（DRFF-R2），对应论文《A Multi-Scenario UAV RF Dataset with Real-World Acquisition and Signal Processing Benchmarking》（Scientific Data，2026-10-22 在线，arXiv:2603.00106）。团队搭建统一采集平台（UHD 软件无线电 + 移动工作站），在硬件配置与环境一致的前提下收录 26 架商用消费级无人机、8 款 DJI 机型（Mini 5 Pro、Mini 4 Pro、Mini 3 Pro、Mavic 3、Mavic 3C、Mavic Air 3S、Mavic Air 2S、Mavic Air 2），覆盖多种飞行状态（巡航、起飞、爬升、下降、降落、悬停）、高度、速度、采集日期、室内外环境与接收机配置，频段为 2.4 GHz 与 5.8 GHz。数据集按场景组织为七个子集，分别面向单机多飞行状态、多机同频混叠（多源信号分离）、双频跳频、跨日/跨接收机域迁移以及 Wi-Fi 共存干扰等任务，每个文件以自解释命名并内嵌标注元数据。数据托管于中国科技云 ScienceDB（DOI:10.57760/sciencedb.36815，CSTR:31253.11.sciencedb.36815），共 736 个文件、374.33 GB，CC BY 4.0 许可，采集脚本一并公开。**收录的是原始 I/Q 录音（射频采集），不含信道估计，故 csi 记 0、rf 记 1。**",
+      "descEn": "DRFF-R2 is a multi-scenario UAV RF dataset from Southeast University with Queen's University Belfast, published as 'A Multi-Scenario UAV RF Dataset with Real-World Acquisition and Signal Processing Benchmarking' in Scientific Data (online 22 October 2026, arXiv:2603.00106). A dedicated UHD software-defined-radio platform on a mobile workstation records signals under a unified hardware and environment configuration from 26 consumer DJI drones across eight models (Mini 5 Pro, Mini 4 Pro, Mini 3 Pro, Mavic 3, Mavic 3C, Mavic Air 3S, Mavic Air 2S, Mavic Air 2), covering cruise, takeoff, ascent, descent, landing and hovering states as well as varying altitudes, speeds, acquisition days, indoor/outdoor settings and receiver configurations at 2.4 GHz and 5.8 GHz. The data are organized into seven task-oriented subsets for single-drone flight-state recognition, multi-UAV co-channel mixture separation, dual-band frequency hopping, cross-day and cross-receiver domain adaptation and Wi-Fi coexistence. Hosted on ScienceDB (DOI:10.57760/sciencedb.36815, CSTR:31253.11.sciencedb.36815) as 736 files totaling 374.33 GB under CC BY 4.0, with the acquisition scripts released. The release consists of raw I/Q recordings without channel estimation, hence csi is 0 and rf is 1.",
+      "wirelessTypes": [
+        "Raw I/Q"
+      ],
+      "wirelessStatus": "tagged",
+      "modality": {
+        "la": 1,
+        "csi": 0,
+        "rf": 1,
+        "rgb": 0,
+        "ir": 0,
+        "lidar": 0,
+        "radar": 0,
+        "imu": 0,
+        "weather": 0,
+        "acoustic": 0
+      },
+      "group": "low-altitude",
+      "csiLevel": "rf"
+    },
+    {
+      "id": "6gl-cld26",
+      "name": "6GL-CLD26_v2",
+      "year": 2026,
+      "month": "07",
+      "authors": "Francesco Paolucci, Emilio Paolini, Massimo Satler, Michelangelo Guaitolini, Filippo Cugini, Andrea Sgambelluri",
+      "org": "Consorzio Nazionale Interuniversitario per le Telecomunicazioni (CNIT) / Scuola Superiore Sant'Anna",
+      "venue": "Zenodo (2026)",
+      "site": "https://doi.org/10.5281/zenodo.21240929",
+      "siteAlt": "https://zenodo.org/records/21240929",
+      "paper": "https://doi.org/10.5281/zenodo.21240929",
+      "access": "open",
+      "source": "real",
+      "focusZh": "CNIT / 比萨圣安娜高等学校：6G-LEADER 跨层数据集 2026 v2（室内 5G O-RAN 网络下的无人机飞行，同步采集无人机遥测、RAN 测量与应用层 QoE 指标）",
+      "focusEn": "Cross-layer dataset from indoor UAV flights over a 5G O-RAN network with telemetry, RAN and QoE measurements",
+      "descZh": "欧盟 6G-LEADER 项目（CNIT 与比萨圣安娜高等学校主导）发布的跨层测量数据集 2026 年第 2 版（6GL-CLD26_v2，Zenodo 记录 21240929，2026-07-07 发布）。数据在室内 5G O-RAN 网络覆盖下由真实无人机执行飞行任务时采集，将无人机端遥测（位置、姿态、飞行状态）、无线接入网侧测量（O-RAN 指标）与应用层流量测量（含服务质量体验 QoE 指标）做统一时间同步，用于研究低空网联无人机的跨层性能关联、QoE 建模与 O-RAN 闭环控制。数据包为单个约 0.19 GB 的 zip 压缩包，CC BY 4.0 许可开放下载。**RAN 侧为指标类测量而非原始 I/Q 或 CSI，故射频仅记部分覆盖（rf=0.5），无线类型标为 RF KPI。**",
+      "descEn": "The 6G-LEADER Cross-Layer Dataset 2026 version 2 (6GL-CLD26_v2) comes from the EU 6G-LEADER project led by CNIT and Scuola Superiore Sant'Anna, released on Zenodo (record 21240929, 7 July 2026). Measurements are collected while real UAVs fly indoors under a 5G O-RAN network, synchronizing UAV-side telemetry (position, attitude, flight state) with radio access network measurements (O-RAN metrics) and application-level traffic measurements including Quality of Experience indicators, so as to study cross-layer performance coupling, QoE modelling and O-RAN closed-loop control for connected low-altitude drones. The release is a single zip package of about 0.19 GB under CC BY 4.0. The radio side consists of indicator-level RAN measurements rather than raw I/Q or CSI, so RF coverage is partial (rf=0.5) and the wireless type is tagged RF KPI.",
+      "wirelessTypes": [
+        "RF KPI"
+      ],
+      "wirelessStatus": "tagged",
+      "modality": {
+        "la": 1,
+        "csi": 0,
+        "rf": 0.5,
+        "rgb": 0,
+        "ir": 0,
+        "lidar": 0,
+        "radar": 0,
+        "imu": 1,
+        "weather": 0,
+        "acoustic": 0
+      },
+      "group": "low-altitude",
+      "csiLevel": "rf"
+    },
+    {
+      "id": "uav-ris-140g",
+      "name": "UAV-RIS-140G",
+      "year": 2026,
+      "month": "12",
+      "authors": "Akua Achiaa, Justice Owusu Agyemang, James Dzisi Gadze",
+      "org": "Koforidua Technical University / Kwame Nkrumah University of Science and Technology",
+      "venue": "Zenodo (2026)",
+      "site": "https://doi.org/10.5281/zenodo.25414540",
+      "siteAlt": "https://zenodo.org/records/25414540",
+      "paper": "https://doi.org/10.5281/zenodo.25414540",
+      "access": "open",
+      "source": "sim",
+      "focusZh": "加纳 Koforidua 理工 / KNUST：无人机载 256×256 RIS 的无蜂窝 MIMO 73 GHz 与 140 GHz 成对信道快照及上行 SINR 仿真数据集（300 场景 × 16 AP × 40 用户，19.2 万对链路）",
+      "focusEn": "Paired 73 and 140 GHz channel snapshots and uplink SINR for cell-free MIMO with a UAV-mounted 256x256 RIS",
+      "descZh": "加纳 Koforidua Technical University 与 KNUST 发布的仿真信道数据集，面向无人机载可重构智能表面（RIS）辅助的无蜂窝 MIMO 网络：无人机携带 256×256 单元 RIS，覆盖 300 个场景，每个场景含 16 个接入点与 40 个用户，在两频段间匹配同一 AP—用户链路共得 192,000 对链路，用于对比 73 GHz 与 140 GHz 的时延扩展、角度扩展与接收功率。每个场景每频段提供一个 HDF5 信道快照与配套 JSON 聚类记录，快照覆盖 0 与 40.96 μs 两个时刻（150 帧轨迹仅描述几何）；场景 0–269 还给出上行 SINR（每频段 10,800 个用户观测，含 8 种接收机配置、每 AP 4 或 16 阵元、16 次导频噪声抽样以及有无 RIS 支路，并区分基于真实信道与估计信道的合并向量）。140 GHz 结果为把 3GPP TR 38.901 城市宏蜂窝模型外推至 100 GHz 以上所得。CC BY 4.0 许可，HDF5/JSON 格式开放下载。",
+      "descEn": "A simulated channel dataset from Koforidua Technical University and KNUST for UAV-mounted reconfigurable intelligent surface (RIS) assisted cell-free MIMO: a UAV carries a 256x256-cell RIS, and 300 scenes each contain 16 access points and 40 users, yielding 192,000 AP-user link pairs matched across bands to compare delay spread, angular spread and received power at 73 GHz and 140 GHz. Each scene and band provides one HDF5 channel snapshot with a companion JSON cluster record; each snapshot covers two instants in frame 0 (0 and 40.96 microseconds) while a 150-frame trajectory describes geometry only. For scenes 0-269 the release adds simulated uplink SINR with 10,800 user observations per band, eight receiver configurations, four or sixteen elements per AP, sixteen pilot-noise draws, with and without the RIS branch, and both true and estimated-channel combining vectors. The 140 GHz results extrapolate selected urban macrocell components of 3GPP TR 38.901 beyond 100 GHz. Released under CC BY 4.0 in HDF5 and JSON.",
+      "wirelessTypes": [
+        "MIMO CSI"
+      ],
+      "wirelessStatus": "tagged",
+      "modality": {
+        "la": 1,
+        "csi": 1,
+        "rf": 0,
+        "rgb": 0,
+        "ir": 0,
+        "lidar": 0,
+        "radar": 0,
+        "imu": 0,
+        "weather": 0,
+        "acoustic": 0
+      },
+      "group": "low-altitude",
+      "csiLevel": "full"
     }
   ]
 }
